@@ -9,7 +9,7 @@ import { useSyncExternalStore } from 'react';
 onlineManager.setEventListener((setOnline) =>
   NetInfo.addEventListener((state) => {
     // isInternetReachable başlangıçta null olabilir; null "bilinmiyor" sayılır, çevrimdışı değil.
-    setOnline(state.isConnected !== false && state.isInternetReachable !== false);
+    setOnline(state?.isConnected !== false && state?.isInternetReachable !== false);
   }),
 );
 

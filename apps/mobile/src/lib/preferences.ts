@@ -11,6 +11,9 @@ export type ThemePreference = 'system' | 'light' | 'dark';
 interface PreferencesState {
   theme: ThemePreference;
   onboardingSeen: boolean;
+  /** PLP görünümü: iki sütun veya tek sütun büyük (spec §5.3). */
+  listLayout: 'grid' | 'list';
+  setListLayout: (l: 'grid' | 'list') => void;
   setTheme: (t: ThemePreference) => void;
   markOnboardingSeen: () => void;
 }
@@ -20,6 +23,8 @@ export const usePreferences = create<PreferencesState>()(
     (set) => ({
       theme: 'system',
       onboardingSeen: false,
+      listLayout: 'grid',
+      setListLayout: (listLayout) => set({ listLayout }),
       setTheme: (theme) => set({ theme }),
       markOnboardingSeen: () => set({ onboardingSeen: true }),
     }),
