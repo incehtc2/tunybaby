@@ -1,0 +1,63 @@
+import type { ConfigContext, ExpoConfig } from 'expo/config';
+
+/**
+ * Ortam ayrımı (spec §3.2): development | staging | production.
+ * Değerler .env.local / EAS ortam değişkenlerinden gelir; koda gömülmez (spec §16.7).
+ */
+type AppEnv = 'development' | 'staging' | 'production';
+const APP_ENV = (process.env.EXPO_PUBLIC_APP_ENV ?? 'development') as AppEnv;
+
+const variant = {
+  development: { name: 'Tuny Baby (Dev)', bundleSuffix: '.dev' },
+  staging: { name: 'Tuny Baby (Staging)', bundleSuffix: '.staging' },
+  production: { name: 'Tuny Baby', bundleSuffix: '' },
+}[APP_ENV];
+
+// TODO(spec): Bundle kimliği ve Expo hesabı kullanıcıya ait (§1.2). Varsayılan değer geçicidir.
+const BUNDLE_ID = `app.tunybaby.mobile${variant.bundleSuffix}`;
+
+export default ({ config }: ConfigContext): ExpoConfig => ({
+  ...config,
+  name: variant.name,
+  slug: 'tunybaby',
+  scheme: 'tunybaby',
+  version: '0.1.0',
+  orientation: 'portrait',
+  icon: './assets/icon.png',
+  // Açık/koyu tema sistem ayarını izler (spec §5.11)
+  userInterfaceStyle: 'automatic',
+  ios: {
+    bundleIdentifier: BUNDLE_ID,
+    supportsTablet: false,
+    usesAppleSignIn: true,
+  },
+  android: {
+    package: BUNDLE_ID,
+    adaptiveIcon: {
+      backgroundColor: '#F7F5F2',
+      foregroundImage: './assets/android-icon-foreground.png',
+      backgroundImage: './assets/android-icon-background.png',
+      monochromeImage: './assets/android-icon-monochrome.png',
+    },
+    predictiveBackGestureEnabled: false,
+  },
+  web: { favicon: './assets/favicon.png' },
+  plugins: [
+    'expo-router',
+    'expo-status-bar',
+    'expo-secure-store',
+    'expo-localization',
+    'expo-font',
+    [
+      'expo-splash-screen',
+      {
+        image: './assets/splash-icon.png',
+        imageWidth: 160,
+        backgroundColor: '#F7F5F2',
+        dark: { backgroundColor: '#14181B' },
+      },
+    ],
+  ],
+  experiments: { typedRoutes: true },
+  extra: { appEnv: APP_ENV },
+});
