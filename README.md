@@ -9,6 +9,7 @@ Spesifikasyon: [docs/spec/giyim-magazasi-mobil-app-spec.md](docs/spec/giyim-maga
 
 ```
 apps/mobile        Expo (SDK 58) + Expo Router + TypeScript
+apps/admin         Yönetim paneli: Next.js 16 (App Router) + Supabase + Tailwind
 packages/tokens    Tasarım token'ları + otomatik WCAG kontrast testleri
 packages/domain    Paylaşılan iş kuralları: beden önerisi, fiyat/kargo, Zod şemaları, Database tipi
 supabase           Migration'lar, RLS, seed, PGlite ile Docker'sız veritabanı testleri
@@ -22,10 +23,26 @@ docs/faz-0         Marka, beden standardı, veri şablonu, ödeme/kargo kararlar
 pnpm install
 cp apps/mobile/.env.example apps/mobile/.env.local   # Supabase URL + publishable key
 pnpm --filter @tuny/mobile start
+
+# Yönetim paneli (http://localhost:3001)
+cp apps/admin/.env.example apps/admin/.env.local    # aynı Supabase projesi
+pnpm --filter @tuny/admin dev
 ```
 
 Supabase şeması: `supabase/migrations/*.sql` dosyalarını sırayla Supabase SQL Editor'de çalıştırın
 (veya `supabase db push`), demo veri için ardından `supabase/seed.sql`.
+
+Panele ilk yöneticiyi eklemek için (hesap önce uygulamada veya Supabase Auth'ta oluşturulmuş olmalı),
+SQL Editor'de bir kez çalıştırın; sonraki roller panelin **Personel** sayfasından verilir:
+
+```sql
+insert into public.staff_roles (user_id, role)
+select id, 'admin' from auth.users where email = 'sizin@eposta.com';
+```
+
+Roller: yönetici, içerik editörü (ürün, banner, kupon, koleksiyon, yorum), depo (sipariş kargolama,
+stok), müşteri hizmetleri (sipariş iptali, iadeler, müşteriler). Panel yalnızca yetkili menüleri gösterir;
+asıl yetki veritabanında (RLS ve `admin_*` fonksiyonları) uygulanır.
 
 ## Komutlar
 
@@ -45,7 +62,10 @@ Supabase şeması: `supabase/migrations/*.sql` dosyalarını sırayla Supabase S
   değişmez geçmiş kaydı yazan `set_consent()` ile değişir.
 - **Çocuk verisi minimum.** Yalnızca doğum ayı/yılı; personel dahil kimse göremez (RLS testli).
 - **Oturum Keychain/Keystore'da.** Supabase oturumu SecureStore boyut sınırı için parçalanarak saklanır.
-- **Ana marka rengi metin için kullanılmaz.** `#6FA8C8` beyazda 2.59:1; metin için `#2F6F91` (5.52:1).
-  Bütün renk çiftleri testte doğrulanır.
+- **Şampanya altın metin için kullanılmaz.** `#C4A468` kremde 2.13:1; altın metin için `#7A5A22` (5.69:1).
+  Bütün renk çiftleri testte doğrulanır. Panel aynı token'ları CSS değişkeni olarak kullanır.
 - **Docker'sız veritabanı testi.** PGlite (WASM Postgres) üzerinde Supabase'in auth şeması taklit edilir;
   RLS politikaları gerçek rollerle test edilir.
+- **Panel `service_role` kullanmaz.** Personel kendi oturumuyla çalışır; çok tablolu işlemler (kargolama,
+  iptal, iade, toplu stok, CSV içe aktarma) tek işlemli, rol kontrollü Postgres fonksiyonlarındadır.
+  Müşteri verisine her erişim denetim kaydına (`pii_read`) yazılır.

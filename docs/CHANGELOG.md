@@ -1,5 +1,56 @@
 # Değişiklik Notları
 
+## Faz 5 — Yönetim paneli (2026-12-21)
+
+`apps/admin`: Next.js 16 (App Router, Turbopack) + Supabase (`@supabase/ssr`) + Tailwind 4. Mobil uygulamayla
+aynı marka token'ları (krem-altın, Cormorant Garamond + Montserrat), açık/koyu tema. Tüm metinler `i18n/tr.ts`.
+
+### Sunucu (Postgres fonksiyonları, `20261222000100_admin.sql`)
+Panel personelin kendi oturumuyla çalışır (`service_role` yok). Tek tabloluk düzenlemeler RLS ile, çok
+tabloluk işlemler rol kontrollü (`require_staff`) fonksiyonlarla yapılır.
+- `admin_dashboard`: ciro, sipariş, ortalama sepet, sepeti terk oranı, başarısız ödeme, günlük seri
+  (İstanbul takvimi), en çok satan 5 ürün, yapılacaklar sayaçları.
+- Sipariş: `admin_ship_order` (kargo firması + takip no → bildirim), `admin_mark_delivered`,
+  `admin_cancel_order` (kargodan önce; stok ve satış sayısı geri, ödeme iade, gerekçe zorunlu).
+- İade: `admin_update_return` onayla / reddet (gerekçe zorunlu, müşteriye gider) / teslim alındı (stok geri)
+  / ödeme iadesi (tutar iade edilen kalemleri aşamaz; tam iadede sipariş "iade edildi").
+- `admin_bulk_set_stock`: SKU ile atomik toplu stok; stok 0'dan yükselince "stok gelince" bildirimi (bir kez).
+- `admin_import_catalog`: ürün/renk/varyant CSV upsert, tek işlemde; bilinmeyen kategori/ürün tümünü durdurur.
+- Müşteri listesi/detayı ve sipariş detayı: her erişim `audit_logs`'a `pii_read` olarak yazılır;
+  çocuk profilleri personele hiç gösterilmez; sipariş erişim anahtarı yanıtta yok.
+- `admin_set_staff_role` / `admin_list_staff`: yönetici kendi yönetici rolünü kaldıramaz.
+- Denetim kaydı kapsamı: yorum, iade, kargo, kategori, koleksiyon eklendi.
+- `store_settings.low_stock_threshold`, `orders.cancel_reason`, `returns.staff_note`.
+- Supabase'de herkese açık `product-images` deposu (yalnızca yönetici/editör yazar, 5 MB, webp/jpeg/png).
+- Yeni bildirim türleri: `order_cancelled`, `return_rejected`, `back_in_stock`; `order_shipped` takip no taşır.
+
+### Panel ekranları (rol bazlı menü; yetkisiz bölüm 404)
+- **Genel bakış:** 7/30/90 gün, KPI kartları, günlük satış grafiği (+ ekran okuyucu için tablo), yapılacaklar.
+- **Siparişler:** durum/no ile filtre, sayfalama (listede kişisel veri yok); detayda kalemler, toplamlar,
+  kargo hareketleri, adres, kargoya ver / teslim / iptal, iade adımları.
+- **İadeler:** işlem bekleyenler ve tümü.
+- **Ürünler:** liste ve arama, oluşturma/düzenleme (bakım, güvenlik etiketleri, taslak/yayın), renkler,
+  **varyant matrisi** (renk × beden → SKU üretimi, çakışmasız), varyant tablosu (özel fiyat, stok, ölçü),
+  **görseller** (sürükle-bırak yükleme, sürükleyerek veya ↑↓ ile sıralama, alternatif metin, renge bağlama),
+  **CSV içe aktarma** (önce kontrol, satır numaralı hatalar) ve **dışa aktarma** (aynı şablon, Excel uyumlu).
+- **Stok:** düşük stok filtresi, satır içi düzenleme (yalnızca değişenler gönderilir), toplu CSV.
+- **Koleksiyonlar, bannerlar (zamanlama, yayın durumu), kuponlar** (limitler, minimum tutar).
+- **Yorumlar:** bekleyen/onaylı/reddedilen, fotoğraflar, onayla/reddet.
+- **Müşteriler:** rıza durumu, sipariş sayısı ve harcama; detayda rıza geçmişi ve siparişler.
+- **Ayarlar:** kargo ücreti, ücretsiz kargo eşiği, iade süresi (en az 14 gün), düşük stok eşiği.
+- **Personel** rolleri ve **denetim kaydı** (değişen alanların özeti; tam satır gösterilmez).
+
+### Test durumu
+- tokens 58 · domain 131 · supabase 89 · admin 18 · mobile 7 test dosyası. Panel `next build` başarılı.
+- Panel testleri, veritabanının fırlattığı her hata kodunun Türkçe karşılığı olduğunu da doğrular.
+
+### Bilinen eksikler
+- Panel gerçek Supabase'e karşı uçtan uca denenmedi: migration'lar uzak projeye henüz uygulanmadı.
+- Banner ve koleksiyon görseli adresle giriliyor (yükleme yok); e-arşiv fatura entegrasyonu demo.
+- Ayarlarda ödeme yöntemleri, yasal metinler ve bildirim şablonları yok (`TODO(spec)`).
+- Sepeti terk oranı yalnızca giriş yapmış kullanıcıların sunucu sepetinden; analitik (§12) gelince değişecek.
+- Kategori yönetimi ekranı yok (kategoriler seed/SQL ile).
+
 ## Faz 4 — Sipariş sonrası (2026-12-21)
 
 ### Sunucu (Postgres fonksiyonları)
