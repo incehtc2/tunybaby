@@ -1,0 +1,4 @@
+product_slug,sku,color_name,color_hex,pattern,size_code,price_override,stock_qty,chest_cm,length_cm,sleeve_cm
+organik-pamuk-body,TB-BODY01-MAV-0-3M,Buz mavisi,#CFE3EE,,0-3m,,12,22,36,18
+organik-pamuk-body,TB-BODY01-MAV-3-6M,Buz mavisi,#CFE3EE,,3-6m,,2,24,40,20
+kapusonlu-tulum,TB-TULUM01-KRM-6-9M,Krem,#EFE6D8,,6-9m,,0,28,58,26
