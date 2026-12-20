@@ -16,6 +16,16 @@ const ADDRESS = {
 };
 const SUCCESS = '5528790000000008';
 
+/** get_order_detail çıktısının testte kullanılan kısmı. */
+interface OrderDetail {
+  order_no: string;
+  status: string;
+  payment_status: string;
+  shipment: { status: string; tracking_no: string | null; events: { status: string }[] };
+  items: { id: string; unit_price: number; qty: number; returned_qty: number }[];
+  returns: { status: string }[];
+}
+
 beforeAll(async () => {
   db = await createSeededDb();
   alice = await createUser(db, 'alice@demo.test', { full_name: 'Alice', kvkk_accepted: true });
@@ -90,7 +100,7 @@ const detail = (
     who,
     async (tx) =>
       (
-        await tx.query<{ d: Record<string, any> | null }>('select get_order_detail($1, $2) as d', [
+        await tx.query<{ d: OrderDetail | null }>('select get_order_detail($1, $2) as d', [
           orderId,
           token,
         ])
