@@ -31,6 +31,8 @@ export default tseslint.config(
   },
   {
     files: ['apps/mobile/src/**/*.{ts,tsx}'],
+    // Test fikstürleri ürün verisi (renk hex) içerir; kural bileşenler içindir.
+    ignores: ['**/*.test.{ts,tsx}'],
     plugins: { 'react-hooks': reactHooks },
     rules: {
       ...reactHooks.configs.recommended.rules,

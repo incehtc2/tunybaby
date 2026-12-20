@@ -9,8 +9,11 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ToastHost } from '@/components/ui';
 import { SessionProvider, useSession } from '@/features/auth/session';
+import { useMergeGuestFavoritesOnLogin } from '@/features/favorites/favorites';
 import { queryClient } from '@/lib/query-client';
+import { stackHeaderOptions } from '@/theme/navigation';
 import { ThemeProvider, useTheme } from '@/theme/theme';
 
 void SplashScreen.preventAutoHideAsync();
@@ -24,6 +27,7 @@ function RootNavigator() {
     CormorantGaramond_600SemiBold,
   });
   const ready = fontsLoaded && status !== 'loading';
+  useMergeGuestFavoritesOnLogin();
 
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
@@ -43,8 +47,13 @@ function RootNavigator() {
       >
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="(auth)" />
-        <Stack.Screen name="dev/components" options={{ headerShown: true, title: '' }} />
+        <Stack.Screen name="product/[slug]" options={stackHeaderOptions(theme)} />
+        <Stack.Screen name="category/[slug]" options={stackHeaderOptions(theme)} />
+        <Stack.Screen name="collection/[slug]" options={stackHeaderOptions(theme)} />
+        <Stack.Screen name="cart" options={stackHeaderOptions(theme)} />
+        <Stack.Screen name="dev/components" options={{ ...stackHeaderOptions(theme), title: '' }} />
       </Stack>
+      <ToastHost />
     </>
   );
 }
