@@ -6,3 +6,4 @@ export * from './catalog/enums';
 export * from './catalog/csv-schema';
 export * from './auth/schemas';
 export * from './profile/child';
+export type * from './db/database.types';
