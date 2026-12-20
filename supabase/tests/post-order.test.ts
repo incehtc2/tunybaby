@@ -218,10 +218,10 @@ describe('iade (spec §5.10)', () => {
     ]);
     await advance(user(alice), o.order_id);
     const d = (await detail(user(alice), o.order_id))!;
-    expect(d.returns[0].status).toBe('refunded');
+    expect(d.returns[0]!.status).toBe('refunded');
     expect(d.status).toBe('delivered');
     expect(d.payment_status).toBe('partially_refunded');
-    expect(d.items.find((i: { id: string }) => i.id === items[0]!.id).returned_qty).toBe(1);
+    expect(d.items.find((i: { id: string }) => i.id === items[0]!.id)!.returned_qty).toBe(1);
 
     // Aynı kalem ikinci kez iade edilemez (adet sınırı)
     await expect(request(o.order_id, one, 'not_liked')).rejects.toThrow(/invalid_items/);
@@ -251,7 +251,7 @@ describe('iade (spec §5.10)', () => {
     const fresh = await paidOrder(user(alice), [{ variant_id: v!, qty: 1 }]);
     const fd = (await detail(user(alice), fresh.order_id))!;
     await expect(
-      request(fresh.order_id, [{ order_item_id: fd.items[0].id, qty: 1 }], 'not_liked'),
+      request(fresh.order_id, [{ order_item_id: fd.items[0]!.id, qty: 1 }], 'not_liked'),
     ).rejects.toThrow(/not_delivered/);
   });
 });
