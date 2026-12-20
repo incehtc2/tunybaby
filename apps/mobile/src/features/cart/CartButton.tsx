@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { ShoppingBag } from 'lucide-react-native';
+import { ShoppingBag } from '@/components/ui/icons';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated } from 'react-native';

@@ -1,7 +1,7 @@
 import { formatMoney } from '@tuny/domain';
 import { useQuery } from '@tanstack/react-query';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { Check } from 'lucide-react-native';
+import { Check } from '@/components/ui/icons';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, ScrollView, View } from 'react-native';

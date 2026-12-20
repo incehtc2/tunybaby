@@ -1,4 +1,4 @@
-import { AlertTriangle, BadgeCheck, RotateCcw, Truck } from 'lucide-react-native';
+import { AlertTriangle, BadgeCheck, RotateCcw, Truck } from '@/components/ui/icons';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';

@@ -1,6 +1,6 @@
 import { COLOR_FAMILY_SWATCH } from '@tuny/domain';
 import { router } from 'expo-router';
-import { Pause, Play } from 'lucide-react-native';
+import { Pause, Play } from '@/components/ui/icons';
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {

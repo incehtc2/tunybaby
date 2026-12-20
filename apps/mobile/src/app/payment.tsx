@@ -1,7 +1,7 @@
 import { cardSchema, formatCardNumber, formatExpiry, formatMoney, TEST_CARDS } from '@tuny/domain';
 import * as Haptics from 'expo-haptics';
 import { Redirect, router, Stack } from 'expo-router';
-import { Lock, ShieldCheck } from 'lucide-react-native';
+import { Lock, ShieldCheck } from '@/components/ui/icons';
 import { useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';

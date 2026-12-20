@@ -1,6 +1,6 @@
 import { COLOR_FAMILY_SWATCH } from '@tuny/domain';
 import { router } from 'expo-router';
-import { Check, Search } from 'lucide-react-native';
+import { Check, Search } from '@/components/ui/icons';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, ScrollView, View } from 'react-native';

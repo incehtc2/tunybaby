@@ -7,7 +7,7 @@ import {
 } from '@tuny/domain';
 import * as ImagePicker from 'expo-image-picker';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { Camera, CheckCircle2, X } from 'lucide-react-native';
+import { Camera, CheckCircle2, X } from '@/components/ui/icons';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, ScrollView, View } from 'react-native';

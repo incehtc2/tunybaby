@@ -1,7 +1,7 @@
 import { formatMoney, orderBadge, type OrderStatus } from '@tuny/domain';
 import { FlashList } from '@shopify/flash-list';
 import { router, Stack } from 'expo-router';
-import { Package } from 'lucide-react-native';
+import { Package } from '@/components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, View } from 'react-native';
 import { Badge, Button, Screen, Skeleton, StateView, Text } from '@/components/ui';

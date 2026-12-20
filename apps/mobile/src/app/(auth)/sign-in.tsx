@@ -1,6 +1,6 @@
 import { signInSchema } from '@tuny/domain';
 import { Link, router } from 'expo-router';
-import { Apple, Smartphone } from 'lucide-react-native';
+import { Apple, Smartphone } from '@/components/ui/icons';
 import { useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';

@@ -1,5 +1,5 @@
 import type { SizeCode } from '@tuny/domain';
-import { ShoppingBag } from 'lucide-react-native';
+import { ShoppingBag } from '@/components/ui/icons';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';

@@ -1,5 +1,5 @@
 import { colorDots, productBadges, type ProductBadge } from '@tuny/domain';
-import { Heart } from 'lucide-react-native';
+import { Heart } from '@/components/ui/icons';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';

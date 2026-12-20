@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { ArrowLeft, Clock, LayoutGrid, Search as SearchIcon, X } from 'lucide-react-native';
+import { ArrowLeft, Clock, LayoutGrid, Search as SearchIcon, X } from '@/components/ui/icons';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, ScrollView, TextInput, View } from 'react-native';

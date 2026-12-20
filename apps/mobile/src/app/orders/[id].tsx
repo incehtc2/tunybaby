@@ -8,7 +8,7 @@ import {
 } from '@tuny/domain';
 import * as Linking from 'expo-linking';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { ExternalLink, FileText, PackageSearch, RotateCcw, Star } from 'lucide-react-native';
+import { ExternalLink, FileText, PackageSearch, RotateCcw, Star } from '@/components/ui/icons';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, ScrollView, View } from 'react-native';

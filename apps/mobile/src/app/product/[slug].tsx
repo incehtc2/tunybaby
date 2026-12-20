@@ -2,7 +2,7 @@ import { defaultColorId, sizeOptionsForColor, type SizeCode } from '@tuny/domain
 import * as Haptics from 'expo-haptics';
 import * as Linking from 'expo-linking';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
-import { Bell, Heart, PackageSearch, Share2 } from 'lucide-react-native';
+import { Bell, Heart, PackageSearch, Share2 } from '@/components/ui/icons';
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Share, View } from 'react-native';

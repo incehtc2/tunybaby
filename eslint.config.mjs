@@ -50,7 +50,26 @@ export default tseslint.config(
           message: 'Ham rgb/rgba renk yasak (spec §16.4). theme.colors.* token kullanın.',
         },
       ],
+      // Spec §8 paket boyutu: kök import tüm Lucide kütüphanesini (5.000+ ikon) pakete ekler.
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'lucide-react-native',
+              message:
+                "İkonları '@/components/ui/icons' üzerinden içe aktarın (node scripts/gen-icons.mjs).",
+              allowTypeImports: true,
+            },
+          ],
+        },
+      ],
     },
+  },
+  {
+    // Üretilen ikon modülü, ikonları dosya dosya içe aktarır; kök yalnızca tip için kullanılır.
+    files: ['apps/mobile/src/components/ui/icons.ts'],
+    rules: { '@typescript-eslint/no-restricted-imports': 'off' },
   },
   {
     // Yönetim paneli (Next.js): tarayıcı + sunucu kodu, React hook kuralları, ham renk yasağı.

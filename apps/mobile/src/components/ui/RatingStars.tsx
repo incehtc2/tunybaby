@@ -1,4 +1,4 @@
-import { Star } from 'lucide-react-native';
+import { Star } from '@/components/ui/icons';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';

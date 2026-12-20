@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { Redirect, Stack } from 'expo-router';
-import { MapPin, Plus } from 'lucide-react-native';
+import { MapPin, Plus } from '@/components/ui/icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';

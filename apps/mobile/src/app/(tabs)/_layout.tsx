@@ -6,7 +6,7 @@ import {
   Search,
   UserRound,
   type LucideIcon,
-} from 'lucide-react-native';
+} from '@/components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import type { ColorValue } from 'react-native';
 import { useSession } from '@/features/auth/session';

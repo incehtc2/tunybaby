@@ -1,5 +1,5 @@
 import type { ColorToken } from '@tuny/tokens';
-import type { LucideIcon } from 'lucide-react-native';
+import type { LucideIcon } from '@/components/ui/icons';
 import { memo } from 'react';
 import { Pressable, View, type PressableProps } from 'react-native';
 import { useTheme } from '@/theme/theme';

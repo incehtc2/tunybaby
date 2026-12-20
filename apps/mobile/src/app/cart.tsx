@@ -7,7 +7,7 @@ import {
   type CartLine,
 } from '@tuny/domain';
 import { router, Stack } from 'expo-router';
-import { AlertTriangle, ShoppingBag, Trash2 } from 'lucide-react-native';
+import { AlertTriangle, ShoppingBag, Trash2 } from '@/components/ui/icons';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView, View } from 'react-native';

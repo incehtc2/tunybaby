@@ -1,6 +1,6 @@
 import type { ColorToken } from '@tuny/tokens';
 import * as Haptics from 'expo-haptics';
-import type { LucideIcon } from 'lucide-react-native';
+import type { LucideIcon } from '@/components/ui/icons';
 import { memo, useCallback } from 'react';
 import {
   ActivityIndicator,

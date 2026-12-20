@@ -1,7 +1,7 @@
 import { reviewSchema, type SizeCode } from '@tuny/domain';
 import { useQueryClient } from '@tanstack/react-query';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { Star } from 'lucide-react-native';
+import { Star } from '@/components/ui/icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';

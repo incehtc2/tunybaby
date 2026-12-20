@@ -9,7 +9,7 @@ import { signUpWithEmail } from '@/features/auth/api';
 import type { AuthErrorKey } from '@/features/auth/errors';
 import { useZodForm } from '@/features/auth/use-zod-form';
 import { useTheme } from '@/theme/theme';
-import { MailCheck } from 'lucide-react-native';
+import { MailCheck } from '@/components/ui/icons';
 
 /**
  * Kayıt (spec §5.1): ad, e-posta, şifre (güç göstergesi), KVKK onayı (zorunlu),

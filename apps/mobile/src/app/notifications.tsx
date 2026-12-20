@@ -1,6 +1,6 @@
 import { FlashList } from '@shopify/flash-list';
 import { router, Stack } from 'expo-router';
-import { Bell } from 'lucide-react-native';
+import { Bell } from '@/components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, View } from 'react-native';
 import { Button, Screen, Skeleton, StateView, Text } from '@/components/ui';

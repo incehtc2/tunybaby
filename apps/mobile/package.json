@@ -57,9 +57,12 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src",
+    "lint": "node scripts/gen-icons.mjs --check && node scripts/a11y-audit.mjs && eslint src",
     "test": "jest",
-    "doctor": "pnpm dlx expo-doctor@latest"
+    "doctor": "pnpm dlx expo-doctor@latest",
+    "icons": "node scripts/gen-icons.mjs",
+    "icons:check": "node scripts/gen-icons.mjs --check",
+    "a11y": "node scripts/a11y-audit.mjs"
   },
   "private": true
 }

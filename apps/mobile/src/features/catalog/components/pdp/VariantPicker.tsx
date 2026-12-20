@@ -1,5 +1,5 @@
 import { fitSummary, type FitCounts, type SizeCode, type SizeOption } from '@tuny/domain';
-import { Ruler } from 'lucide-react-native';
+import { Ruler } from '@/components/ui/icons';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -92,6 +92,7 @@ export const SizePicker = memo(function SizePicker({
         <Text variant="label">{t('product.size')}</Text>
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel={t('product.findSize')}
           onPress={onFindSize}
           hitSlop={theme.space[3]}
           style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space[1] }}

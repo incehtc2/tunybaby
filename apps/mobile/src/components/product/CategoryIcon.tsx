@@ -8,7 +8,7 @@ import {
   Shirt,
   Sparkles,
   type LucideIcon,
-} from 'lucide-react-native';
+} from '@/components/ui/icons';
 import { memo } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@/theme/theme';

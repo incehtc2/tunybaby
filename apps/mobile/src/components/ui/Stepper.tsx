@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import { Minus, Plus, type LucideIcon } from 'lucide-react-native';
+import { Minus, Plus, type LucideIcon } from '@/components/ui/icons';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';

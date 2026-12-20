@@ -1,4 +1,4 @@
-import { Check, CircleAlert } from 'lucide-react-native';
+import { Check, CircleAlert } from '@/components/ui/icons';
 import { memo, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@/theme/theme';

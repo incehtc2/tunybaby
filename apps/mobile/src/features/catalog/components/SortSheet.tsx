@@ -1,5 +1,5 @@
 import { SORT_KEYS, type SortKey } from '@tuny/domain';
-import { Check } from 'lucide-react-native';
+import { Check } from '@/components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { BottomSheet, Text } from '@/components/ui';
@@ -28,6 +28,7 @@ export function SortSheet({
             <Pressable
               key={k}
               accessibilityRole="radio"
+              accessibilityLabel={t(`catalog.sortOptions.${k}`)}
               accessibilityState={{ checked: selected }}
               onPress={() => {
                 onChange(k);

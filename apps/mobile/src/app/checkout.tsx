@@ -9,7 +9,7 @@ import {
 } from '@tuny/domain';
 import * as Crypto from 'expo-crypto';
 import { Redirect, router, Stack } from 'expo-router';
-import { Check, CreditCard, Truck } from 'lucide-react-native';
+import { Check, CreditCard, Truck } from '@/components/ui/icons';
 import { useState, type ReactNode } from 'react';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';

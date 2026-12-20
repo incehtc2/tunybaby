@@ -9,7 +9,7 @@ import {
 } from '@tuny/domain';
 import { FlashList } from '@shopify/flash-list';
 import { router } from 'expo-router';
-import { ArrowUpDown, LayoutGrid, Rows3, SlidersHorizontal } from 'lucide-react-native';
+import { ArrowUpDown, LayoutGrid, Rows3, SlidersHorizontal } from '@/components/ui/icons';
 import { useCallback, useState, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, ScrollView, View } from 'react-native';
