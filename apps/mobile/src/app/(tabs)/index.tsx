@@ -1,13 +1,14 @@
 import { COLOR_FAMILY_SWATCH } from '@tuny/domain';
 import { router } from 'expo-router';
-import { Check, Search, ShoppingBag } from 'lucide-react-native';
+import { Check, Search } from 'lucide-react-native';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { CategoryIcon } from '@/components/product/CategoryIcon';
 import { ProductArt } from '@/components/product/ProductArt';
 import { ProductRail } from '@/components/product/ProductRail';
-import { IconButton, Screen, SectionHeader, StateView, Text } from '@/components/ui';
+import { Screen, SectionHeader, StateView, Text } from '@/components/ui';
+import { CartButton } from '@/features/cart/CartButton';
 import { HeroCarousel } from '@/features/catalog/components/HeroCarousel';
 import {
   useBanners,
@@ -70,11 +71,7 @@ export default function DiscoverScreen() {
           <Text variant="heading" accessibilityRole="header" color="primaryStrong">
             {t('common.brand')}
           </Text>
-          <IconButton
-            icon={ShoppingBag}
-            label={t('home.cart')}
-            onPress={() => router.push('/cart')}
-          />
+          <CartButton />
         </View>
         <Pressable
           accessibilityRole="search"

@@ -21,6 +21,8 @@ import {
   toast,
 } from '@/components/ui';
 import { useSession, useUserId } from '@/features/auth/session';
+import { CartButton } from '@/features/cart/CartButton';
+import { useCart } from '@/features/cart/store';
 import { ProductDetails } from '@/features/catalog/components/pdp/ProductDetails';
 import { ProductGallery } from '@/features/catalog/components/pdp/ProductGallery';
 import { ReviewsSection } from '@/features/catalog/components/pdp/ReviewsSection';
@@ -65,6 +67,7 @@ export default function ProductScreen() {
   const { isFavorite, toggle } = useFavorites();
   const uid = useUserId();
   const addViewed = useRecent((s) => s.addViewed);
+  const addToCartStore = useCart((s) => s.add);
   const viewed = useRecent((s) => s.viewed);
 
   const [pickedColorId, setColorId] = useState<string | null>(null);
@@ -125,8 +128,23 @@ export default function ProductScreen() {
       return;
     }
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    // TODO(spec): Faz 3 — sepet deposuna variant.id ile eklenecek, rozet animasyonu (spec §4.1).
-    toast(t('product.cartComingSoon', { size: t(`size.${size}`), color: color?.name ?? '' }));
+    const before = useCart.getState().lines.find((l) => l.variantId === variant.id)?.qty ?? 0;
+    const after = addToCartStore(
+      {
+        variantId: variant.id,
+        productId: p!.id,
+        slug: p!.slug,
+        name: p!.name,
+        colorName: color?.name ?? '',
+        colorHex: color?.hex ?? '',
+        size,
+        artKind: p!.artKind,
+        unitPriceKurus: price,
+        qty: 1,
+      },
+      variant.stockQty, // gösterim sınırı; nihai stok kontrolü sunucuda
+    );
+    toast(after > before ? t('cart.added') : t('cart.addedLimited', { count: variant.stockQty }));
   };
 
   const share = () => {
@@ -231,8 +249,12 @@ export default function ProductScreen() {
       <Stack.Screen
         options={{
           title: '',
-          headerRight: () =>
-            p ? <IconButton icon={Share2} label={t('product.share')} onPress={share} /> : null,
+          headerRight: () => (
+            <View style={{ flexDirection: 'row' }}>
+              {p ? <IconButton icon={Share2} label={t('product.share')} onPress={share} /> : null}
+              <CartButton />
+            </View>
+          ),
         }}
       />
       {content}

@@ -51,6 +51,16 @@ function RootNavigator() {
         <Stack.Screen name="category/[slug]" options={stackHeaderOptions(theme)} />
         <Stack.Screen name="collection/[slug]" options={stackHeaderOptions(theme)} />
         <Stack.Screen name="cart" options={stackHeaderOptions(theme)} />
+        <Stack.Screen name="checkout" options={stackHeaderOptions(theme)} />
+        <Stack.Screen
+          name="payment"
+          options={{ ...stackHeaderOptions(theme), presentation: 'modal' }}
+        />
+        <Stack.Screen
+          name="order-confirmation"
+          options={{ headerShown: false, gestureEnabled: false }}
+        />
+        <Stack.Screen name="legal/[doc]" options={stackHeaderOptions(theme)} />
         <Stack.Screen name="dev/components" options={{ ...stackHeaderOptions(theme), title: '' }} />
       </Stack>
       <ToastHost />
