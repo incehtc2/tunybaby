@@ -5,8 +5,11 @@ import { Check } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, ScrollView, View } from 'react-native';
-import { Button, Screen, Skeleton, StateView, Text, toast } from '@/components/ui';
+import { BottomSheet, Button, Screen, Skeleton, StateView, Text } from '@/components/ui';
+import { useUserId } from '@/features/auth/session';
 import { getOrderSummary } from '@/features/cart/api';
+import { notificationPermissionStatus, requestPushPermission } from '@/features/notifications/api';
+import { usePreferences } from '@/lib/preferences';
 import { useReducedMotion } from '@/theme/motion';
 import { useTheme } from '@/theme/theme';
 
@@ -44,6 +47,29 @@ export default function OrderConfirmationScreen() {
   }, [reduced, scale, opacity, theme.motion.duration.slow]);
 
   const s = summary.data;
+
+  // Spec §10: bildirim izni değer önerisi anında değil, ilk siparişten sonra açıklayıcı ekranla istenir.
+  const uid = useUserId();
+  const pushAsked = usePreferences((p) => p.pushAsked);
+  const markPushAsked = usePreferences((p) => p.markPushAsked);
+  const [askPush, setAskPush] = useState(false);
+  useEffect(() => {
+    if (pushAsked || !summary.isSuccess) return;
+    let cancelled = false;
+    void notificationPermissionStatus().then((st) => {
+      if (cancelled) return;
+      if (st === 'undetermined') setAskPush(true);
+      else markPushAsked();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [pushAsked, summary.isSuccess, markPushAsked]);
+
+  const closePush = () => {
+    markPushAsked();
+    setAskPush(false);
+  };
 
   return (
     <Screen edges={['top', 'left', 'right', 'bottom']}>
@@ -136,12 +162,16 @@ export default function OrderConfirmationScreen() {
             </View>
 
             <View style={{ gap: theme.space[3] }}>
-              {/* TODO(spec): Faz 4 — sipariş detayı ve kargo takip ekranı */}
               <Button
                 label={t('confirmation.track')}
                 variant="secondary"
                 fullWidth
-                onPress={() => toast(t('confirmation.trackSoon'))}
+                onPress={() =>
+                  router.replace({
+                    pathname: '/orders/[id]',
+                    params: { id: orderId, token: token ?? '' },
+                  })
+                }
               />
               <Button
                 label={t('confirmation.continue')}
@@ -152,6 +182,27 @@ export default function OrderConfirmationScreen() {
           </>
         )}
       </ScrollView>
+      <BottomSheet
+        visible={askPush}
+        onClose={closePush}
+        title={t('notifications.permissionTitle')}
+        scroll={false}
+      >
+        <Text color="textSecondary">{t('notifications.permissionBody')}</Text>
+        <Button
+          label={t('notifications.permissionAllow')}
+          fullWidth
+          onPress={() => {
+            void requestPushPermission(uid).finally(closePush);
+          }}
+        />
+        <Button
+          label={t('notifications.permissionLater')}
+          variant="ghost"
+          fullWidth
+          onPress={closePush}
+        />
+      </BottomSheet>
     </Screen>
   );
 }

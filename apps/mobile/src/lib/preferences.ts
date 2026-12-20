@@ -14,6 +14,9 @@ interface PreferencesState {
   /** PLP görünümü: iki sütun veya tek sütun büyük (spec §5.3). */
   listLayout: 'grid' | 'list';
   setListLayout: (l: 'grid' | 'list') => void;
+  /** Bildirim izni açıklama ekranı gösterildi mi (bir kez, spec §10). */
+  pushAsked: boolean;
+  markPushAsked: () => void;
   setTheme: (t: ThemePreference) => void;
   markOnboardingSeen: () => void;
 }
@@ -25,6 +28,8 @@ export const usePreferences = create<PreferencesState>()(
       onboardingSeen: false,
       listLayout: 'grid',
       setListLayout: (listLayout) => set({ listLayout }),
+      pushAsked: false,
+      markPushAsked: () => set({ pushAsked: true }),
       setTheme: (theme) => set({ theme }),
       markOnboardingSeen: () => set({ onboardingSeen: true }),
     }),

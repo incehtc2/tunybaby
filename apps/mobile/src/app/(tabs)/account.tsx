@@ -3,16 +3,18 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Badge, Button, Input, Screen, Text } from '@/components/ui';
+import { Bell, FileText, MapPin, Package, Search } from 'lucide-react-native';
+import { Badge, Button, Checkbox, Input, ListRow, Screen, Text } from '@/components/ui';
 import { deleteAccount, signOut } from '@/features/auth/api';
 import { useSession } from '@/features/auth/session';
+import { useCampaignPreference, useUnreadCount } from '@/features/notifications/api';
 import { env } from '@/lib/env';
 import { usePreferences, type ThemePreference } from '@/lib/preferences';
 import { useTheme } from '@/theme/theme';
 
 /**
- * Hesabım (spec §4.1, §5.11). Bu fazda: misafir/giriş durumu, tema seçimi, çıkış ve
- * tam çalışan hesap silme (spec §1.2). Sipariş, adres, bildirim bölümleri sonraki fazlarda.
+ * Hesabım (spec §4.1, §4.2, §5.11): siparişler, adresler, bildirimler, bildirim tercihleri,
+ * görünüm, yasal metinler, çıkış ve tam çalışan hesap silme (spec §1.2).
  */
 export default function AccountScreen() {
   const theme = useTheme();
@@ -23,6 +25,8 @@ export default function AccountScreen() {
   const [deleting, setDeleting] = useState(false);
   const [confirmText, setConfirmText] = useState('');
   const [busy, setBusy] = useState(false);
+  const unread = useUnreadCount();
+  const campaign = useCampaignPreference();
 
   const name = session?.user.user_metadata?.full_name as string | undefined;
 
@@ -72,6 +76,67 @@ export default function AccountScreen() {
               router.push('/sign-up');
             }}
           />
+        </View>
+      ) : null}
+
+      <View>
+        <ListRow
+          icon={Package}
+          label={t('accountMenu.orders')}
+          onPress={() => router.push('/orders')}
+        />
+        {session ? (
+          <>
+            <ListRow
+              icon={MapPin}
+              label={t('accountMenu.addresses')}
+              onPress={() => router.push('/addresses')}
+            />
+            <ListRow
+              icon={Bell}
+              label={t('accountMenu.notifications')}
+              count={unread}
+              onPress={() => router.push('/notifications')}
+            />
+          </>
+        ) : (
+          <ListRow
+            icon={Search}
+            label={t('accountMenu.lookup')}
+            onPress={() => router.push('/orders/lookup')}
+          />
+        )}
+        <ListRow
+          icon={FileText}
+          label={t('accountMenu.legal')}
+          onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: 'kvkk' } })}
+        />
+      </View>
+
+      {session ? (
+        <View style={{ gap: theme.space[3] }}>
+          <Text variant="subheading">{t('settings.notifications')}</Text>
+          {/* Spec §5.11: sipariş bildirimleri zorunlu, kapatılamaz */}
+          <Checkbox
+            checked
+            disabled
+            onChange={() => undefined}
+            label={t('settings.orderNotifications')}
+          >
+            <Text variant="caption" color="textSecondary">
+              {t('settings.orderNotificationsHint')}
+            </Text>
+          </Checkbox>
+          <Checkbox
+            checked={campaign.enabled}
+            disabled={campaign.isPending}
+            onChange={campaign.setEnabled}
+            label={t('settings.campaignNotifications')}
+          >
+            <Text variant="caption" color="textSecondary">
+              {t('settings.campaignNotificationsHint')}
+            </Text>
+          </Checkbox>
         </View>
       ) : null}
 
