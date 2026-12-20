@@ -1,0 +1,23 @@
+node_modules/
+.pnpm-store/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.expo/
+.expo-shared/
+web-build/
+ios/
+android/
+.next/
+.vercel/
+.turbo/
+# Ortam değişkenleri — asla commit edilmez (spec §16.7)
+.env
+.env.*
+!.env.example
+supabase/.temp/
+supabase/.branches/
+*.log
+.DS_Store
+Thumbs.db

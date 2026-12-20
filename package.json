@@ -1,0 +1,28 @@
+{
+  "name": "tunybaby",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Tuny Baby — bebek ve çocuk giyimi mobil e-ticaret portfolyo projesi",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "pnpm -r --filter \"!tunybaby\" --if-present lint",
+    "typecheck": "pnpm -r --filter \"!tunybaby\" --if-present typecheck",
+    "test": "pnpm -r --filter \"!tunybaby\" --if-present test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "ci": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
