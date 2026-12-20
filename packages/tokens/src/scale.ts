@@ -124,3 +124,17 @@ export const elevation = {
   card: { shadowOpacity: 0.06, shadowRadius: 8, shadowOffsetY: 2, elevation: 2 },
   sheet: { shadowOpacity: 0.12, shadowRadius: 24, shadowOffsetY: -4, elevation: 12 },
 } as const;
+
+export const iconSize = { sm: 16, md: 20, lg: 24, xl: 32, hero: 64 } as const;
+export const iconStroke = 1.75;
+export type IconSizeToken = keyof typeof iconSize;
+
+/** Sabit bileşen ölçüleri (bileşenlerde ham piksel yerine). */
+export const control = {
+  heightSm: 36,
+  heightMd: 48,
+  heightLg: 56,
+  checkbox: 24,
+  colorSwatch: 28,
+  progressHeight: 6,
+} as const;
