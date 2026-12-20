@@ -10,6 +10,8 @@ web-build/
 ios/
 android/
 .next/
+# Next.js her derlemede yeniden üretir; tipler apps/admin/src/next-types.d.ts içinde
+next-env.d.ts
 .vercel/
 .turbo/
 # Ortam değişkenleri — asla commit edilmez (spec §16.7)
