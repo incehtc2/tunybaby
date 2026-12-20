@@ -1,5 +1,5 @@
 /**
- * Renk token'ları (spec §6.2). Bileşenler ham hex kullanmaz; yalnızca bu anahtarları kullanır.
+ * Renk token'ları (spec §6.2). Stil: sıcak krem keten zemin + şampanya/koyu altın (Gemini stil kılavuzu). Bileşenler ham hex kullanmaz; yalnızca bu anahtarları kullanır.
  * Gerekçe ve kontrast tablosu: docs/faz-0/01-marka-kimligi.md
  */
 
@@ -10,6 +10,8 @@ export interface ColorTokens {
   primarySubtle: string; // çok açık vurgu zemini
   primaryStrong: string; // metin, bağlantı, ikon, odak çerçevesi
   onPrimary: string;
+  /** Koyu altın: süs, ikon, ayraç, büyük başlık detayı. Normal metin için KULLANILMAZ (yalnız ≥ 3:1). */
+  accent: string;
   // Nötr (kağıt)
   background: string;
   surface: string;
@@ -48,88 +50,90 @@ export interface ColorTokens {
 }
 
 export const lightColors: ColorTokens = {
-  primary: '#6FA8C8',
-  primaryHover: '#5E98B9',
-  primarySubtle: '#E6F0F6',
-  primaryStrong: '#2F6F91',
-  onPrimary: '#1F1F1F',
+  primary: '#C4A468',
+  primaryHover: '#B8975A',
+  primarySubtle: '#F1E6CF',
+  primaryStrong: '#7A5A22',
+  onPrimary: '#2B241B',
+  accent: '#A27D45',
 
-  background: '#FFFFFF',
-  surface: '#F7F5F2',
-  surfaceRaised: '#FFFFFF',
-  border: '#E7E3DD',
-  borderStrong: '#8C857D',
+  background: '#F7F2EA',
+  surface: '#EFE7DA',
+  surfaceRaised: '#FBF8F3',
+  border: '#E4D9C6',
+  borderStrong: '#877C6A',
 
-  textPrimary: '#1F1F1F',
-  textSecondary: '#5E5A55',
-  textTertiary: '#716B64',
-  textInverse: '#FFFFFF',
+  textPrimary: '#2B241B',
+  textSecondary: '#5F5547',
+  textTertiary: '#6E6354',
+  textInverse: '#FBF8F3',
 
-  success: '#2A7148',
-  successBg: '#E7F3EC',
-  warning: '#8A5A00',
-  warningBg: '#FBF1DD',
-  error: '#B3261E',
-  errorBg: '#FBE9E7',
-  info: '#2F6F91',
-  infoBg: '#E6F0F6',
+  success: '#2A6B44',
+  successBg: '#E6F0E4',
+  warning: '#875400',
+  warningBg: '#F8EBD3',
+  error: '#A8321F',
+  errorBg: '#F9E6E0',
+  info: '#7A5A22',
+  infoBg: '#F1E6CF',
 
-  price: '#1F1F1F',
-  priceSale: '#B3261E',
-  priceOld: '#716B64',
+  price: '#2B241B',
+  priceSale: '#A8321F',
+  priceOld: '#6E6354',
 
-  stockOk: '#2A7148',
-  stockLow: '#8A5A00',
-  stockOut: '#716B64',
+  stockOk: '#2A6B44',
+  stockLow: '#875400',
+  stockOut: '#6E6354',
 
-  skeleton: '#EEEBE6',
-  skeletonHighlight: '#F7F5F2',
-  overlay: 'rgba(20, 24, 27, 0.48)',
-  focusRing: '#2F6F91',
-  imageBackdrop: '#F7F5F2',
+  skeleton: '#EAE1D2',
+  skeletonHighlight: '#F3EDE3',
+  overlay: 'rgba(43, 36, 27, 0.48)',
+  focusRing: '#7A5A22',
+  imageBackdrop: '#F3EDE3',
 };
 
 export const darkColors: ColorTokens = {
-  primary: '#6FA8C8',
-  primaryHover: '#86B7D2',
-  primarySubtle: '#1E2D36',
-  primaryStrong: '#9CC6DD',
-  onPrimary: '#14181B',
+  primary: '#C9A35E',
+  primaryHover: '#D6B373',
+  primarySubtle: '#2E2619',
+  primaryStrong: '#DDBF85',
+  onPrimary: '#1A1612',
+  accent: '#C9A35E',
 
-  background: '#14181B',
-  surface: '#1C2125',
-  surfaceRaised: '#242A2F',
-  border: '#2E353B',
-  borderStrong: '#7D858C',
+  background: '#1A1612',
+  surface: '#221D18',
+  surfaceRaised: '#2A241E',
+  border: '#3A3229',
+  borderStrong: '#8A7F6F',
 
-  textPrimary: '#ECEAE6',
-  textSecondary: '#B6B0A8',
-  textTertiary: '#A9A39B',
-  textInverse: '#14181B',
+  textPrimary: '#F1EADD',
+  textSecondary: '#C2B6A3',
+  textTertiary: '#AFA390',
+  textInverse: '#1A1612',
 
-  success: '#81C995',
-  successBg: '#1B2B21',
-  warning: '#E8B45A',
-  warningBg: '#2E2615',
-  error: '#F28B82',
-  errorBg: '#33201F',
-  info: '#9CC6DD',
-  infoBg: '#1E2D36',
+  success: '#86C99A',
+  successBg: '#1C2A20',
+  warning: '#E6B862',
+  warningBg: '#2E2515',
+  error: '#F0907F',
+  errorBg: '#33211D',
+  info: '#DDBF85',
+  infoBg: '#2E2619',
 
-  price: '#ECEAE6',
-  priceSale: '#F28B82',
-  priceOld: '#A9A39B',
+  price: '#F1EADD',
+  priceSale: '#F0907F',
+  priceOld: '#AFA390',
 
-  stockOk: '#81C995',
-  stockLow: '#E8B45A',
-  stockOut: '#A9A39B',
+  stockOk: '#86C99A',
+  stockLow: '#E6B862',
+  stockOut: '#AFA390',
 
-  skeleton: '#242A2F',
-  skeletonHighlight: '#2E353B',
+  skeleton: '#2A241E',
+  skeletonHighlight: '#3A3229',
   overlay: 'rgba(0, 0, 0, 0.6)',
-  focusRing: '#9CC6DD',
+  focusRing: '#DDBF85',
   // Koyu temada saf beyaz ürün zemini göz yorar; hafif kırık ton kullanılır.
-  imageBackdrop: '#D9D5CF',
+  imageBackdrop: '#E3DACB',
 };
 
 export type ColorScheme = 'light' | 'dark';

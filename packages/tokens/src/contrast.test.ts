@@ -35,6 +35,8 @@ const pairs: Pair[] = [
   ['borderStrong', 'background', WCAG_AA.ui],
   ['borderStrong', 'surface', WCAG_AA.ui],
   ['focusRing', 'background', WCAG_AA.ui],
+  ['accent', 'background', WCAG_AA.ui],
+  ['accent', 'surface', WCAG_AA.ui],
 ];
 
 describe.each<ColorScheme>(['light', 'dark'])('%s tema kontrastı', (scheme) => {
@@ -48,7 +50,7 @@ describe('contrastRatio', () => {
   it('siyah/beyaz 21:1', () => {
     expect(contrastRatio('#000000', '#FFFFFF')).toBeCloseTo(21, 5);
   });
-  it('marka mavisinin beyazda metin olarak kullanılamayacağını belgeler', () => {
-    expect(contrastRatio('#6FA8C8', '#FFFFFF')).toBeLessThan(WCAG_AA.ui);
+  it('şampanya altının kremde metin olarak kullanılamayacağını belgeler', () => {
+    expect(contrastRatio('#C4A468', '#F7F2EA')).toBeLessThan(WCAG_AA.text);
   });
 });

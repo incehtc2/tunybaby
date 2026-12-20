@@ -1,7 +1,9 @@
 import '@/i18n';
 import '@/lib/network';
-import { Manrope_400Regular, Manrope_600SemiBold, useFonts } from '@expo-google-fonts/manrope';
+import { CormorantGaramond_600SemiBold } from '@expo-google-fonts/cormorant-garamond';
+import { Montserrat_400Regular, Montserrat_600SemiBold } from '@expo-google-fonts/montserrat';
 import { QueryClientProvider } from '@tanstack/react-query';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -16,7 +18,11 @@ void SplashScreen.preventAutoHideAsync();
 function RootNavigator() {
   const theme = useTheme();
   const status = useSession((s) => s.status);
-  const [fontsLoaded] = useFonts({ Manrope_400Regular, Manrope_600SemiBold });
+  const [fontsLoaded] = useFonts({
+    Montserrat_400Regular,
+    Montserrat_600SemiBold,
+    CormorantGaramond_600SemiBold,
+  });
   const ready = fontsLoaded && status !== 'loading';
 
   useEffect(() => {

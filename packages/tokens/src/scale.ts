@@ -39,9 +39,11 @@ export type RadiusToken = keyof typeof radius;
 
 export const borderWidth = { hairline: 1, strong: 1.5, focus: 2 } as const;
 
+/** Gövde/arayüz: Montserrat. Başlık: Cormorant Garamond (logodaki zarif serif). */
 export const fontFamily = {
-  regular: 'Manrope_400Regular',
-  semibold: 'Manrope_600SemiBold',
+  regular: 'Montserrat_400Regular',
+  semibold: 'Montserrat_600SemiBold',
+  serif: 'CormorantGaramond_600SemiBold',
 } as const;
 
 export const fontWeight = { regular: '400', semibold: '600' } as const;
@@ -89,27 +91,28 @@ export interface TextStyleToken {
 
 const t = (
   size: keyof typeof fontSize,
-  weight: 'regular' | 'semibold',
+  weight: 'regular' | 'semibold' | 'serif',
   extra: Partial<TextStyleToken> = {},
 ): TextStyleToken => ({
   fontFamily: fontFamily[weight],
-  fontWeight: fontWeight[weight],
+  fontWeight: fontWeight[weight === 'serif' ? 'semibold' : weight],
   fontSize: fontSize[size],
   lineHeight: lineHeight[size],
   ...extra,
 });
 
 export const typography: Record<TextVariant, TextStyleToken> = {
-  display: t('3xl', 'semibold', { letterSpacing: -0.5 }),
-  title: t('2xl', 'semibold', { letterSpacing: -0.3 }),
-  heading: t('xl', 'semibold'),
+  // Serif başlıklar: Cormorant'ın x-yüksekliği küçük olduğundan bir kademe büyük ve hafif açık aralıklı.
+  display: t('3xl', 'serif', { fontSize: 38, lineHeight: 44, letterSpacing: 0.2 }),
+  title: t('2xl', 'serif', { fontSize: 32, lineHeight: 38, letterSpacing: 0.2 }),
+  heading: t('xl', 'serif', { fontSize: 25, lineHeight: 30 }),
   subheading: t('lg', 'semibold'),
   body: t('md', 'regular'),
   bodyStrong: t('md', 'semibold'),
   caption: t('sm', 'regular'),
   label: t('sm', 'semibold'),
   // Büyük harf yalnızca kısa etiketlerde (beden, rozet) — spec §6.3
-  overline: t('xs', 'semibold', { letterSpacing: 0.8, textTransform: 'uppercase' }),
+  overline: t('xs', 'semibold', { letterSpacing: 1.6, textTransform: 'uppercase' }),
 };
 
 export const motion = {
