@@ -14,14 +14,28 @@ const variant = {
 }[APP_ENV];
 
 // TODO(spec): Bundle kimliği ve Expo hesabı kullanıcıya ait (§1.2). Varsayılan değer geçicidir.
-const BUNDLE_ID = `app.tunybaby.mobile${variant.bundleSuffix}`;
+const BUNDLE_ID = `${process.env.APP_BUNDLE_ID ?? 'app.tunybaby.mobile'}${variant.bundleSuffix}`;
+
+// EAS (spec §1.2: Expo hesabı kullanıcınındır). `eas init` sonrası .env.local veya EAS ortamına yazılır.
+const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID;
+const EXPO_OWNER = process.env.EXPO_OWNER;
+
+/**
+ * Yerel yapılandırma renkleri (açılış ekranı, Android ikon zemini). Uygulama koşmadan önce
+ * kullanıldıkları için token paketinden okunamaz; packages/tokens lightColors.background ve
+ * darkColors.background ile aynı tutulmalıdır.
+ */
+const NATIVE_BG = { light: '#F7F2EA', dark: '#1A1612' } as const;
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: variant.name,
   slug: 'tunybaby',
+  ...(EXPO_OWNER ? { owner: EXPO_OWNER } : {}),
   scheme: 'tunybaby',
   version: '0.1.0',
+  // Yerel kod değişmeden yayınlanan sürümler aynı çalışma zamanını paylaşır.
+  runtimeVersion: { policy: 'appVersion' },
   orientation: 'portrait',
   icon: './assets/icon.png',
   // Açık/koyu tema sistem ayarını izler (spec §5.11)
@@ -34,7 +48,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   android: {
     package: BUNDLE_ID,
     adaptiveIcon: {
-      backgroundColor: '#F7F5F2',
+      backgroundColor: NATIVE_BG.light,
       foregroundImage: './assets/android-icon-foreground.png',
       backgroundImage: './assets/android-icon-background.png',
       monochromeImage: './assets/android-icon-monochrome.png',
@@ -65,11 +79,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       {
         image: './assets/splash-icon.png',
         imageWidth: 160,
-        backgroundColor: '#F7F5F2',
-        dark: { backgroundColor: '#14181B' },
+        backgroundColor: NATIVE_BG.light,
+        dark: { backgroundColor: NATIVE_BG.dark },
       },
     ],
   ],
   experiments: { typedRoutes: true },
-  extra: { appEnv: APP_ENV },
+  extra: {
+    appEnv: APP_ENV,
+    ...(EAS_PROJECT_ID ? { eas: { projectId: EAS_PROJECT_ID } } : {}),
+  },
 });
