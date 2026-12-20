@@ -15,7 +15,7 @@ describe('seed.sql', () => {
       inStock: (await tx.query('select sku from product_variants where stock_qty > 0')).rows.length,
     }));
     expect(res.roots).toBe(8);
-    expect(res.products).toBe(25);
+    expect(res.products).toBe(34);
     expect(res.inStock).toBeGreaterThan(50);
   });
 

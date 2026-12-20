@@ -116,7 +116,35 @@ from (values
   ('kislik-set', 'Kışlık set', 'Tulum, şapka ve eldivenden oluşan kışlık set.',
    null, 'kislik-set', 'unisex', '%80 pamuk %20 polyester', 'zipper', false, 30, '{wash_30,no_bleach,no_tumble,iron_low}', '{skin_friendly}', 'relaxed', null, null, 129990, 149990, 85, 14),
   ('bayram-seti', 'Bayram seti', 'Gömlek görünümlü body ve pantolondan oluşan bayram seti.',
-   null, 'bayram-seti', 'boy', '%100 pamuk', 'snap', false, 30, '{wash_30,no_bleach,tumble_low,iron_low}', '{buttonless}', 'regular', null, null, 99990, null, 60, 120)
+   null, 'bayram-seti', 'boy', '%100 pamuk', 'snap', false, 30, '{wash_30,no_bleach,tumble_low,iron_low}', '{buttonless}', 'regular', null, null, 99990, null, 60, 120),
+  -- Faz 6: demo görsellerine göre eklenen ürünler (data/images/manifest.json)
+  ('firfir-yakali-tulum', 'Fırfır yakalı tulum', 'Çiçek desenli, fırfır yakalı patikli tulum.',
+   'Önden çıtçıtlı; bez değişimi için bacak içi de açılır. Saç bandı hediye.',
+   'kiz-bebek-tulum', 'girl', '%100 organik pamuk', 'snap', false, 40, '{wash_40,no_bleach,tumble_low,iron_low}', '{skin_friendly,organic,buttonless}', 'regular', null, null, 59990, null, 260, 9),
+  ('hastane-cikisi-seti', 'Hastane çıkışı seti', 'Zıbın, body, pantolon, şapka, eldiven, önlük ve battaniyeden oluşan set.',
+   'İlk günler için her şey tek kutuda. Bağcıksız zıbın, tırnak eldiveni ve örgü battaniye.',
+   'yenidogan-seti', 'unisex', '%100 organik pamuk', 'snap', false, 40, '{wash_40,no_bleach,tumble_low,iron_low}', '{skin_friendly,organic,buttonless}', 'regular', null, null, 149990, null, 140, 4),
+  ('tembel-hayvan-zibin-seti', 'Tembel hayvan desenli zıbın seti', 'Nakışlı battaniye, zıbın, pantolon, şapka, önlük ve peluş oyuncak.',
+   'Uyku temalı nakışlar. Peluş oyuncak 0 ay ve üzeri için uygundur.',
+   'yenidogan', 'unisex', '%100 pamuk', 'snap', false, 40, '{wash_40,no_bleach,tumble_low,iron_low}', '{skin_friendly,buttonless}', 'regular', null, null, 119990, 139990, 75, 11),
+  ('orgu-kazak-kadife-pantolon', 'Örgü kazak ve kadife pantolon', 'Omzu düğmeli örgü kazak ve lastikli kadife pantolon.',
+   'Kazak omzundan açılır, başa kolay geçer. Pantolonun beli lastikli.',
+   'erkek-cocuk-pantolon', 'boy', 'Kazak %100 pamuk örgü, pantolon %100 pamuk kadife', 'button', true, 30, '{wash_30,no_bleach,no_tumble,dry_flat}', '{skin_friendly}', 'relaxed', 'Bel bağcığı çocuğun boynuna ulaşmayacak şekilde bağlanmalıdır.', 'Model 92 cm, 2–3 yaş bedeni giyiyor.', 89990, null, 110, 7),
+  ('salopet-takimi', 'Salopet takımı', 'Keten görünümlü salopet, ekose gömlek ve uzun kollu body.',
+   'Salopet askıları ayarlanabilir; yanlardan düğmeli.',
+   'erkek-cocuk-pantolon', 'boy', '%100 pamuk', 'button', false, 30, '{wash_30,no_bleach,tumble_low,iron_low}', '{skin_friendly}', 'relaxed', null, null, 94990, 109990, 90, 16),
+  ('nakisli-muslin-elbise', 'Nakışlı müslin elbise', 'Göğsü nakışlı, fırfır kollu müslin elbise.',
+   'Krem örgü hırka ve külotlu çorapla kombinlenebilir.',
+   'kiz-cocuk-elbise', 'girl', '%100 organik pamuk müslin', 'back_closure', false, 30, '{wash_30,no_bleach,tumble_low,iron_low}', '{skin_friendly,organic}', 'regular', null, 'Model 88 cm, 18–24 ay bedeni giyiyor.', 69990, null, 170, 6),
+  ('muslin-tulum', 'Müslin tulum', 'Bebe yakalı, kısa kollu müslin tulum.',
+   'İki kat müslin; yaz için nefes alır. Bacak uçları lastikli.',
+   'unisex-bebek-tulum', 'unisex', '%100 organik pamuk müslin', 'snap', false, 30, '{wash_30,no_bleach,tumble_low,iron_low}', '{skin_friendly,organic,buttonless}', 'regular', null, null, 54990, null, 230, 13),
+  ('muslin-askili-takim', 'Müslin askılı takım', 'Kısa kollu müslin gömlek ve askılı şort.',
+   'Askılar çıkarılabilir; şortun beli içten lastikli.',
+   'erkek-bebek-pantolon', 'boy', '%100 organik pamuk müslin', 'button', false, 30, '{wash_30,no_bleach,tumble_low,iron_low}', '{skin_friendly,organic}', 'regular', null, null, 64990, 74990, 150, 19),
+  ('muslin-gomlek-etek', 'Müslin gömlek ve etek takımı', 'Bebe yakalı müslin gömlek ve lastikli etek.',
+   'Fistolu kenarlar, ahşap görünümlü düğmeler.',
+   'kiz-bebek-elbise', 'girl', '%100 organik pamuk müslin', 'button', false, 30, '{wash_30,no_bleach,tumble_low,iron_low}', '{skin_friendly,organic}', 'regular', null, null, 62990, null, 120, 22)
 ) as d(slug, name, descr, long_descr, cat, gender, fabric, closure, cords, wash, care, safety, fit, warning, model,
        price, compare_at, sold, age_days)
 join public.categories c on c.slug = d.cat;
@@ -150,7 +178,19 @@ from (values
   ('orgu-hirka', 'Krem', '#EFE6D8', 'cream', 0), ('orgu-hirka', 'Pudra', '#F2C9CF', 'pink', 1),
   ('yenidogan-hediye-seti', 'Beyaz', '#FAFAF7', 'white', 0),
   ('kislik-set', 'Gri melanj', '#C9C6C1', 'gray', 0), ('kislik-set', 'Krem', '#EFE6D8', 'cream', 1),
-  ('bayram-seti', 'Beyaz', '#FAFAF7', 'white', 0)
+  ('bayram-seti', 'Beyaz', '#FAFAF7', 'white', 0),
+  -- Faz 6: görsellere göre eklenen renkler
+  ('muslin-pijama-takimi', 'Kiremit', '#C9734F', 'red', 2),
+  ('kapitone-mont-lacivert', 'Karamel', '#C69C6D', 'brown', 2),
+  ('firfir-yakali-tulum', 'Adaçayı', '#C5D9C0', 'green', 0), ('firfir-yakali-tulum', 'Pudra', '#F2C9CF', 'pink', 1),
+  ('hastane-cikisi-seti', 'Pudra', '#F2C9CF', 'pink', 0), ('hastane-cikisi-seti', 'Buz mavisi', '#CFE3EE', 'blue', 1),
+  ('tembel-hayvan-zibin-seti', 'Krem', '#EFE6D8', 'cream', 0),
+  ('orgu-kazak-kadife-pantolon', 'Adaçayı', '#C5D9C0', 'green', 0),
+  ('salopet-takimi', 'Kiremit', '#C9734F', 'red', 0),
+  ('nakisli-muslin-elbise', 'Pudra', '#F2C9CF', 'pink', 0),
+  ('muslin-tulum', 'Krem', '#EFE6D8', 'cream', 0),
+  ('muslin-askili-takim', 'Krem', '#EFE6D8', 'cream', 0), ('muslin-askili-takim', 'Adaçayı', '#C5D9C0', 'green', 1),
+  ('muslin-gomlek-etek', 'Hardal', '#E7C46A', 'yellow', 0)
 ) as x(slug, name, hex, family, ord)
 join public.products p on p.slug = x.slug;
 
@@ -172,7 +212,7 @@ join lateral (
   select sz.size::public.size_code as size, sz.ord
   from (values ('0-3m', 0), ('3-6m', 1), ('6-9m', 2), ('9-12m', 3), ('12-18m', 4), ('18-24m', 5), ('2-3y', 6)) sz(size, ord)
   where case
-    when p.slug in ('yenidogan-zibin-seti', 'yenidogan-hediye-seti') then sz.ord <= 1
+    when p.slug in ('yenidogan-zibin-seti', 'yenidogan-hediye-seti', 'hastane-cikisi-seti', 'tembel-hayvan-zibin-seti') then sz.ord <= 1
     when c.slug like '%-cocuk-%' then sz.ord >= 4
     when c.slug like 'aksesuar-%' then sz.ord <= 4
     else sz.ord <= 5
@@ -183,7 +223,9 @@ join lateral (
 insert into public.collections (slug, title, subtitle, sort_order, is_active) values
   ('kis-koleksiyonu', 'Kış koleksiyonu', 'Sıcak tutan, hafif katmanlar.', 10, true),
   ('organik-seri', 'Organik seri', 'Sertifikalı organik pamuktan.', 20, true),
-  ('ilk-gunler', 'İlk günler', 'Yenidoğan için temel parçalar.', 30, true);
+  ('ilk-gunler', 'İlk günler', 'Yenidoğan için temel parçalar.', 30, true),
+  ('muslin-seckisi', 'Müslin seçkisi', 'Nefes alan müslin, yaz ve dört mevsim.', 40, true),
+  ('kampanyali-urunler', 'Kampanyalı ürünler', 'İndirimli seçili parçalar.', 50, true);
 
 insert into public.collection_products (collection_id, product_id, sort_order)
 select col.id, p.id, row_number() over (partition by col.id order by p.sold_count desc)
@@ -191,13 +233,19 @@ from public.collections col
 join public.products p on
   (col.slug = 'kis-koleksiyonu' and p.slug in ('kapusonlu-tulum', 'kapitone-mont-pudra', 'kapitone-mont-lacivert', 'kapusonlu-mont-cocuk', 'kislik-set', 'orgu-sapka', 'orgu-hirka'))
   or (col.slug = 'organik-seri' and 'organic' = any (p.safety_tags))
-  or (col.slug = 'ilk-gunler' and p.slug in ('yenidogan-zibin-seti', 'organik-pamuk-body', 'citcitli-body-uclu-pudra', 'citcitli-body-uclu-mavi', 'yenidogan-hediye-seti', 'muslin-bandana'));
+  or (col.slug = 'ilk-gunler' and p.slug in ('yenidogan-zibin-seti', 'organik-pamuk-body', 'citcitli-body-uclu-pudra', 'citcitli-body-uclu-mavi', 'yenidogan-hediye-seti', 'muslin-bandana', 'hastane-cikisi-seti', 'tembel-hayvan-zibin-seti'))
+  or (col.slug = 'muslin-seckisi' and p.fabric_composition ilike '%müslin%')
+  or (col.slug = 'kampanyali-urunler' and p.compare_at_kurus is not null);
 
--- Ana sayfa banner'ları. demo:// görselleri uygulamada marka kartı olarak çizilir (gerçek fotoğraf yok, §1.2).
+-- Ana sayfa banner'ları (data/images/manifest.json ile aynı sıra ve bağlantılar).
+-- demo:// görselleri uygulamada marka kartı olarak çizilir. Gerçek görseller `pnpm images:upload` ile
+-- Supabase Storage'a yüklenince image_url / image_url_mobile güncellenir.
 insert into public.banners (placement, image_url, alt_text, title, link_type, link_target, sort_order, is_active) values
-  ('home_hero', 'demo://winter', 'Kış koleksiyonu', 'Kışa yumuşak bir başlangıç', 'collection', 'kis-koleksiyonu', 10, true),
-  ('home_hero', 'demo://organic', 'Organik seri', 'Organik pamuk, cilde nazik', 'collection', 'organik-seri', 20, true),
-  ('home_hero', 'demo://newborn', 'Yenidoğan', 'İlk günler için her şey', 'category', 'yenidogan', 30, true);
+  ('home_hero', 'demo://organic', 'Krem odada oyuncak ayılarla duran iki çocuk, keten giysilerle', 'Yumuşak dokular, sakin günler', 'collection', 'organik-seri', 10, true),
+  ('home_hero', 'demo://winter', 'Müslin mont seçkisi: pudra ve karamel kapitone mont giyen iki bebek', 'Kışa yumuşak bir başlangıç', 'collection', 'kis-koleksiyonu', 20, true),
+  ('home_hero', 'demo://newborn', 'Hediye seti: müslin gömlekler, patik ve hediye kutusu', 'İlk günler için her şey', 'collection', 'ilk-gunler', 30, true),
+  ('home_hero', 'demo://muslin', 'Müslin seçkisi: krem ve bej müslin giysili iki bebek', 'Müslin seçkisi', 'collection', 'muslin-seckisi', 40, true),
+  ('home_hero', 'demo://sale', 'Kampanyalı koleksiyon: pastel müslin gömlekler, elbise ve patikler', 'Kampanyalı ürünler', 'collection', 'kampanyali-urunler', 50, true);
 
 -- Yorumlar (demo, onaylı, doğrulanmış satın alma). Kalıp geri bildirimi ve çocuk ölçüleriyle (§1.1).
 insert into public.reviews (product_id, rating, title, body, size, fit_feedback, child_height_cm, child_weight_kg,

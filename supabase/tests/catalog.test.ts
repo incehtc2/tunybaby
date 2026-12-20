@@ -93,8 +93,10 @@ describe('product_cards', () => {
     );
     expect(slugs(r).sort()).toEqual([
       'citcitli-body-uclu-pudra',
+      'firfir-yakali-tulum',
       'fistolu-elbise',
       'kapitone-mont-pudra',
+      'muslin-gomlek-etek',
       'orgu-hirka',
     ]);
   });
