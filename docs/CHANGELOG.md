@@ -1,5 +1,46 @@
 # Değişiklik Notları
 
+## Faz 6 — Yayın hazırlığı (2026-12-21)
+
+Belgeler: `docs/faz-6/` (güvenlik raporu, kabul kriterleri kanıtları, mağaza metinleri ve gizlilik formları,
+beta test planı, yayın adımları, ekran görüntüsü çekim listesi, mobil ölçümler).
+
+### Güvenlik
+- **Şema güvenlik testleri** (`supabase/tests/security.test.ts`, her CI'da): her tabloda RLS; anonim role
+  yazma politikası yok; görünümler `security_invoker`; tüm `SECURITY DEFINER` fonksiyonlarda sabit
+  `search_path`; anonim kullanıcının çalıştırabildiği yetkili fonksiyonlar yalnızca 9 misafir akışı; panel ve
+  iç yardımcılar (bildirim, denetim kaydı, ödeme kesinleştirme) dışarıya kapalı; hassas tablolar anonime okunmaz.
+- **`pnpm audit`:** yüksek/kritik yok. 12 orta uyarı mobil test araçlarında (`glob`, `minimatch`) ve SVG
+  ayrıştırıcısında (`css-what`); kullanıcı girdisine açık değil (değerlendirme raporda).
+- **Panel başlıkları:** Content-Security-Policy, HSTS, Permissions-Policy (production sunucusunda doğrulandı).
+
+### Mobil
+- **Paket boyutu (spec §8):** Lucide kök importu tüm kütüphaneyi (5.048 ikon) pakete katıyordu; ikonlar artık
+  dosya dosya içe aktarılıyor (`scripts/gen-icons.mjs` → `icons.ts`). Modül 4.233→2.089 (−%51),
+  JS 6,27→3,97 MB (−%37), Hermes 8,65→6,10 MB (−%30), paketleme 22→12,5 sn. Kök import ESLint'te yasak.
+- **Erişilebilirlik denetimi (spec §16.9):** `scripts/a11y-audit.mjs` tüm Pressable/Touchable/TextInput
+  kullanımlarında rol ve etiket arar; `pnpm lint` içinde çalışır. İlk taramada bulunan 2 eksik düzeltildi (33/33).
+- **EAS:** `eas.json` preview (iç dağıtım, Android APK, staging) ve production (mağaza, otomatik sürüm) profilleri.
+  Proje kimliği, sahip ve paket adı ortamdan okunur (testli). `runtimeVersion: appVersion`.
+- **Marka görselleri:** logodan uygulama ikonu, Android uyarlanabilir ikon katmanları, açılış görseli ve favicon
+  üretilir (`scripts/gen-brand-assets.mjs`); renkler token'lardan. Expo şablon görselleri ve eski mavi zemin kalktı.
+
+### Altyapı
+- `apps/admin/next-env.d.ts` git dışına alındı: `next build` dosyayı yeniden yazıp CI biçim adımını kırıyordu.
+- Uzak depo: https://github.com/incehtc2/tunybaby
+
+### Test durumu
+- tokens 58 · domain 131 · admin 18 · supabase 97 · mobile 45. Biçim, lint (erişilebilirlik denetimi dahil),
+  tip kontrolü ve panel derlemesi temiz.
+
+### Açık kalanlar (yayından önce)
+- Gerçek cihazda: soğuk açılış ve fps ölçümü; VoiceOver/TalkBack ile ödeme akışı; iki temada ekran kontrolü;
+  3 dokunuşta sepete ekleme (`04-beta-test-plani.md`).
+- Ekran görüntüleri preview build'den sonra (`06-ekran-goruntuleri.md`).
+- Hesap sahibinin adımları: migration'ların Supabase'e uygulanması, Vercel ve EAS kurulumu (`05-yayin.md`).
+- Gizlilik politikası ve hesap silme için web sayfaları (mağaza zorunluluğu).
+- `expo-dev-client` ve `expo-updates` eklenmedi; panelde nonce tabanlı sıkı CSP yayın sonrası iyileştirme.
+
 ## Faz 5 — Yönetim paneli (2026-12-21)
 
 `apps/admin`: Next.js 16 (App Router, Turbopack) + Supabase (`@supabase/ssr`) + Tailwind 4. Mobil uygulamayla
