@@ -11,6 +11,7 @@ import {
   csvCell,
   dbErrorKey,
   missingVariants,
+  parseCsv,
   parseDashboardRange,
   parseStockCsv,
   productCode,
@@ -229,5 +230,29 @@ describe('yardımcılar', () => {
     expect(dbErrorKey('forbidden')).toBe('errors.forbidden');
     expect(dbErrorKey('new row violates row-level security policy')).toBe('errors.forbidden');
     expect(dbErrorKey('duplicate key value violates unique constraint')).toBe('errors.generic');
+  });
+});
+
+describe('parseCsv', () => {
+  const LF = String.fromCharCode(10);
+  const CRLF = String.fromCharCode(13, 10);
+  it('tırnaklı alanları, kaçışlı tırnağı ve alan içi satır sonunu okur', () => {
+    const csv = 'slug,description' + CRLF + 'body,"Yumuşak, ""organik""' + LF + 'body"' + LF + LF;
+    const r = parseCsv(csv);
+    expect(r.header).toEqual(['slug', 'description']);
+    expect(r.rows).toEqual([{ slug: 'body', description: 'Yumuşak, "organik"' + LF + 'body' }]);
+  });
+  it('noktalı virgül ayracını algılar; eksik hücreler boş olur', () => {
+    expect(parseCsv(['a;b;c', '1;2'].join(LF)).rows).toEqual([{ a: '1', b: '2', c: '' }]);
+  });
+  it('proje şablonunu okur', async () => {
+    const { readFileSync } = await import('node:fs');
+    const text = readFileSync(
+      new URL('../../../../data/templates/products.csv', import.meta.url),
+      'utf8',
+    );
+    const r = parseCsv(text);
+    expect(r.rows.length).toBeGreaterThan(0);
+    expect(r.rows[0]!.slug).toBe('organik-pamuk-body');
   });
 });

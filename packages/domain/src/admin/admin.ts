@@ -445,3 +445,49 @@ export function dbErrorKey(message: string | undefined | null): string {
   if (/^[a-z_]+$/.test(m)) return `errors.${m}`;
   return 'errors.generic';
 }
+
+/**
+ * RFC 4180 CSV ayrıştırıcı: tırnaklı alan, kaçışlı tırnak ("") ve alan içi satır sonu.
+ * Ayraç ilk satırdan seçilir (virgül veya Excel TR'nin noktalı virgülü). Başlık satırı anahtar olur.
+ */
+export function parseCsv(text: string): { header: string[]; rows: Record<string, string>[] } {
+  const src = text.trimStart();
+  const firstLine = src.slice(0, src.search(/\r?\n|$/));
+  const delim =
+    (firstLine.match(/;/g)?.length ?? 0) > (firstLine.match(/,/g)?.length ?? 0) ? ';' : ',';
+  const records: string[][] = [];
+  let row: string[] = [];
+  let cell = '';
+  let quoted = false;
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i]!;
+    if (quoted) {
+      if (ch === '"') {
+        if (src[i + 1] === '"') {
+          cell += '"';
+          i++;
+        } else quoted = false;
+      } else cell += ch;
+    } else if (ch === '"' && cell === '') quoted = true;
+    else if (ch === delim) {
+      row.push(cell);
+      cell = '';
+    } else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && src[i + 1] === '\n') i++;
+      row.push(cell);
+      records.push(row);
+      row = [];
+      cell = '';
+    } else cell += ch;
+  }
+  if (cell !== '' || row.length > 0) {
+    row.push(cell);
+    records.push(row);
+  }
+  const nonEmpty = records.filter((r) => r.some((c) => c.trim() !== ''));
+  const header = (nonEmpty[0] ?? []).map((h) => h.trim().toLowerCase());
+  const rows = nonEmpty
+    .slice(1)
+    .map((r) => Object.fromEntries(header.map((h, j) => [h, r[j] ?? ''])));
+  return { header, rows };
+}
