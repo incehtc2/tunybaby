@@ -48,6 +48,18 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-secure-store',
     'expo-localization',
     'expo-font',
+    // İade talebinde hasar fotoğrafı (spec §5.10). Yalnızca kullanıcı seçtiği fotoğrafı paylaşır.
+    [
+      'expo-image-picker',
+      {
+        photosPermission:
+          'İade talebine hasarlı ürün fotoğrafı eklemek için fotoğraflarına erişim istiyoruz.',
+        cameraPermission:
+          'İade talebine hasarlı ürün fotoğrafı çekmek için kameraya erişim istiyoruz.',
+      },
+    ],
+    // Sipariş durumu bildirimleri (spec §10)
+    'expo-notifications',
     [
       'expo-splash-screen',
       {

@@ -12,6 +12,6 @@ module.exports = {
   },
   // Workspace paketleri TypeScript kaynağı olarak gelir; dönüştürülmeleri gerekir.
   transformIgnorePatterns: [
-    'node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|lucide-react-native|@tuny/.*)',
+    'node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|lucide-react-native|standard-navigation|@tuny/.*)',
   ],
 };
