@@ -518,6 +518,39 @@ describe('dashboard', () => {
     expect(d.todo).toHaveProperty('low_stock_variants');
   });
 
+  it('günler İstanbul takvimine göre: TR gece yarısından hemen sonraki satış bugüne yazılır', async () => {
+    const v = await variantWithStock();
+    const o = await paidOrder([{ variant_id: v.id, qty: 1 }]);
+    // Ödeme anı: bugünün İstanbul gece yarısı + 30 dk (UTC'de hâlâ "dün" 21:30).
+    await db.query(
+      `update orders set paid_at = ((now() at time zone 'Europe/Istanbul')::date::timestamp
+         at time zone 'Europe/Istanbul') + interval '30 minutes' where id = $1`,
+      [o.order_id],
+    );
+    // Beklenen: İstanbul'da bugün ödenmiş, iptal edilmemiş siparişlerin toplamı (bağımsız hesap).
+    const expected = Number(
+      (
+        await db.query<{ s: string }>(
+          `select coalesce(sum(grand_total_kurus), 0)::text as s from orders
+           where status <> 'cancelled' and paid_at >= ((now() at time zone 'Europe/Istanbul')::date::timestamp
+             at time zone 'Europe/Istanbul')`,
+        )
+      ).rows[0]!.s,
+    );
+    const [r] = await call<{
+      d: { revenue_kurus: number; daily: { day: string; revenue_kurus: number }[] };
+    }>(user(adminId), 'select admin_dashboard(1) as d');
+    const today = (
+      await db.query<{ d: string }>(
+        `select to_char((now() at time zone 'Europe/Istanbul')::date, 'YYYY-MM-DD') as d`,
+      )
+    ).rows[0]!.d;
+    expect(r!.d.daily).toHaveLength(1);
+    expect(r!.d.daily[0]!.day).toBe(today);
+    expect(r!.d.daily[0]!.revenue_kurus).toBe(r!.d.revenue_kurus);
+    expect(r!.d.revenue_kurus).toBe(expected);
+  });
+
   it('geçersiz aralık reddedilir', async () => {
     await expect(call(user(adminId), 'select admin_dashboard(0)')).rejects.toThrow(/invalid_range/);
   });

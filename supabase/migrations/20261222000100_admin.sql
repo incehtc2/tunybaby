@@ -73,6 +73,9 @@ returns jsonb
 language plpgsql stable security definer set search_path = ''
 as $$
 declare
+  -- Günler mağazanın saat dilimine (İstanbul) göre: aralık başı ve grafik günleri aynı takvimi kullanır.
+  today_tr date := (now() at time zone 'Europe/Istanbul')::date;
+  first_day date;
   since timestamptz;
   result jsonb;
   abandoned int;
@@ -82,7 +85,8 @@ begin
   if p_days is null or p_days not between 1 and 365 then
     raise exception 'invalid_range' using errcode = 'P0001';
   end if;
-  since := date_trunc('day', now()) - make_interval(days => p_days - 1);
+  first_day := today_tr - (p_days - 1);
+  since := first_day::timestamp at time zone 'Europe/Istanbul';
 
   -- TODO(spec): Misafir sepeti cihazda tutulduğu için terk oranı yalnızca giriş yapmış kullanıcıların
   -- sunucu sepetlerinden hesaplanır. Analitik (§12) eklendiğinde checkout_started olayıyla değiştirilecek.
@@ -99,7 +103,7 @@ begin
     where paid_at >= since and status <> 'cancelled'
   ),
   days as (
-    select d::date as day from generate_series(since, date_trunc('day', now()), interval '1 day') d
+    select d::date as day from generate_series(first_day::timestamp, today_tr::timestamp, interval '1 day') d
   )
   select jsonb_build_object(
     'days', p_days,
