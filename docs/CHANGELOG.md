@@ -1,5 +1,43 @@
 # Değişiklik Notları
 
+## Faz 4 — Sipariş sonrası (2026-12-21)
+
+### Sunucu (Postgres fonksiyonları)
+- `get_order_detail`: kalemler (iade edilen adet, değerlendirildi mi), kargo zaman çizelgesi, iadeler,
+  ödeme özeti (kartın son 4 hanesi), adres snapshot'ı. Sahiplik: kullanıcı veya misafir erişim anahtarı.
+- `advance_demo_order`: spec §1.2 "takip adımları örnek verilerle simüle edilir". Ödemeden sonra her
+  `store_settings.demo_step_seconds` (varsayılan 2 dk) bir adım: hazırlanıyor → kargoya verildi (takip no)
+  → dağıtımda → teslim edildi. İadeler de aynı şekilde ilerler. Zorunlu bildirimler üretilir (spec §10):
+  kargoya verildi, teslim edildi, iade onaylandı, iade tamamlandı; değerlendirme çağrısı bir kez.
+- `request_return`: teslim edilmiş, 14 gün içinde, açık iade yokken; adet sınırı, hasarlıda fotoğraf zorunlu,
+  iade kodu (IADE-XXXXXXXX), iade tutarı. Kısmi/tam iadede sipariş ve ödeme durumu güncellenir.
+- `submit_review`: teslim alınmış siparişte ürün varsa "doğrulanmış satın alma"; moderasyona düşer.
+- `lookup_guest_order`: misafir için sipariş no + e-posta → erişim anahtarı.
+- Supabase'de özel `return-photos` deposu: kullanıcı yalnızca kendi klasörüne yazar/okur.
+
+### Ekranlar
+- **Siparişlerim:** liste, durum rozetleri; misafir için **Sipariş sorgula**.
+- **Sipariş detayı:** kargo zaman çizelgesi ve takip no (30 sn'de bir canlı yenileme), ürünler,
+  adres, ödeme özeti, **e-Arşiv fatura PDF'i** (DEMO işaretli; token renkleri, i18n metinleri), iade uygunluğu
+  (süre dolmuşsa buton gizlenir ve neden açıklanır), iade talepleri ve zaman çizelgeleri.
+- **İade talebi:** ürün/adet seçimi, neden, hasarda fotoğraf (galeriden, Supabase Storage), not,
+  tahmini iade tutarı → iade kodu + QR.
+- **Değerlendirme:** puan, kalıp geri bildirimi, isteğe bağlı çocuk boyu/kilosu (spec §1.1).
+- **Bildirimler:** okunmamış vurgusu, tümünü okundu yap, siparişe git. İlk siparişten sonra açıklayıcı
+  izin ekranı (spec §10), push token kaydı (EAS projectId varsa).
+- **Hesabım:** menü (siparişler, adresler, bildirimler + okunmamış sayısı), bildirim tercihleri (sipariş
+  bildirimi zorunlu; kampanya izni anında kaydedilir ve rıza geçmişine yazılır).
+- **Adreslerim:** liste, ekleme (il seçicili form), varsayılan yapma, silme.
+- Yeni UI bileşenleri: `Timeline` (durumu metinle de söyler), `ListRow`.
+
+### Test durumu
+- tokens 58 · domain 128 · supabase 88 (Faz 5 admin testleri dahil) · mobile 43. Android paketlemesi başarılı.
+
+### Bilinen eksikler
+- Sunucudan push gönderimi (Edge Function + Expo Push API) ve sessiz saat ertelemesi.
+- Çocuk profili ekranı ve profile göre beden filtresi; ilçe listesi; hijyen ürünü iade istisnası.
+- Değerlendirme çağrısı demoda teslimle birlikte; gerçek akışta teslimden 3–7 gün sonra (`TODO(spec)`).
+
 ## Faz 3 — Satın alma (2026-12-20)
 
 ### Sunucu (Postgres fonksiyonları, spec §3.2)
