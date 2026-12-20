@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { memo } from 'react';
 import { View } from 'react-native';
+import { isPhotoUrl } from '@/features/catalog/media';
 import type { ArtKind } from '@/features/catalog/types';
 import { useTheme } from '@/theme/theme';
 import { ProductArt } from './ProductArt';
@@ -31,7 +32,7 @@ export const ProductImage = memo(function ProductImage({
   aspectRatio,
 }: ProductImageProps) {
   const theme = useTheme();
-  const real = !!url && /^https:\/\//.test(url);
+  const real = isPhotoUrl(url);
   return (
     <View
       accessible

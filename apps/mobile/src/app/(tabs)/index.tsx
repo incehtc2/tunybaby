@@ -1,4 +1,5 @@
 import { COLOR_FAMILY_SWATCH } from '@tuny/domain';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Check, Search } from '@/components/ui/icons';
 import { useMemo } from 'react';
@@ -10,6 +11,7 @@ import { ProductRail } from '@/components/product/ProductRail';
 import { Screen, SectionHeader, StateView, Text } from '@/components/ui';
 import { CartButton } from '@/features/cart/CartButton';
 import { HeroCarousel } from '@/features/catalog/components/HeroCarousel';
+import { isPhotoUrl } from '@/features/catalog/media';
 import {
   useBanners,
   useCardsByIds,
@@ -183,17 +185,28 @@ export default function DiscoverScreen() {
                           </Text>
                         ) : null}
                       </View>
-                      <View style={{ width: '40%' }}>
-                        <ProductArt
-                          kind={(['mont', 'body', 'set'] as const)[i % 3]!}
-                          color={
-                            [
-                              COLOR_FAMILY_SWATCH.gray,
-                              COLOR_FAMILY_SWATCH.green,
-                              COLOR_FAMILY_SWATCH.cream,
-                            ][i % 3]!
-                          }
-                        />
+                      <View style={{ width: '40%', backgroundColor: theme.colors.imageBackdrop }}>
+                        {isPhotoUrl(c.coverUrl) ? (
+                          // Kart etiketi başlık ve alt başlığı zaten okur; kapak dekoratiftir.
+                          <Image
+                            source={{ uri: c.coverUrl }}
+                            contentFit="cover"
+                            cachePolicy="memory-disk"
+                            accessibilityIgnoresInvertColors
+                            style={{ flex: 1 }}
+                          />
+                        ) : (
+                          <ProductArt
+                            kind={(['mont', 'body', 'set'] as const)[i % 3]!}
+                            color={
+                              [
+                                COLOR_FAMILY_SWATCH.gray,
+                                COLOR_FAMILY_SWATCH.green,
+                                COLOR_FAMILY_SWATCH.cream,
+                              ][i % 3]!
+                            }
+                          />
+                        )}
                       </View>
                     </Pressable>
                   ))}

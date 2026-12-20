@@ -1,4 +1,4 @@
-import { defaultColorId, sizeOptionsForColor, type SizeCode } from '@tuny/domain';
+import { sizeOptionsForColor, type SizeCode } from '@tuny/domain';
 import * as Haptics from 'expo-haptics';
 import * as Linking from 'expo-linking';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
@@ -28,6 +28,7 @@ import { ProductGallery } from '@/features/catalog/components/pdp/ProductGallery
 import { ReviewsSection } from '@/features/catalog/components/pdp/ReviewsSection';
 import { SizeFinderSheet } from '@/features/catalog/components/pdp/SizeFinderSheet';
 import { ColorPicker, SizePicker } from '@/features/catalog/components/pdp/VariantPicker';
+import { pickDefaultColorId } from '@/features/catalog/media';
 import { createStockAlert, useProduct, useReviewStats } from '@/features/catalog/product-api';
 import { useCardsByIds, useCompleteTheLook } from '@/features/catalog/queries';
 import { useRecent } from '@/features/catalog/recent';
@@ -84,7 +85,7 @@ export default function ProductScreen() {
   }, [p, addViewed]);
 
   // Kullanıcı renk seçmediyse stoğu olan ilk renk (render sırasında türetilir).
-  const colorId = pickedColorId ?? (p ? defaultColorId(p.colors, p.variants) : null);
+  const colorId = pickedColorId ?? (p ? pickDefaultColorId(p.colors, p.variants, p.images) : null);
   const color = p?.colors.find((c) => c.id === colorId);
   const options = useMemo(
     () => (p && colorId ? sizeOptionsForColor(p.variants, colorId) : []),

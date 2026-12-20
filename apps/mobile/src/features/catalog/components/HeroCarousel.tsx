@@ -1,4 +1,5 @@
 import { COLOR_FAMILY_SWATCH } from '@tuny/domain';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Pause, Play } from '@/components/ui/icons';
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
@@ -16,6 +17,7 @@ import { IconButton, PagerDots, Skeleton, Text } from '@/components/ui';
 import { useReducedMotion } from '@/theme/motion';
 import { useTheme } from '@/theme/theme';
 import type { Banner } from '../api';
+import { isPhotoUrl } from '../media';
 import type { ArtKind } from '../types';
 
 /** Otomatik kaydırma: kısa ilk gösterimden sonra durur (spec §5.2). */
@@ -27,7 +29,13 @@ const DEMO_ART: Record<string, { kind: ArtKind; color: string }> = {
   winter: { kind: 'mont', color: COLOR_FAMILY_SWATCH.gray },
   organic: { kind: 'body', color: COLOR_FAMILY_SWATCH.green },
   newborn: { kind: 'set', color: COLOR_FAMILY_SWATCH.cream },
+  muslin: { kind: 'pijama', color: COLOR_FAMILY_SWATCH.yellow },
+  sale: { kind: 'elbise', color: COLOR_FAMILY_SWATCH.pink },
 };
+
+/** Kart oranı: fotoğraflı banner'lar mobil 4:5 kırpımla (spec §6.7), çizimler yatay. */
+const PHOTO_ASPECT = 5 / 4;
+const ART_ASPECT = 0.62;
 
 export function bannerHref(b: Banner): string | null {
   if (!b.linkTarget) return null;
@@ -55,7 +63,9 @@ export function HeroCarousel({
   const reduced = useReducedMotion();
   const { width: screen } = useWindowDimensions();
   const width = screen - theme.gutter * 2;
-  const height = width * 0.62;
+  // Kartlar aynı yükseklikte olmalı (yatay kaydırma); en az bir fotoğraf varsa 4:5 kullanılır.
+  const hasPhoto = banners?.some((b) => isPhotoUrl(b.imageUrl)) ?? false;
+  const height = width * (hasPhoto ? PHOTO_ASPECT : ART_ASPECT);
   const ref = useRef<ComponentRef<typeof ScrollView>>(null);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -111,11 +121,60 @@ export function HeroCarousel({
           const demoKey = b.imageUrl.startsWith('demo://') ? b.imageUrl.slice(7) : null;
           const art = demoKey ? DEMO_ART[demoKey] : undefined;
           const href = bannerHref(b);
+          const label = `${b.title ?? b.alt}. ${t('home.bannerPosition', { index: i + 1, total: count })}`;
+
+          if (isPhotoUrl(b.imageUrl)) {
+            return (
+              <Pressable
+                key={b.id}
+                accessibilityRole={href ? 'link' : 'image'}
+                accessibilityLabel={label}
+                onPress={href ? () => router.push(href as never) : undefined}
+                style={{
+                  width,
+                  height,
+                  borderRadius: theme.radius.card,
+                  overflow: 'hidden',
+                  backgroundColor: theme.colors.imageBackdrop,
+                }}
+              >
+                <Image
+                  source={{ uri: b.imageUrl }}
+                  contentFit="cover"
+                  transition={theme.motion.duration.base}
+                  cachePolicy="memory-disk"
+                  accessibilityIgnoresInvertColors
+                  style={{ flex: 1 }}
+                />
+                {/* Metin fotoğraf üstüne doğrudan yazılmaz: krem kart her görselde kontrastı korur. */}
+                <View
+                  style={{
+                    position: 'absolute',
+                    left: theme.space[3],
+                    right: theme.space[3],
+                    bottom: theme.space[3],
+                    padding: theme.space[4],
+                    gap: theme.space[1],
+                    borderRadius: theme.radius.card,
+                    backgroundColor: theme.colors.surfaceRaised,
+                  }}
+                >
+                  <Text variant="overline" color="primaryStrong">
+                    {t('common.demo')}
+                  </Text>
+                  <Text variant="heading" numberOfLines={2}>
+                    {b.title ?? b.alt}
+                  </Text>
+                </View>
+              </Pressable>
+            );
+          }
+
           return (
             <Pressable
               key={b.id}
               accessibilityRole={href ? 'link' : 'image'}
-              accessibilityLabel={`${b.title ?? b.alt}. ${t('home.bannerPosition', { index: i + 1, total: count })}`}
+              accessibilityLabel={label}
               onPress={href ? () => router.push(href as never) : undefined}
               style={{
                 width,
