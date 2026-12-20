@@ -548,6 +548,7 @@ export type Database = {
           estimated_delivery_to: string | null;
           payment_failure_code: string | null;
           paid_at: string | null;
+          review_requested_at: string | null;
         };
         Insert: {
           id?: string;
@@ -576,6 +577,7 @@ export type Database = {
           estimated_delivery_to?: string | null;
           payment_failure_code?: string | null;
           paid_at?: string | null;
+          review_requested_at?: string | null;
         };
         Update: {
           id?: string;
@@ -604,6 +606,7 @@ export type Database = {
           estimated_delivery_to?: string | null;
           payment_failure_code?: string | null;
           paid_at?: string | null;
+          review_requested_at?: string | null;
         };
         Relationships: [
         ];
@@ -1047,6 +1050,7 @@ export type Database = {
           return_code: string | null;
           return_tracking_no: string | null;
           refund_kurus: number | null;
+          events: Json;
         };
         Insert: {
           id?: string;
@@ -1059,6 +1063,7 @@ export type Database = {
           return_code?: string | null;
           return_tracking_no?: string | null;
           refund_kurus?: number | null;
+          events?: Json;
         };
         Update: {
           id?: string;
@@ -1071,6 +1076,7 @@ export type Database = {
           return_code?: string | null;
           return_tracking_no?: string | null;
           refund_kurus?: number | null;
+          events?: Json;
         };
         Relationships: [
           {
@@ -1288,6 +1294,7 @@ export type Database = {
           updated_at: string;
           popular_searches: string[];
           payment_mode: string;
+          demo_step_seconds: number;
         };
         Insert: {
           id?: boolean;
@@ -1297,6 +1304,7 @@ export type Database = {
           updated_at?: string;
           popular_searches?: string[];
           payment_mode?: string;
+          demo_step_seconds?: number;
         };
         Update: {
           id?: boolean;
@@ -1306,6 +1314,7 @@ export type Database = {
           updated_at?: string;
           popular_searches?: string[];
           payment_mode?: string;
+          demo_step_seconds?: number;
         };
         Relationships: [
         ];
@@ -1366,13 +1375,17 @@ export type Database = {
     };
     Functions: {
       add_business_days: { Args: { p_from: string; p_days: number }; Returns: string };
+      advance_demo_order: { Args: { p_order_id: string; p_access_token?: string }; Returns: undefined };
       category_lineage: { Args: { cat_id: string }; Returns: string[] };
       compute_totals: { Args: { p_subtotal: number; p_coupon_type: Database['public']['Enums']['coupon_type']; p_coupon_value: number }; Returns: { subtotal: number; discount: number; shipping: number; grand_total: number }[] };
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
+      get_order_detail: { Args: { p_order_id: string; p_access_token?: string }; Returns: Json };
       get_order_summary: { Args: { p_order_id: string; p_access_token?: string }; Returns: Json };
       has_staff_role: { Args: { roles: Database['public']['Enums']['staff_role'][] }; Returns: boolean };
+      lookup_guest_order: { Args: { p_order_no: string; p_email: string }; Returns: Json };
       place_order: { Args: { p_items: Json; p_address: Json; p_idempotency_key: string; p_expected_total: number; p_accept_terms: boolean; p_guest_email?: string; p_coupon?: string; p_installments?: number; p_is_gift?: boolean; p_gift_note?: string }; Returns: Json };
       quote_cart: { Args: { p_items: Json; p_coupon?: string; p_email?: string }; Returns: Json };
+      request_return: { Args: { p_order_id: string; p_items: Json; p_reason: Database['public']['Enums']['return_reason']; p_access_token?: string; p_note?: string; p_photo_urls?: string[] }; Returns: Json };
       search_products: {
         Args: { q: string };
         Returns: Database['public']['Views']['product_cards']['Row'][];
@@ -1381,6 +1394,7 @@ export type Database = {
       search_suggestions: { Args: { q: string }; Returns: Json };
       set_consent: { Args: { p_consent: Database['public']['Enums']['consent_type']; p_granted: boolean }; Returns: undefined };
       simulate_payment: { Args: { p_order_id: string; p_card_number: string; p_access_token?: string; p_installments?: number }; Returns: Json };
+      submit_review: { Args: { p_product_slug: string; p_rating: number; p_body: string; p_fit: Database['public']['Enums']['fit_feedback']; p_title?: string; p_size?: Database['public']['Enums']['size_code']; p_child_height_cm?: number; p_child_weight_kg?: number }; Returns: string };
       tr_normalize: { Args: { input: string }; Returns: string };
     };
     Enums: {
