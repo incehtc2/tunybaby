@@ -227,3 +227,10 @@ insert into public.product_certificates (product_id, kind, title, is_demo)
 select id, 'conformity', 'Uygunluk belgesi', true from public.products;
 insert into public.product_certificates (product_id, kind, title, is_demo)
 select id, 'azo_dye_test', 'Azo boyar madde testi', true from public.products where 'organic' = any (safety_tags);
+
+-- Demo kuponları (spec §5.7). Kodlar ekranda "Demo" notuyla gösterilir.
+insert into public.coupons (code, type, value, min_order_kurus, ends_at, per_user_limit, is_active) values
+  ('HOSGELDIN10', 'percent', 10, 50000, null, 1, true),
+  ('KARGOBEDAVA', 'free_shipping', 0, 0, null, null, true),
+  ('BAYRAM100', 'fixed', 10000, 75000, null, null, true),
+  ('ESKI20', 'percent', 20, 0, now() - interval '1 day', null, true);

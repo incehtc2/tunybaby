@@ -67,8 +67,10 @@ const fns = await db.query<{
   returns: string;
   setof_rel: string | null;
   setof_kind: string | null;
+  result: string;
 }>(`
   select p.proname as name, pg_get_function_arguments(p.oid) as args, t.typname as returns,
+         pg_get_function_result(p.oid) as result,
          case when p.proretset and t.typrelid <> 0 then rc.relname end as setof_rel,
          case when p.proretset and t.typrelid <> 0 then rc.relkind::text end as setof_kind
   from pg_proc p join pg_namespace n on n.oid = p.pronamespace join pg_type t on t.oid = p.prorettype
@@ -161,9 +163,12 @@ for (const f of fns.rows) {
     .map((a) => a.trim())
     .filter(Boolean)
     .map((a) => {
-      const m = /^(?:VARIADIC\s+)?(\w+)\s+(.+)$/i.exec(a);
+      // "p_coupon text DEFAULT NULL::text" → isteğe bağlı argüman
+      const optional = /\sDEFAULT\s/i.test(a);
+      const m = /^(?:VARIADIC\s+)?(\w+)\s+(.+?)(?:\s+DEFAULT\s+.*)?$/i.exec(a);
       if (!m) return null;
-      const [, name, type] = m;
+      const [, rawName, type] = m;
+      const name = optional ? `${rawName}?` : rawName;
       const variadic = /^VARIADIC/i.test(a);
       const base = type!.replace(/^public\./, '').replace(/\[\]$/, '');
       const t = tsType(type!.endsWith('[]') || variadic ? `_${base}` : base);
@@ -177,6 +182,16 @@ for (const f of fns.rows) {
     out += `${ind(3)}${f.name}: {\n${ind(4)}Args: ${argsType};\n`;
     out += `${ind(4)}Returns: Database['public']['${group}']['${f.setof_rel}']['Row'][];\n`;
     out += `${ind(4)}SetofOptions: { from: '*'; to: '${f.setof_rel}'; isOneToOne: false; isSetofReturn: true };\n${ind(3)}};\n`;
+  } else if (/^TABLE\(/i.test(f.result)) {
+    // RETURNS TABLE(...) → satır nesnesi dizisi
+    const colsTs = f.result
+      .replace(/^TABLE\(/i, '')
+      .replace(/\)$/, '')
+      .split(',')
+      .map((c) => c.trim().split(/\s+/))
+      .map(([n, ...ty]) => `${n}: ${tsType(ty.join(' ').replace(/^public\./, ''))}`)
+      .join('; ');
+    out += `${ind(3)}${f.name}: { Args: ${argsType}; Returns: { ${colsTs} }[] };\n`;
   } else {
     out += `${ind(3)}${f.name}: { Args: ${argsType}; Returns: ${f.returns === 'void' ? 'undefined' : tsType(f.returns)} };\n`;
   }
