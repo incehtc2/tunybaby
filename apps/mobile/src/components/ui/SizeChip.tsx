@@ -1,11 +1,11 @@
-import type { SizeCode } from '@tuny/domain';
+import type { SizeCode, StockState } from '@tuny/domain';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable } from 'react-native';
 import { useTheme } from '@/theme/theme';
 import { Text } from './Text';
 
-export type StockState = { kind: 'ok' } | { kind: 'low'; count: number } | { kind: 'out' };
+export type { StockState } from '@tuny/domain';
 
 export interface SizeChipProps {
   size: SizeCode;
