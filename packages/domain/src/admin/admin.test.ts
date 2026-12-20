@@ -105,7 +105,8 @@ describe('SKU', () => {
 describe('stok CSV', () => {
   it('geçerli satırları okur, hatalıları satır numarasıyla bildirir', () => {
     const r = parseStockCsv(
-      '﻿sku,stock_qty\nTB-BODY01-MAV-0-3M,12\n\nbad sku,3\nTB-BODY01-MAV-3-6M,-1\nTB-BODY01-MAV-0-3M,4',
+      String.fromCharCode(0xfeff) +
+        'sku,stock_qty\nTB-BODY01-MAV-0-3M,12\n\nbad sku,3\nTB-BODY01-MAV-3-6M,-1\nTB-BODY01-MAV-0-3M,4',
     );
     expect(r.items).toEqual([{ sku: 'TB-BODY01-MAV-0-3M', stock_qty: 12 }]);
     expect(r.errors).toEqual([

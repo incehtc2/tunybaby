@@ -372,8 +372,9 @@ export interface StockCsvResult {
 }
 
 export function parseStockCsv(text: string): StockCsvResult {
+  // trimStart, Excel'in eklediği BOM (U+FEFF) karakterini de temizler.
   const lines = text
-    .replace(/^﻿/, '')
+    .trimStart()
     .split(/\r?\n/)
     .map((l) => l.trim());
   const items: StockCsvResult['items'] = [];
