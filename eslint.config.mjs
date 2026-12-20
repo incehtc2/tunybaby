@@ -12,6 +12,8 @@ export default tseslint.config(
       '**/.expo/**',
       '**/coverage/**',
       'apps/mobile/expo-env.d.ts',
+      '**/.next/**',
+      'apps/admin/next-env.d.ts',
       'supabase/functions/**',
     ],
   },
@@ -46,6 +48,24 @@ export default tseslint.config(
         {
           selector: 'Literal[value=/^rgba?\\(/]',
           message: 'Ham rgb/rgba renk yasak (spec §16.4). theme.colors.* token kullanın.',
+        },
+      ],
+    },
+  },
+  {
+    // Yönetim paneli (Next.js): tarayıcı + sunucu kodu, React hook kuralları, ham renk yasağı.
+    files: ['apps/admin/src/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}'],
+    languageOptions: { globals: { ...globals.browser, ...globals.node } },
+    plugins: { 'react-hooks': reactHooks },
+    rules: {
+      ...reactHooks.configs.recommended.rules,
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'Literal[value=/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/]',
+          message:
+            'Ham hex renk yasak (spec §16.4). Tema değişkenlerini (Tailwind token sınıfları) kullanın.',
         },
       ],
     },
