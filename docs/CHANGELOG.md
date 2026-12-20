@@ -25,12 +25,24 @@ beta test planı, yayın adımları, ekran görüntüsü çekim listesi, mobil �
 - **Marka görselleri:** logodan uygulama ikonu, Android uyarlanabilir ikon katmanları, açılış görseli ve favicon
   üretilir (`scripts/gen-brand-assets.mjs`); renkler token'lardan. Expo şablon görselleri ve eski mavi zemin kalktı.
 
+### Demo görselleri
+- 27 yapay zekâ üretimi görsel (`data/images/manifest.json`): 21 ürün görseli, 5 ana sayfa banner'ı
+  (masaüstü 16:7 + mobil 4:5), 5 koleksiyon kapağı. Ham dosyalar git dışında; işlenmiş WebP'ler 3,1 MB.
+- Görsellere göre demo veriye **9 yeni ürün** (fırfır yakalı tulum, hastane çıkışı seti, tembel hayvan
+  desenli zıbın seti, örgü kazak ve kadife pantolon, salopet takımı, nakışlı müslin elbise, müslin tulum,
+  müslin askılı takım, müslin gömlek ve etek takımı), 2 yeni renk (Kiremit, Karamel) ve 2 koleksiyon
+  (Müslin seçkisi, Kampanyalı ürünler). Toplam 34 ürün.
+- `pnpm images:process` (deterministik kırpım; logo yarım kalmaz, başlık kesilmez) ve
+  `pnpm images:upload` (Storage + kayıtlar; tekrar çalıştırılabilir, `--check` ile yalnızca doğrulama).
+- Görsel standardına istisna: üretilmiş görsellerde bebek/çocuk figürü kabul (gerçek fotoğraf yok).
+- Test: her görselin ürün/renk/koleksiyonu demo veride var, dosyaları üretilmiş, alternatif metni anlamlı.
+
 ### Altyapı
 - `apps/admin/next-env.d.ts` git dışına alındı: `next build` dosyayı yeniden yazıp CI biçim adımını kırıyordu.
 - Uzak depo: https://github.com/incehtc2/tunybaby
 
 ### Test durumu
-- tokens 58 · domain 131 · admin 18 · supabase 97 · mobile 45. Biçim, lint (erişilebilirlik denetimi dahil),
+- tokens 58 · domain 131 · admin 18 · supabase 102 · mobile 45. Biçim, lint (erişilebilirlik denetimi dahil),
   tip kontrolü ve panel derlemesi temiz.
 
 ### Açık kalanlar (yayından önce)

@@ -71,9 +71,15 @@ Dosya: `apps/mobile/assets/brand/logo.webp`. Hilal üzerinde uyuyan ayıcık, ze
 Spec §1.1 çocuk model fotoğrafı öngörür; §1.2 (portfolyo) ise **gerçek kişi ve çocuk fotoğrafını yasaklar**.
 Portfolyo kapsamında §1.2 geçerlidir:
 
-- Ürün görselleri: düz serim (flat-lay) çizim veya yapay zekâ üretimi ürün görseli. İnsan figürü yok.
+- Ürün görselleri: düz serim (flat-lay) çizim veya yapay zekâ üretimi ürün görseli.
+- **İstisna (karar: 2026-12-21, proje sahibi):** Yapay zekâyla **üretilmiş** görsellerde bebek ve çocuk
+  figürü kullanılabilir (ürün ve banner). Gerçek kişi ve gerçek çocuk fotoğrafı yine kullanılmaz.
+  Ürün kartında öncelik düz serim görseldedir; figürlü görsel ikinci sırada gösterilir.
 - Arka plan: `#F3EDE3` (krem), yumuşak tek yönlü ışık, hafif gölge.
 - Oran: **3:4**, kaynak en az 1500×2000 px. Uygulamada sunucu tarafında boyutlandırılır (WebP).
 - Her görselde alt metin: ürün adı + renk + kısa tanım (spec §7).
-- Banner: mobil için ayrı kırpım, 4:5.
+- Banner: masaüstü 16:7, mobil için ayrı kırpım 4:5. Üstünde başlık ve köşede logo olan kare tanıtım
+  görselleri kırpılmaz (yazı ve logo bütün kalır).
+- Demo görsellerinin kaynağı ve eşleştirmesi: `data/images/manifest.json`. İşleme ve yükleme için README
+  "Komutlar" bölümüne bakın.
 - Tüm görsel ve verilerde "Demo" işareti (spec §1.2).
