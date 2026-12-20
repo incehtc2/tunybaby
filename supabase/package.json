@@ -1,0 +1,18 @@
+{
+  "name": "@tuny/supabase",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Supabase şeması, RLS ve veritabanı testleri (PGlite ile Docker'sız)",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint tests",
+    "db:types": "node scripts/gen-types.ts",
+    "db:types:check": "node scripts/gen-types.ts --check"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@tuny/domain": "workspace:*"
+  },
+  "type": "module"
+}

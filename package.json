@@ -13,7 +13,9 @@
     "test": "pnpm -r --filter \"!tunybaby\" --if-present test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "ci": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test"
+    "ci": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "db:types": "pnpm --filter @tuny/supabase db:types",
+    "db:types:check": "pnpm --filter @tuny/supabase db:types:check"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

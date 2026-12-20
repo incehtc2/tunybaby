@@ -1,0 +1,44 @@
+# Supabase yerel geliştirme yapılandırması.
+# Tam şablon için: `supabase init` (CLI). Burada yalnızca projeye özgü değerler var;
+# belirtilmeyen anahtarlar CLI varsayılanlarını kullanır.
+project_id = "tunybaby"
+
+[db]
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+site_url = "tunybaby://"
+additional_redirect_urls = ["tunybaby://auth/callback", "exp://127.0.0.1:8081/--/auth/callback"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[auth.sms]
+# Telefon OTP (spec §5.1). Sağlayıcı bilgisi gizli değişkenden gelir.
+enable_signup = true
+enable_confirmations = true
+
+[auth.rate_limit]
+# Spec §9: giriş ve OTP denemelerinde hız sınırı
+sign_in_sign_ups = 30
+token_verifications = 30
+
+# TODO(spec): Apple ve Google girişi için istemci kimlikleri gerekiyor (kullanıcının hesapları).
+[auth.external.apple]
+enabled = false
+client_id = "env(SUPABASE_AUTH_APPLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_APPLE_SECRET)"
+
+[auth.external.google]
+enabled = false
+client_id = "env(SUPABASE_AUTH_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_GOOGLE_SECRET)"
+skip_nonce_check = true
