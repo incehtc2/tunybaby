@@ -1,0 +1,226 @@
+{
+  "$comment": "Demo görsellerinin tek kaynağı. Ham dosyalar data/images/gelen/ (git dışı); işlenmiş çıktılar data/images/demo/. Görseller yapay zekâ ile üretilmiştir (gerçek kişi fotoğrafı yok), docs/faz-0/01-marka-kimligi.md. anchor: 3:4 kırpım penceresinin yatay konumu (left | center | right); kare görsellerde logo sağda olduğu için left. box: kaynak genişliğine oranla pencere (x, w) ve dikey konum (vy 0–1); logoyu dışarıda bırakıp yazıyı kesmemek için.",
+  "products": [
+    {
+      "src": "0yas.webp",
+      "product": "yenidogan-zibin-seti",
+      "color": "Krem",
+      "alt": "Yenidoğan zıbın seti, krem: çiçek desenli tulum, şapka, çorap ve battaniye",
+      "anchor": "center"
+    },
+    {
+      "src": "0yas3.webp",
+      "product": "muslin-pijama-takimi",
+      "color": "Hardal",
+      "alt": "Müslin pijama takımı, hardal: kruvaze üst ve patikli alt",
+      "anchor": "center"
+    },
+    {
+      "src": "0yas4.webp",
+      "product": "muslin-pijama-takimi",
+      "color": "Kiremit",
+      "alt": "Müslin pijama takımı, kiremit: kruvaze üst ve patikli alt",
+      "anchor": "center"
+    },
+    {
+      "src": "urun3.webp",
+      "product": "fistolu-elbise",
+      "color": "Pudra",
+      "alt": "Fistolu elbise, pudra: fırfır kollu müslin elbise ve külot",
+      "anchor": "left"
+    },
+    {
+      "src": "montkiz.webp",
+      "product": "kapitone-mont-pudra",
+      "color": "Pudra",
+      "alt": "Kapitone mont, pudra: düğmeli kapitone mont giyen bebek",
+      "anchor": "left"
+    },
+    {
+      "src": "monterkek.webp",
+      "product": "kapitone-mont-lacivert",
+      "color": "Karamel",
+      "alt": "Kapitone mont, karamel: kapüşonlu kapitone mont giyen bebek",
+      "anchor": "left"
+    },
+    {
+      "src": "hediyeset2.webp",
+      "product": "yenidogan-hediye-seti",
+      "color": "Beyaz",
+      "alt": "Yenidoğan hediye seti: kutuda müslin gömlekler ve örgü patik",
+      "box": { "x": 0.17, "w": 0.66, "vy": 0 }
+    },
+    {
+      "src": "0yas2.webp",
+      "product": "firfir-yakali-tulum",
+      "color": "Adaçayı",
+      "alt": "Fırfır yakalı tulum, adaçayı: çiçek desenli tulum ve saç bandı",
+      "anchor": "center"
+    },
+    {
+      "src": "0yazkiz.webp",
+      "product": "firfir-yakali-tulum",
+      "color": "Pudra",
+      "alt": "Fırfır yakalı tulum, pudra: çiçek desenli tulum ve saç bandı",
+      "anchor": "center"
+    },
+    {
+      "src": "hastanecikisi.webp",
+      "product": "hastane-cikisi-seti",
+      "color": "Pudra",
+      "alt": "Hastane çıkışı seti, pudra: zıbın, body, pantolon, şapka, eldiven, önlük ve battaniye",
+      "anchor": "center"
+    },
+    {
+      "src": "hastaneerkek.webp",
+      "product": "hastane-cikisi-seti",
+      "color": "Buz mavisi",
+      "alt": "Hastane çıkışı seti, buz mavisi: zıbın, body, tulum, şapka, eldiven, önlük ve battaniye",
+      "anchor": "center"
+    },
+    {
+      "src": "takim.jpg",
+      "product": "tembel-hayvan-zibin-seti",
+      "color": "Krem",
+      "alt": "Tembel hayvan desenli zıbın seti, krem: battaniye, zıbın, şapka, önlük ve oyuncak",
+      "anchor": "center"
+    },
+    {
+      "src": "1-2yas.webp",
+      "product": "orgu-kazak-kadife-pantolon",
+      "color": "Adaçayı",
+      "alt": "Örgü kazak ve kadife pantolon, adaçayı kazak ve karamel pantolon",
+      "anchor": "center"
+    },
+    {
+      "src": "erkekbebek.webp",
+      "product": "orgu-kazak-kadife-pantolon",
+      "color": "Adaçayı",
+      "alt": "Örgü kazak ve kadife pantolon giyen çocuk, bahçede",
+      "anchor": "center"
+    },
+    {
+      "src": "1-2yas2.webp",
+      "product": "salopet-takimi",
+      "color": "Kiremit",
+      "alt": "Salopet takımı, kiremit: salopet, ekose gömlek ve krem body",
+      "anchor": "center"
+    },
+    {
+      "src": "1-2yaskiz.webp",
+      "product": "nakisli-muslin-elbise",
+      "color": "Pudra",
+      "alt": "Nakışlı müslin elbise, pudra: elbise, krem hırka ve külotlu çorap",
+      "anchor": "center"
+    },
+    {
+      "src": "kizbebek.webp",
+      "product": "nakisli-muslin-elbise",
+      "color": "Pudra",
+      "alt": "Nakışlı müslin elbise giyen çocuk",
+      "anchor": "center"
+    },
+    {
+      "src": "urun1.webp",
+      "product": "muslin-tulum",
+      "color": "Krem",
+      "alt": "Müslin tulum, krem: bebe yaka kısa tulum ve bone",
+      "anchor": "left"
+    },
+    {
+      "src": "urun2.webp",
+      "product": "muslin-askili-takim",
+      "color": "Krem",
+      "alt": "Müslin askılı takım, krem: kısa kollu gömlek ve askılı şort",
+      "anchor": "left"
+    },
+    {
+      "src": "urun4.webp",
+      "product": "muslin-askili-takim",
+      "color": "Adaçayı",
+      "alt": "Müslin askılı takım, adaçayı gömlek ve hardal askılı şort",
+      "box": { "x": 0, "w": 0.69, "vy": 0.5 }
+    },
+    {
+      "src": "urun5.webp",
+      "product": "muslin-gomlek-etek",
+      "color": "Hardal",
+      "alt": "Müslin gömlek ve etek takımı, hardal gömlek ve pudra etek",
+      "anchor": "left"
+    }
+  ],
+  "banners": [
+    {
+      "src": "hero.webp",
+      "key": "hero",
+      "title": "Yumuşak dokular, sakin günler",
+      "alt": "Krem odada oyuncak ayılarla duran iki çocuk, keten giysilerle",
+      "link_type": "collection",
+      "link_target": "organik-seri",
+      "sort_order": 10
+    },
+    {
+      "src": "montkampanya.webp",
+      "key": "kis",
+      "title": "Kışa yumuşak bir başlangıç",
+      "alt": "Müslin mont seçkisi: pudra ve karamel kapitone mont giyen iki bebek",
+      "link_type": "collection",
+      "link_target": "kis-koleksiyonu",
+      "sort_order": 20
+    },
+    {
+      "src": "hediyeset.webp",
+      "key": "hediye",
+      "title": "İlk günler için her şey",
+      "alt": "Hediye seti: müslin gömlekler, patik ve hediye kutusu",
+      "link_type": "collection",
+      "link_target": "ilk-gunler",
+      "sort_order": 30
+    },
+    {
+      "src": "muslinurunler.webp",
+      "key": "muslin",
+      "title": "Müslin seçkisi",
+      "alt": "Müslin seçkisi: krem ve bej müslin giysili iki bebek",
+      "link_type": "collection",
+      "link_target": "muslin-seckisi",
+      "sort_order": 40
+    },
+    {
+      "src": "kampanyakarti.webp",
+      "key": "kampanya",
+      "title": "Kampanyalı ürünler",
+      "alt": "Kampanyalı koleksiyon: pastel müslin gömlekler, elbise ve patikler",
+      "link_type": "collection",
+      "link_target": "kampanyali-urunler",
+      "sort_order": 50
+    }
+  ],
+  "collections": [
+    {
+      "src": "montkampanya.webp",
+      "collection": "kis-koleksiyonu",
+      "alt": "Kapitone mont giyen iki bebek"
+    },
+    {
+      "src": "kartgorsel.webp",
+      "collection": "organik-seri",
+      "alt": "Krem müslin gömlekler ve örgü patik"
+    },
+    {
+      "src": "hediyeset.webp",
+      "collection": "ilk-gunler",
+      "alt": "Hediye seti: müslin gömlekler ve patik"
+    },
+    {
+      "src": "muslinurunler.webp",
+      "collection": "muslin-seckisi",
+      "alt": "Krem ve bej müslin giysili iki bebek"
+    },
+    {
+      "src": "kampanyakarti.webp",
+      "collection": "kampanyali-urunler",
+      "alt": "Pastel müslin gömlekler, elbise ve patikler"
+    }
+  ]
+}

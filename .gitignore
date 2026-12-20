@@ -23,3 +23,6 @@ supabase/.branches/
 *.log
 .DS_Store
 Thumbs.db
+# Ham görseller (işlenmeden önce); yalnızca işlenmiş WebP çıktılar commit'lenir
+data/images/gelen/
+data/gelen/

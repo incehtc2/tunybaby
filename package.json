@@ -15,7 +15,9 @@
     "format:check": "prettier --check .",
     "ci": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
     "db:types": "pnpm --filter @tuny/supabase db:types",
-    "db:types:check": "pnpm --filter @tuny/supabase db:types:check"
+    "db:types:check": "pnpm --filter @tuny/supabase db:types:check",
+    "images:process": "pnpm --filter @tuny/supabase images:process",
+    "images:upload": "pnpm --filter @tuny/supabase images:upload"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

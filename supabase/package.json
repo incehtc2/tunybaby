@@ -6,13 +6,17 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint tests",
+    "lint": "eslint tests scripts",
     "db:types": "node scripts/gen-types.ts",
-    "db:types:check": "node scripts/gen-types.ts --check"
+    "db:types:check": "node scripts/gen-types.ts --check",
+    "images:process": "node scripts/demo-images-process.mjs",
+    "images:upload": "node scripts/demo-images-upload.ts"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",
-    "@tuny/domain": "workspace:*"
+    "@supabase/supabase-js": "^2.120.1",
+    "@tuny/domain": "workspace:*",
+    "sharp": "^0.35.6"
   },
   "type": "module"
 }
