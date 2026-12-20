@@ -7,3 +7,6 @@ export * from './catalog/csv-schema';
 export * from './auth/schemas';
 export * from './profile/child';
 export type * from './db/database.types';
+export * from './catalog/search-normalize';
+export * from './catalog/filters';
+export * from './catalog/product-rules';
