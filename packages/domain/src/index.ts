@@ -17,3 +17,4 @@ export * from './checkout/delivery';
 export * from './checkout/provinces';
 export * from './checkout/schemas';
 export * from './orders/orders';
+export * from './admin/admin';
