@@ -1,5 +1,43 @@
 # Değişiklik Notları
 
+## Faz 3 — Satın alma (2026-12-20)
+
+### Sunucu (Postgres fonksiyonları, spec §3.2)
+İstemci yalnızca `{variant_id, qty}` gönderir; fiyat, stok, kupon ve toplam sunucuda hesaplanır.
+- `quote_cart`: güncel fiyat, stok, kupon geçerliliği (nedeniyle) ve toplamlar.
+- `place_order`: idempotent (çift tıklama), beklenen toplam tutmazsa `price_changed` ile reddeder
+  (spec §17), misafir e-postası, adres doğrulama, taksit kuralı, fiyat/ad/adres snapshot'ı.
+  Sipariş "ödeme bekliyor" açılır; stok henüz düşmez.
+- `simulate_payment`: DEMO ödeme sağlayıcısı (iyzico hosted sayfasının yerine). Yalnızca test kartları;
+  gerçek kart numarası reddedilir. Kart saklanmaz, denemelerde yalnızca son 4 hane tutulur.
+- `finalize_paid_order` (iç): stok düşümü tek alt işlemde; bir satır yetmezse hiçbir stok düşmez.
+  Satış sayacı, kupon kullanımı, kargo kaydı, sipariş bildirimi.
+- `get_order_summary`: onay ekranı ve "uygulama ödeme sırasında kapandı" durum sorgusu (misafir için erişim anahtarıyla).
+- Toplam kuralı SQL ve TypeScript'te birebir aynı (testli). Demo kuponlar: HOSGELDIN10, KARGOBEDAVA, BAYRAM100.
+
+### Ekranlar
+- **Sepet:** satır bazında fiyat değişikliği / son adet / satışta değil uyarıları, stoğa göre düzelt,
+  kupon (geçersizse nedeni), ücretsiz kargo ilerleme çubuğu, çevrimdışı görüntüleme, bekleyen ödeme bandı.
+- **Ödeme:** tek sayfa, 5 adımlı akordeon: iletişim (misafir e-posta) → adres (kayıtlı adres / yeni adres,
+  81 il seçici) → standart kargo + tahmini teslim aralığı → kart + taksit → özet, hediye notu,
+  ön bilgilendirme + mesafeli satış onayı. Buton kilidi + idempotency anahtarı.
+- **Demo ödeme sayfası:** test kartları ekranda, dokunarak doldurma, başarısızlık nedenleri, sepet korunur.
+- **Onay:** sipariş no, tahmini teslim, ödenen tutar, sade onay animasyonu (Reduce Motion uyumlu).
+- PDP'den sepete ekleme (stok sınırlı), rozetli sepet ikonu (ekleme animasyonu).
+
+### Kabul kriterleri (spec §17) — test kanıtı
+- Son adet için iki ödeme: yalnızca biri tamamlanır, diğeri `out_of_stock` → `supabase/tests/checkout.test.ts`
+- Fiyat farkı gösterilir ve onay alınır → `price_changed` testi + sepet/ödeme ekranı onay diyaloğu
+- Başarısız ödemede sepet korunur, aynı siparişle tekrar denenir → ödeme testi
+
+### Test durumu
+- tokens 58 · domain 91 · supabase 58 · mobile 35 → **242 test**. Android paketlemesi başarılı.
+
+### Bilinen eksikler
+- Gerçek iyzico sandbox entegrasyonu (Edge Function + webhook → `finalize_paid_order`).
+- İlçe listesi serbest metin; sunucu sepeti ile cihazlar arası eşitleme; favorilerden toplu sepete ekleme.
+- "Siparişi takip et" Faz 4'te (sipariş geçmişi ve kargo takibi).
+
 ## Faz 2 — Katalog (2026-12-20)
 
 ### Veri ve API
