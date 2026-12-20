@@ -549,6 +549,7 @@ export type Database = {
           payment_failure_code: string | null;
           paid_at: string | null;
           review_requested_at: string | null;
+          cancel_reason: string | null;
         };
         Insert: {
           id?: string;
@@ -578,6 +579,7 @@ export type Database = {
           payment_failure_code?: string | null;
           paid_at?: string | null;
           review_requested_at?: string | null;
+          cancel_reason?: string | null;
         };
         Update: {
           id?: string;
@@ -607,6 +609,7 @@ export type Database = {
           payment_failure_code?: string | null;
           paid_at?: string | null;
           review_requested_at?: string | null;
+          cancel_reason?: string | null;
         };
         Relationships: [
         ];
@@ -1051,6 +1054,7 @@ export type Database = {
           return_tracking_no: string | null;
           refund_kurus: number | null;
           events: Json;
+          staff_note: string | null;
         };
         Insert: {
           id?: string;
@@ -1064,6 +1068,7 @@ export type Database = {
           return_tracking_no?: string | null;
           refund_kurus?: number | null;
           events?: Json;
+          staff_note?: string | null;
         };
         Update: {
           id?: string;
@@ -1077,6 +1082,7 @@ export type Database = {
           return_tracking_no?: string | null;
           refund_kurus?: number | null;
           events?: Json;
+          staff_note?: string | null;
         };
         Relationships: [
           {
@@ -1295,6 +1301,7 @@ export type Database = {
           popular_searches: string[];
           payment_mode: string;
           demo_step_seconds: number;
+          low_stock_threshold: number;
         };
         Insert: {
           id?: boolean;
@@ -1305,6 +1312,7 @@ export type Database = {
           popular_searches?: string[];
           payment_mode?: string;
           demo_step_seconds?: number;
+          low_stock_threshold?: number;
         };
         Update: {
           id?: boolean;
@@ -1315,6 +1323,7 @@ export type Database = {
           popular_searches?: string[];
           payment_mode?: string;
           demo_step_seconds?: number;
+          low_stock_threshold?: number;
         };
         Relationships: [
         ];
@@ -1375,6 +1384,18 @@ export type Database = {
     };
     Functions: {
       add_business_days: { Args: { p_from: string; p_days: number }; Returns: string };
+      admin_bulk_set_stock: { Args: { p_items: Json }; Returns: Json };
+      admin_cancel_order: { Args: { p_order_id: string; p_reason: string }; Returns: undefined };
+      admin_dashboard: { Args: { p_days?: number }; Returns: Json };
+      admin_get_customer: { Args: { p_user_id: string }; Returns: Json };
+      admin_get_order: { Args: { p_order_id: string }; Returns: Json };
+      admin_import_catalog: { Args: { p_products: Json; p_variants: Json }; Returns: Json };
+      admin_list_customers: { Args: { p_search?: string; p_limit?: number; p_offset?: number }; Returns: { id: string; email: string; full_name: string; created_at: string; kvkk_accepted: boolean; marketing_consent: boolean; order_count: number; total_spent_kurus: number; total_count: number }[] };
+      admin_list_staff: { Args: Record<PropertyKey, never>; Returns: { user_id: string; email: string; roles: string }[] };
+      admin_mark_delivered: { Args: { p_order_id: string }; Returns: undefined };
+      admin_set_staff_role: { Args: { p_email: string; p_role: Database['public']['Enums']['staff_role']; p_granted: boolean }; Returns: undefined };
+      admin_ship_order: { Args: { p_order_id: string; p_carrier: string; p_tracking_no: string }; Returns: undefined };
+      admin_update_return: { Args: { p_return_id: string; p_action: string; p_note?: string; p_refund_kurus?: number }; Returns: undefined };
       advance_demo_order: { Args: { p_order_id: string; p_access_token?: string }; Returns: undefined };
       category_lineage: { Args: { cat_id: string }; Returns: string[] };
       compute_totals: { Args: { p_subtotal: number; p_coupon_type: Database['public']['Enums']['coupon_type']; p_coupon_value: number }; Returns: { subtotal: number; discount: number; shipping: number; grand_total: number }[] };
@@ -1383,9 +1404,11 @@ export type Database = {
       get_order_summary: { Args: { p_order_id: string; p_access_token?: string }; Returns: Json };
       has_staff_role: { Args: { roles: Database['public']['Enums']['staff_role'][] }; Returns: boolean };
       lookup_guest_order: { Args: { p_order_no: string; p_email: string }; Returns: Json };
+      my_staff_roles: { Args: Record<PropertyKey, never>; Returns: Database['public']['Enums']['staff_role'][] };
       place_order: { Args: { p_items: Json; p_address: Json; p_idempotency_key: string; p_expected_total: number; p_accept_terms: boolean; p_guest_email?: string; p_coupon?: string; p_installments?: number; p_is_gift?: boolean; p_gift_note?: string }; Returns: Json };
       quote_cart: { Args: { p_items: Json; p_coupon?: string; p_email?: string }; Returns: Json };
       request_return: { Args: { p_order_id: string; p_items: Json; p_reason: Database['public']['Enums']['return_reason']; p_access_token?: string; p_note?: string; p_photo_urls?: string[] }; Returns: Json };
+      require_staff: { Args: { roles: Database['public']['Enums']['staff_role'][] }; Returns: undefined };
       search_products: {
         Args: { q: string };
         Returns: Database['public']['Views']['product_cards']['Row'][];
