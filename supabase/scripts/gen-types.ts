@@ -22,7 +22,7 @@ const enums = await db.query<{ name: string; values: string[] }>(`
   where n.nspname = 'public' group by t.typname order by t.typname`);
 const enumNames = new Set(enums.rows.map((e) => e.name));
 
-const cols = await db.query<{
+type ColRow = {
   table: string;
   column: string;
   udt: string;
@@ -30,13 +30,16 @@ const cols = await db.query<{
   has_default: boolean;
   generated: boolean;
   identity: boolean;
-}>(`
+  is_view: boolean;
+};
+const cols = await db.query<ColRow>(`
   select c.table_name as table, c.column_name as column, c.udt_name as udt,
          c.is_nullable = 'YES' as nullable, c.column_default is not null as has_default,
-         c.is_generated = 'ALWAYS' as generated, c.is_identity = 'YES' as identity
+         c.is_generated = 'ALWAYS' as generated, c.is_identity = 'YES' as identity,
+         t.table_type = 'VIEW' as is_view
   from information_schema.columns c
   join information_schema.tables t on t.table_name = c.table_name and t.table_schema = c.table_schema
-  where c.table_schema = 'public' and t.table_type = 'BASE TABLE'
+  where c.table_schema = 'public' and t.table_type in ('BASE TABLE', 'VIEW')
   order by c.table_name, c.ordinal_position`);
 
 const fks = await db.query<{
@@ -58,9 +61,18 @@ const fks = await db.query<{
   where con.contype = 'f' and n.nspname = 'public' and rn.nspname = 'public'
   order by cl.relname, con.conname`);
 
-const fns = await db.query<{ name: string; args: string; returns: string }>(`
-  select p.proname as name, pg_get_function_arguments(p.oid) as args, t.typname as returns
+const fns = await db.query<{
+  name: string;
+  args: string;
+  returns: string;
+  setof_rel: string | null;
+  setof_kind: string | null;
+}>(`
+  select p.proname as name, pg_get_function_arguments(p.oid) as args, t.typname as returns,
+         case when p.proretset and t.typrelid <> 0 then rc.relname end as setof_rel,
+         case when p.proretset and t.typrelid <> 0 then rc.relkind::text end as setof_kind
   from pg_proc p join pg_namespace n on n.oid = p.pronamespace join pg_type t on t.oid = p.prorettype
+  left join pg_class rc on rc.oid = t.typrelid
   where n.nspname = 'public' and t.typname <> 'trigger'
     and has_function_privilege('authenticated', p.oid, 'execute')
   order by p.proname`);
@@ -92,8 +104,12 @@ function tsType(udt: string): string {
   return isArray ? `${t}[]` : t;
 }
 
-const byTable = new Map<string, typeof cols.rows>();
-for (const c of cols.rows) byTable.set(c.table, [...(byTable.get(c.table) ?? []), c]);
+const byTable = new Map<string, ColRow[]>();
+const byView = new Map<string, ColRow[]>();
+for (const c of cols.rows) {
+  const m = c.is_view ? byView : byTable;
+  m.set(c.table, [...(m.get(c.table) ?? []), c]);
+}
 
 const ind = (n: number) => '  '.repeat(n);
 let out = `/**
@@ -130,7 +146,15 @@ for (const [table, columns] of byTable) {
   }
   out += `${ind(4)}];\n${ind(3)}};\n`;
 }
-out += `${ind(2)}};\n${ind(2)}Views: { [_ in never]: never };\n${ind(2)}Functions: {\n`;
+// Görünümler: Postgres görünüm sütunlarının boş olamazlığını bildirmez; supabase CLI gibi hepsi
+// `| null` üretilir. İstemci bu satırları Zod ile ayrıştırıp temiz tipe çevirir.
+out += `${ind(2)}};\n${ind(2)}Views: {\n`;
+for (const [view, columns] of byView) {
+  out += `${ind(3)}${view}: {\n${ind(4)}Row: {\n`;
+  for (const c of columns) out += `${ind(5)}${c.column}: ${tsType(c.udt)} | null;\n`;
+  out += `${ind(4)}};\n${ind(4)}Relationships: [];\n${ind(3)}};\n`;
+}
+out += `${ind(2)}};\n${ind(2)}Functions: {\n`;
 for (const f of fns.rows) {
   const args = f.args
     .split(',')
@@ -146,7 +170,16 @@ for (const f of fns.rows) {
       return `${name}: ${t}`;
     })
     .filter(Boolean);
-  out += `${ind(3)}${f.name}: { Args: ${args.length ? `{ ${args.join('; ')} }` : 'Record<PropertyKey, never>'}; Returns: ${f.returns === 'void' ? 'undefined' : tsType(f.returns)} };\n`;
+  const argsType = args.length ? `{ ${args.join('; ')} }` : 'Record<PropertyKey, never>';
+  if (f.setof_rel) {
+    // Küme döndüren fonksiyon: postgrest-js filtre/sıralama zincirini bu bilgiyle tipler.
+    const group = f.setof_kind === 'v' ? 'Views' : 'Tables';
+    out += `${ind(3)}${f.name}: {\n${ind(4)}Args: ${argsType};\n`;
+    out += `${ind(4)}Returns: Database['public']['${group}']['${f.setof_rel}']['Row'][];\n`;
+    out += `${ind(4)}SetofOptions: { from: '*'; to: '${f.setof_rel}'; isOneToOne: false; isSetofReturn: true };\n${ind(3)}};\n`;
+  } else {
+    out += `${ind(3)}${f.name}: { Args: ${argsType}; Returns: ${f.returns === 'void' ? 'undefined' : tsType(f.returns)} };\n`;
+  }
 }
 out += `${ind(2)}};\n${ind(2)}Enums: {\n`;
 for (const e of enums.rows)
@@ -157,6 +190,7 @@ export type Tables<T extends keyof PublicSchema['Tables']> = PublicSchema['Table
 export type TablesInsert<T extends keyof PublicSchema['Tables']> = PublicSchema['Tables'][T]['Insert'];
 export type TablesUpdate<T extends keyof PublicSchema['Tables']> = PublicSchema['Tables'][T]['Update'];
 export type Enums<T extends keyof PublicSchema['Enums']> = PublicSchema['Enums'][T];
+export type Views<T extends keyof PublicSchema['Views']> = PublicSchema['Views'][T]['Row'];
 `;
 
 await db.close();

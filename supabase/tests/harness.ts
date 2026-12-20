@@ -7,6 +7,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PGlite, type Transaction } from '@electric-sql/pglite';
 import { citext } from '@electric-sql/pglite/contrib/citext';
+import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
 
 const SUPABASE_SHIM = /* sql */ `
   create role anon nologin;
@@ -37,7 +38,7 @@ const SUPABASE_SHIM = /* sql */ `
 const migrationsDir = fileURLToPath(new URL('../migrations/', import.meta.url));
 
 export async function createDb(): Promise<PGlite> {
-  const db = await PGlite.create({ extensions: { citext } });
+  const db = await PGlite.create({ extensions: { citext, pg_trgm } });
   await db.exec(SUPABASE_SHIM);
   const files = readdirSync(migrationsDir)
     .filter((f) => f.endsWith('.sql'))
@@ -96,3 +97,10 @@ export async function as<T>(
 
 export const user = (uid: string): Who => ({ role: 'authenticated', uid });
 export const anon: Who = { role: 'anon' };
+
+/** Migration + seed uygulanmış veritabanı (katalog testleri için). */
+export async function createSeededDb(): Promise<PGlite> {
+  const db = await createDb();
+  await db.exec(readFileSync(fileURLToPath(new URL('../seed.sql', import.meta.url)), 'utf8'));
+  return db;
+}

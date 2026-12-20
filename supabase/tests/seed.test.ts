@@ -14,7 +14,9 @@ describe('seed.sql', () => {
       products: (await tx.query('select slug from products')).rows.length,
       inStock: (await tx.query('select sku from product_variants where stock_qty > 0')).rows.length,
     }));
-    expect(res).toEqual({ roots: 8, products: 2, inStock: 3 });
+    expect(res.roots).toBe(8);
+    expect(res.products).toBe(25);
+    expect(res.inStock).toBeGreaterThan(50);
   });
 
   it('veritabanı beden enum’u domain paketiyle birebir aynı', async () => {

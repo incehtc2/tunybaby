@@ -633,6 +633,7 @@ export type Database = {
           hex: string;
           pattern: string | null;
           sort_order: number;
+          family: string;
         };
         Insert: {
           id?: string;
@@ -641,6 +642,7 @@ export type Database = {
           hex: string;
           pattern?: string | null;
           sort_order?: number;
+          family?: string;
         };
         Update: {
           id?: string;
@@ -649,6 +651,7 @@ export type Database = {
           hex?: string;
           pattern?: string | null;
           sort_order?: number;
+          family?: string;
         };
         Relationships: [
           {
@@ -796,9 +799,10 @@ export type Database = {
           currency: string;
           is_demo: boolean;
           is_active: boolean;
-          search_text: string | null;
           created_at: string;
           updated_at: string;
+          sold_count: number;
+          search_norm: string | null;
         };
         Insert: {
           id?: string;
@@ -826,6 +830,7 @@ export type Database = {
           is_active?: boolean;
           created_at?: string;
           updated_at?: string;
+          sold_count?: number;
         };
         Update: {
           id?: string;
@@ -853,6 +858,7 @@ export type Database = {
           is_active?: boolean;
           created_at?: string;
           updated_at?: string;
+          sold_count?: number;
         };
         Relationships: [
           {
@@ -1213,6 +1219,7 @@ export type Database = {
           shipping_fee_kurus: number;
           return_window_days: number;
           updated_at: string;
+          popular_searches: string[];
         };
         Insert: {
           id?: boolean;
@@ -1220,6 +1227,7 @@ export type Database = {
           shipping_fee_kurus?: number;
           return_window_days?: number;
           updated_at?: string;
+          popular_searches?: string[];
         };
         Update: {
           id?: boolean;
@@ -1227,16 +1235,77 @@ export type Database = {
           shipping_fee_kurus?: number;
           return_window_days?: number;
           updated_at?: string;
+          popular_searches?: string[];
         };
         Relationships: [
         ];
       };
     };
-    Views: { [_ in never]: never };
+    Views: {
+      product_cards: {
+        Row: {
+          id: string | null;
+          slug: string | null;
+          name: string | null;
+          brand: string | null;
+          category_id: string | null;
+          category_slug: string | null;
+          category_ids: string[] | null;
+          art_kind: string | null;
+          gender: Database['public']['Enums']['product_gender'] | null;
+          closure_type: Database['public']['Enums']['closure_type'] | null;
+          safety_tags: string[] | null;
+          fit_type: Database['public']['Enums']['fit_type'] | null;
+          price_kurus: number | null;
+          compare_at_kurus: number | null;
+          discount_percent: number | null;
+          created_at: string | null;
+          image_url: string | null;
+          image_alt: string | null;
+          blurhash: string | null;
+          colors: Json | null;
+          color_families: string[] | null;
+          color_count: number | null;
+          sizes: Database['public']['Enums']['size_code'][] | null;
+          sizes_in_stock: Database['public']['Enums']['size_code'][] | null;
+          total_stock: number | null;
+          rating_avg: number | null;
+          rating_count: number | null;
+          sold_count: number | null;
+          is_demo: boolean | null;
+          search_norm: string | null;
+        };
+        Relationships: [];
+      };
+      product_review_stats: {
+        Row: {
+          product_id: string | null;
+          review_count: number | null;
+          rating_avg: number | null;
+          r5: number | null;
+          r4: number | null;
+          r3: number | null;
+          r2: number | null;
+          r1: number | null;
+          fit_small: number | null;
+          fit_true: number | null;
+          fit_large: number | null;
+        };
+        Relationships: [];
+      };
+    };
     Functions: {
+      category_lineage: { Args: { cat_id: string }; Returns: string[] };
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
       has_staff_role: { Args: { roles: Database['public']['Enums']['staff_role'][] }; Returns: boolean };
+      search_products: {
+        Args: { q: string };
+        Returns: Database['public']['Views']['product_cards']['Row'][];
+        SetofOptions: { from: '*'; to: 'product_cards'; isOneToOne: false; isSetofReturn: true };
+      };
+      search_suggestions: { Args: { q: string }; Returns: Json };
       set_consent: { Args: { p_consent: Database['public']['Enums']['consent_type']; p_granted: boolean }; Returns: undefined };
+      tr_normalize: { Args: { input: string }; Returns: string };
     };
     Enums: {
       banner_link_type: 'product' | 'category' | 'collection' | 'url' | 'none';
@@ -1266,3 +1335,4 @@ export type Tables<T extends keyof PublicSchema['Tables']> = PublicSchema['Table
 export type TablesInsert<T extends keyof PublicSchema['Tables']> = PublicSchema['Tables'][T]['Insert'];
 export type TablesUpdate<T extends keyof PublicSchema['Tables']> = PublicSchema['Tables'][T]['Update'];
 export type Enums<T extends keyof PublicSchema['Enums']> = PublicSchema['Enums'][T];
+export type Views<T extends keyof PublicSchema['Views']> = PublicSchema['Views'][T]['Row'];
