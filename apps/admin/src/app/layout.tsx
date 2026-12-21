@@ -27,7 +27,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeCss }} />
       </head>
-      <body className="min-h-dvh bg-background text-ink antialiased">{children}</body>
+      {/* Tarayıcı eklentileri (ör. ColorZilla) body'ye özellik ekler; yalnızca bu etiketin özniteliklerindeki
+          farkı yok sayar, içerikteki gerçek uyumsuzluklar yine raporlanır. */}
+      <body suppressHydrationWarning className="min-h-dvh bg-background text-ink antialiased">
+        {children}
+      </body>
     </html>
   );
 }
