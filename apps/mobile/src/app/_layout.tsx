@@ -18,6 +18,12 @@ import { queryClient } from '@/lib/query-client';
 import { stackHeaderOptions } from '@/theme/navigation';
 import { ThemeProvider, useTheme } from '@/theme/theme';
 
+/**
+ * Kök yığının tabanı her zaman mağaza (sekmeler). Uygulama doğrudan bir alt sayfayla (ör. /sign-in)
+ * açılsa bile altında mağaza olur; geri/kapat mağazaya döner. Açılış ekranı mağaza ana sayfasıdır.
+ */
+export const unstable_settings = { anchor: '(tabs)' };
+
 void SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
