@@ -74,6 +74,24 @@ async function paidOrder(
   );
 }
 
+/** Giriş zorunluluğundan önce verilmiş misafir siparişini taklit eder (auth.uid() boş, yetki kontrolsüz). */
+async function legacyGuestPaidOrder(items: { variant_id: string; qty: number }[], email: string) {
+  const q = (
+    await db.query<{ q: { totals: { grand_total: number } } }>(
+      'select quote_cart($1::jsonb) as q',
+      [JSON.stringify(items)],
+    )
+  ).rows[0]!.q;
+  const o = (
+    await db.query<{ o: { order_id: string; order_no: string; access_token: string } }>(
+      'select place_order($1::jsonb, $2::jsonb, gen_random_uuid(), $3, true, $4) as o',
+      [JSON.stringify(items), JSON.stringify(ADDRESS), q.totals.grand_total, email],
+    )
+  ).rows[0]!.o;
+  await db.query('select simulate_payment($1, $2, $3)', [o.order_id, SUCCESS, o.access_token]);
+  return o;
+}
+
 /** Demo saatini ileri sarar: ödeme anını geçmişe çeker. */
 const rewindPaidAt = (orderId: string, seconds: number) =>
   db.query(`update orders set paid_at = now() - make_interval(secs => $2) where id = $1`, [
@@ -301,7 +319,9 @@ describe('değerlendirme', () => {
 describe('misafir sipariş sorgusu', () => {
   it('sipariş no + e-posta ile erişim; yanlış e-postayla erişim yok', async () => {
     const [v] = await variants('orgu-sapka', 1);
-    const o = await paidOrder(anon, [{ variant_id: v!, qty: 1 }], 'Misafir@Demo.test');
+    // Misafir ödeme kapatıldı (giriş zorunlu); sorgu ekranı ondan önce verilmiş misafir siparişleri
+    // içindir. Eski kayıt, anonim role kapalı API yerine veritabanı sahibi olarak oluşturulur.
+    const o = await legacyGuestPaidOrder([{ variant_id: v!, qty: 1 }], 'Misafir@Demo.test');
     const found = await as(
       db,
       anon,

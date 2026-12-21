@@ -75,8 +75,9 @@ describe('yetkili (SECURITY DEFINER) fonksiyonlar', () => {
   });
 
   it('anonim kullanıcının çalıştırabildikleri yalnızca misafir akışlarıdır', async () => {
-    // Misafir alışverişi (spec §5.6): teklif, sipariş, demo ödeme, sipariş sorgulama/detay, iade.
-    // Her biri içeride sahiplik (erişim anahtarı) kontrolü yapar. has_staff_role yalnızca false döner.
+    // Sipariş açma ve ödeme giriş ister (20261223000100). Anonim kullanıcıya kalanlar: sepet teklifi ve
+    // önceden verilmiş misafir siparişlerinin sorgu/detay/takip/iadesi; her biri erişim anahtarını denetler.
+    // has_staff_role yalnızca false döner.
     expect(
       await names(`select p.proname as n from pg_proc p
         where p.pronamespace = 'public'::regnamespace and p.prosecdef
@@ -87,10 +88,8 @@ describe('yetkili (SECURITY DEFINER) fonksiyonlar', () => {
       'get_order_summary',
       'has_staff_role',
       'lookup_guest_order',
-      'place_order',
       'quote_cart',
       'request_return',
-      'simulate_payment',
     ]);
   });
 

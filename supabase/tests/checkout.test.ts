@@ -5,6 +5,8 @@ import { anon, as, createSeededDb, createUser, user } from './harness';
 
 let db: PGlite;
 let alice: string;
+let bob: string;
+let carol: string;
 
 const ADDRESS = {
   title: 'Ev',
@@ -18,6 +20,8 @@ const ADDRESS = {
 beforeAll(async () => {
   db = await createSeededDb();
   alice = await createUser(db, 'alice@demo.test', { full_name: 'Alice', kvkk_accepted: true });
+  bob = await createUser(db, 'bob@demo.test', { full_name: 'Bob', kvkk_accepted: true });
+  carol = await createUser(db, 'carol@demo.test', { full_name: 'Carol', kvkk_accepted: true });
 });
 
 async function variant(sku: string): Promise<{ id: string; stock: number; price: number }> {
@@ -144,23 +148,24 @@ describe('place_order (spec §3.2, §5.8, §17)', () => {
   it('beklenen toplam tutmazsa "price_changed" ile reddeder', async () => {
     const v = await variant(await skuInStock('organik-pamuk-body'));
     await expect(
-      as(db, anon, (tx) =>
-        placeOrder(tx, [{ variant_id: v.id, qty: 1 }], { expected: 1, email: 'm@demo.test' }),
-      ),
+      as(db, user(alice), (tx) => placeOrder(tx, [{ variant_id: v.id, qty: 1 }], { expected: 1 })),
     ).rejects.toThrow(/price_changed/);
   });
 
-  it('misafir e-postası zorunlu; stok yetersizse reddeder', async () => {
+  it('giriş yapmamış kullanıcı sipariş veremez ve ödeme yapamaz; stok yetersizse reddeder', async () => {
     const v = await variant(await skuInStock('organik-pamuk-body'));
-    await expect(
-      as(db, anon, (tx) => placeOrder(tx, [{ variant_id: v.id, qty: 1 }], { expected: 0 })),
-    ).rejects.toThrow(/guest_email_required/);
+    // Ödeme adımında giriş zorunlu (misafir ödeme yok): API'den doğrudan çağrı da kapalı.
     await expect(
       as(db, anon, (tx) =>
-        placeOrder(tx, [{ variant_id: v.id, qty: v.stock + 1 }], {
-          expected: 0,
-          email: 'm@demo.test',
-        }),
+        placeOrder(tx, [{ variant_id: v.id, qty: 1 }], { expected: 0, email: 'm@demo.test' }),
+      ),
+    ).rejects.toThrow(/permission denied/);
+    await expect(
+      as(db, anon, (tx) => pay(tx, crypto.randomUUID(), crypto.randomUUID(), SUCCESS)),
+    ).rejects.toThrow(/permission denied/);
+    await expect(
+      as(db, user(alice), (tx) =>
+        placeOrder(tx, [{ variant_id: v.id, qty: v.stock + 1 }], { expected: 0 }),
       ),
     ).rejects.toThrow(/insufficient_stock/);
   });
@@ -233,14 +238,11 @@ describe('ödeme (demo sağlayıcı)', () => {
     const v = await variant(sku);
     const res = await as(
       db,
-      anon,
+      user(alice),
       async (tx) => {
         const items = [{ variant_id: v.id, qty: 1 }];
         const q = await quote(tx, items);
-        const o = await placeOrder(tx, items, {
-          expected: q.totals.grand_total,
-          email: 'misafir@demo.test',
-        });
+        const o = await placeOrder(tx, items, { expected: q.totals.grand_total });
         let realCard = '';
         await tx.query('savepoint s1');
         try {
@@ -258,15 +260,20 @@ describe('ödeme (demo sağlayıcı)', () => {
             [o.order_id, o.access_token],
           )
         ).rows[0]!.s;
-        const foreign = (
-          await tx.query<{ s: unknown }>('select get_order_summary($1, $2) as s', [
-            o.order_id,
-            crypto.randomUUID(),
-          ])
-        ).rows[0]!.s;
-        return { realCard, failed, ok, again, summary, foreign };
+        return { orderId: o.order_id, realCard, failed, ok, again, summary };
       },
       { commit: true },
+    );
+    const foreign = await as(
+      db,
+      user(bob),
+      async (tx) =>
+        (
+          await tx.query<{ s: unknown }>('select get_order_summary($1, $2) as s', [
+            res.orderId,
+            crypto.randomUUID(),
+          ])
+        ).rows[0]!.s,
     );
     expect(res.realCard).toMatch(/not_test_card/);
     expect(res.failed).toEqual({
@@ -277,10 +284,11 @@ describe('ödeme (demo sağlayıcı)', () => {
     expect(res.ok.status).toBe('paid');
     expect(res.again.status).toBe('paid');
     expect(res.summary).toMatchObject({ status: 'preparing', payment_status: 'paid' });
-    expect(res.foreign).toBeNull(); // başkasının siparişi görünmez
+    expect(foreign).toBeNull(); // başkasının siparişi görünmez
     expect((await variant(sku)).stock).toBe(v.stock - 1); // stok yalnızca bir kez düştü
     const attempts = await db.query<{ card_last4: string }>(
-      `select card_last4 from payment_attempts pa join orders o on o.id = pa.order_id where o.guest_email = 'misafir@demo.test'`,
+      `select card_last4 from payment_attempts where order_id = $1`,
+      [res.orderId],
     );
     // Kart numarası saklanmaz; yalnızca son 4 hane. Gerçek kart denemesi ve ödenmiş siparişe
     // tekrar deneme kayıt açmaz.
@@ -294,23 +302,23 @@ describe('ödeme (demo sağlayıcı)', () => {
     const items = [{ variant_id: v.id, qty: 1 }];
 
     // İki müşteri sepetten aynı anda sipariş açar (stok henüz düşmediği için ikisi de açılır)
-    const make = (email: string) =>
+    const make = (uid: string) =>
       as(
         db,
-        anon,
+        user(uid),
         async (tx) => {
           const q = await quote(tx, items);
-          return placeOrder(tx, items, { expected: q.totals.grand_total, email });
+          return placeOrder(tx, items, { expected: q.totals.grand_total });
         },
         { commit: true },
       );
-    const o1 = await make('bir@demo.test');
-    const o2 = await make('iki@demo.test');
+    const o1 = await make(bob);
+    const o2 = await make(carol);
 
-    const r1 = await as(db, anon, (tx) => pay(tx, o1.order_id, o1.access_token, SUCCESS), {
+    const r1 = await as(db, user(bob), (tx) => pay(tx, o1.order_id, null, SUCCESS), {
       commit: true,
     });
-    const r2 = await as(db, anon, (tx) => pay(tx, o2.order_id, o2.access_token, SUCCESS), {
+    const r2 = await as(db, user(carol), (tx) => pay(tx, o2.order_id, null, SUCCESS), {
       commit: true,
     });
 
@@ -338,16 +346,16 @@ describe('ödeme (demo sağlayıcı)', () => {
     ];
     const o = await as(
       db,
-      anon,
+      user(alice),
       async (tx) => {
         const q = await quote(tx, items);
-        return placeOrder(tx, items, { expected: q.totals.grand_total, email: 'atomik@demo.test' });
+        return placeOrder(tx, items, { expected: q.totals.grand_total });
       },
       { commit: true },
     );
     // Ödeme anından önce ikinci ürün başka kanaldan tükenir
     await db.query('update product_variants set stock_qty = 0 where id = $1', [b.id]);
-    const r = await as(db, anon, (tx) => pay(tx, o.order_id, o.access_token, SUCCESS), {
+    const r = await as(db, user(alice), (tx) => pay(tx, o.order_id, null, SUCCESS), {
       commit: true,
     });
     expect(r).toMatchObject({ status: 'failed', reason: 'out_of_stock' });

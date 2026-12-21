@@ -19,7 +19,7 @@ Bu kurallar her CI çalışmasında doğrulanır; yeni bir migration bozarsa CI 
 | Görünümler `security_invoker` ile çalışır (RLS atlanmaz) | ✓ |
 | Hassas tablolar (denetim kaydı, roller, rıza, çocuk profili, adres, sipariş, ödeme, kupon, bildirim) anonim kullanıcıya okunmaz | ✓ |
 | Tüm `SECURITY DEFINER` fonksiyonlar sabit `search_path` ile | ✓ |
-| Anonim kullanıcının çalıştırabildiği yetkili fonksiyonlar yalnızca misafir akışları (9 adet, liste testte) | ✓ |
+| Anonim kullanıcının çalıştırabildiği yetkili fonksiyonlar: sepet teklifi ve eski misafir siparişlerinin sorgusu (7 adet, liste testte). Sipariş ve ödeme giriş ister | ✓ |
 | `admin_*` fonksiyonları anonim kullanıcıya kapalı; içeride rol kontrolü (`require_staff`) | ✓ |
 | Bildirim üretme, denetim kaydı yazma, ödemeyi kesinleştirme giriş yapmış kullanıcıya da kapalı | ✓ |
 
