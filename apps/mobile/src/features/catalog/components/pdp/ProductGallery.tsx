@@ -6,12 +6,12 @@ import {
   Pressable,
   ScrollView,
   View,
-  useWindowDimensions,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ProductImage } from '@/components/product/ProductImage';
+import { useAppWidth } from '@/lib/layout';
 import { IconButton, PagerDots } from '@/components/ui';
 import { useTheme } from '@/theme/theme';
 import type { ProductColor, ProductImage as Img } from '../../product-api';
@@ -41,7 +41,7 @@ export function ProductGallery({
   const theme = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const width = useAppWidth();
   const [index, setIndex] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
 

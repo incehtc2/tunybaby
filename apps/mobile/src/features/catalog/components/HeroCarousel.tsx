@@ -7,7 +7,6 @@ import {
   Pressable,
   ScrollView,
   View,
-  useWindowDimensions,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native';
@@ -16,6 +15,7 @@ import { IconButton, PagerDots, Skeleton, Text } from '@/components/ui';
 import { useReducedMotion } from '@/theme/motion';
 import { useTheme } from '@/theme/theme';
 import type { Banner } from '../api';
+import { useAppWidth } from '@/lib/layout';
 import { isPhotoUrl } from '../media';
 
 /** Otomatik kaydırma: kısa ilk gösterimden sonra durur (spec §5.2). */
@@ -50,7 +50,7 @@ export function HeroCarousel({
   const theme = useTheme();
   const { t } = useTranslation();
   const reduced = useReducedMotion();
-  const { width: screen } = useWindowDimensions();
+  const screen = useAppWidth();
   const width = screen - theme.gutter * 2;
   // Kartlar aynı yükseklikte olmalı (yatay kaydırma); en az bir fotoğraf varsa 4:5 kullanılır.
   const hasPhoto = banners?.some((b) => isPhotoUrl(b.imageUrl)) ?? false;

@@ -7,6 +7,9 @@
   `localStorage` ile saklanır (`lib/kv-storage` + `.web.ts`); telefondaki davranış değişmedi.
 - React DOM her yerde 19.3.0'a sabitlendi (kökte `pnpm.overrides`): web'de React ile birebir aynı sürüm
   zorunlu; 19.3.1 uygulamayı tarayıcıda açılmaz hâle getiriyordu.
+- Masaüstü tarayıcıda uygulama telefon genişliğinde (480 px) ortalanmış sütunda açılır (`lib/layout`).
+  Ekran kabı (`Screen`) `flex: 1` ile ekran yüksekliğine sabitlendi; yalnızca `flexGrow` web'de kaydırmayı
+  engelliyordu (sayfa donmuş gibi görünüyordu). Kaydırma, masaüstü boyutunda otomatik tarayıcıyla doğrulandı.
 - Web'de desteklenmeyenler: push bildirimleri, dokunsal geri bildirim, yerel animasyon sürücüsü (JS ile
   çalışır). Önizleme içindir; gerçek kullanım telefonda.
 

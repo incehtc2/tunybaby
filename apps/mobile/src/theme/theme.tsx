@@ -14,7 +14,8 @@ import {
   type ColorTokens,
 } from '@tuny/tokens';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { useColorScheme, useWindowDimensions } from 'react-native';
+import { useColorScheme } from 'react-native';
+import { useAppWidth } from '@/lib/layout';
 import { usePreferences } from '@/lib/preferences';
 
 /**
@@ -61,7 +62,7 @@ const ThemeContext = createContext<Theme | null>(null);
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const system = useColorScheme();
   const preference = usePreferences((s) => s.theme);
-  const { width } = useWindowDimensions();
+  const width = useAppWidth();
   const scheme: ColorScheme =
     preference === 'system' ? (system === 'dark' ? 'dark' : 'light') : preference;
 

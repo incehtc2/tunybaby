@@ -39,16 +39,16 @@ export function Screen({
       {children}
     </ScrollView>
   ) : (
-    <View style={[styles.grow, padding]}>{children}</View>
+    <View style={[styles.fill, padding]}>{children}</View>
   );
 
   return (
-    <SafeAreaView edges={edges} style={[styles.grow, { backgroundColor: theme.colors[surface] }]}>
+    <SafeAreaView edges={edges} style={[styles.fill, { backgroundColor: theme.colors[surface] }]}>
       <OfflineBanner />
       {keyboard ? (
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-          style={styles.grow}
+          style={styles.fill}
         >
           {content}
         </KeyboardAvoidingView>
@@ -59,4 +59,9 @@ export function Screen({
   );
 }
 
-const styles = StyleSheet.create({ grow: { flexGrow: 1 } });
+/**
+ * fill: kap ekran yüksekliğiyle sınırlı (flex: 1). Yalnızca flexGrow verilirse web'de kap içerik kadar
+ * büyür, içteki kaydırma alanı ekranla sınırlanmaz ve sayfa kaymaz.
+ * grow: kaydırılan içerik kısa olsa da en az ekran boyu olsun.
+ */
+const styles = StyleSheet.create({ fill: { flex: 1 }, grow: { flexGrow: 1 } });
