@@ -23,7 +23,8 @@ function contentSecurityPolicy(): string {
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
     "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' data: blob: ${sb}`.trim(),
+    // Demo görselleri GitHub'daki herkese açık depodan sunulur (supabase/scripts/demo-images-lib.ts).
+    `img-src 'self' data: blob: https://raw.githubusercontent.com ${sb}`.trim(),
     "font-src 'self'",
     `connect-src 'self' ${sb} ${sbWs}`.trim(),
     "frame-ancestors 'none'",

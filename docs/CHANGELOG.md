@@ -1,5 +1,24 @@
 # Değişiklik Notları
 
+## Uygulamada gerçek ürün fotoğrafları (2026-12-21)
+
+Karar (proje sahibi): mağazada yalnızca gerçek ürün fotoğrafları görünür; ürün çizimleri kaldırıldı.
+
+- **Demo veri:** ürün görselleri, banner ve koleksiyon kapakları doğrudan `seed.sql` ile gelir. Adresler
+  herkese açık GitHub deposundaki işlenmiş görsellerdir; kurulum SQL'i çalıştırıldığında görseller de hazırdır,
+  gizli anahtar veya ayrı yükleme gerekmez. Görsel bölümü manifest'ten üretilir (`pnpm images:seed`).
+  İstenirse `pnpm images:upload` aynı kayıtları Supabase Storage adresleriyle değiştirir (çift kayıt oluşmaz).
+- **Fotoğrafsız 19 ürün taslakta:** mağazada fotoğraflı 15 ürün görünür; panelden fotoğraf eklenip yayına
+  alınabilir. "Tükendi" ve "son 2 adet" rozet örnekleri ile demo yorumlar fotoğraflı ürünlere taşındı.
+- **Mobil:** ürün çizimleri (`ProductArt`) ve banner çizimleri kaldırıldı. Sepet satırları sepete eklenen
+  rengin fotoğrafını, sipariş detayı sipariş anındaki fotoğrafı gösterir. Fotoğraf yoksa sade marka yer
+  tutucusu görünür.
+- **Sunucu:** `get_order_detail` kalemlerde `image_url` döndürür (`20261223000200_order_detail_image.sql`).
+- **Panel:** CSP, GitHub'dan gelen demo görsellerine izin verir.
+- **Testler:** yayındaki her üründe fotoğraf var, fotoğrafsız ürün yayında değil; banner/kapaklarda çizim yok;
+  seed görsel bölümü manifest ile güncel; sipariş detayı fotoğraf döndürür; ödeme ve katalog testleri
+  fotoğraflı ürünlere taşındı.
+
 ## Giriş yalnızca ödemede (2026-12-21)
 
 Karar (proje sahibi): uygulama mağaza ana sayfasıyla açılır; ürünler, kategoriler, arama, favoriler ve sepet

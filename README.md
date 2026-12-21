@@ -52,6 +52,7 @@ asıl yetki veritabanında (RLS ve `admin_*` fonksiyonları) uygulanır.
 | `pnpm lint` / `pnpm typecheck` | ESLint / TypeScript |
 | `pnpm db:types` | Migration'lardan `Database` tipini üretir |
 | `pnpm images:process` | `data/images/gelen/` içindeki ham görselleri manifest'e göre kırpıp WebP'ye çevirir (`data/images/demo/`) |
+| `pnpm images:seed` | Manifest'ten `seed.sql`'deki görsel bölümünü üretir (ürün görselleri, banner ve kapak adresleri; fotoğrafsız ürünleri taslağa alır). Test, güncel olmayan bölümü yakalar |
 | `pnpm images:upload` | İşlenmiş görselleri Supabase Storage'a yükler, ürün/banner/kapak kayıtlarına bağlar. `SUPABASE_URL` ve `SUPABASE_SECRET_KEY` ortam değişkenleri gerekir; önce `-- --check` ile doğrulayın |
 | `pnpm ci` | CI'daki tüm kontroller |
 
