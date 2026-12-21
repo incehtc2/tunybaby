@@ -1,5 +1,22 @@
 # Değişiklik Notları
 
+## Giriş yalnızca ödemede (2026-12-21)
+
+Karar (proje sahibi): uygulama mağaza ana sayfasıyla açılır; ürünler, kategoriler, arama, favoriler ve sepet
+girişsiz kullanılır. Giriş veya üye olma yalnızca ödeme adımında zorunludur. Misafir ödeme kaldırıldı.
+
+- **Mobil:** açılıştaki giriş yönlendirmesi ve "misafir olarak devam et" kalktı. Giriş/üye ol ekranı mağazanın
+  üstüne açılan, kapatılabilir bir pencere; "Ödemeye geç" giriş ister ve girişten sonra ödeme adımına döner
+  (bildirimler ve "stok gelince haber ver" de kendi sayfasına döner). Dönüş adresi yalnızca uygulama içi yol
+  olabilir (`safeRedirect`, spec §9). Ödeme ekranındaki misafir e-posta adımı kalktı.
+- **Sunucu** (`20261223000100_checkout_login_required.sql`): `place_order` ve `simulate_payment` anonim
+  kullanıcıya kapatıldı (PUBLIC dahil); API'den doğrudan misafir sipariş de verilemez. Sepet teklifi girişsiz
+  çalışır. Önceden verilmiş misafir siparişleri için sorgulama, takip ve iade açık kalır.
+- **Testler:** yönlendirme testi (gerçek düzenlerle: açılışta mağaza, girişte ödemeye dönüş, dış adres
+  reddi; eski davranışta kırıldığı doğrulandı), `safeRedirect` testleri; ödeme ve eşzamanlı son adet testleri
+  giriş yapmış müşterilerle yeniden yazıldı; güvenlik testindeki anonim fonksiyon listesi 9 → 7.
+- `TODO(spec)`: §5.6 "misafir ödeme" metni bu karara göre güncellenmeli.
+
 ## Faz 6 — Yayın hazırlığı (2026-12-21)
 
 Belgeler: `docs/faz-6/` (güvenlik raporu, kabul kriterleri kanıtları, mağaza metinleri ve gizlilik formları,
