@@ -4,7 +4,7 @@ import { Bell } from '@/components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, View } from 'react-native';
 import { Button, Screen, Skeleton, StateView, Text } from '@/components/ui';
-import { useSession, useUserId } from '@/features/auth/session';
+import { useUserId } from '@/features/auth/session';
 import { useMarkRead, useNotifications } from '@/features/notifications/api';
 import { useIsOnline } from '@/lib/network';
 import { useTheme } from '@/theme/theme';
@@ -28,10 +28,9 @@ export default function NotificationsScreen() {
         title={t('notifications.title')}
         body={t('notifications.loginHint')}
         actionLabel={t('auth.signIn')}
-        onAction={() => {
-          useSession.setState({ guest: false });
-          router.push('/sign-in');
-        }}
+        onAction={() =>
+          router.push({ pathname: '/sign-in', params: { redirect: '/notifications' } })
+        }
       />
     );
   } else if (q.isPending) {

@@ -1,14 +1,19 @@
-import { Redirect, Stack } from 'expo-router';
+import { Redirect, Stack, useGlobalSearchParams } from 'expo-router';
+import { safeRedirect } from '@/features/auth/redirect';
 import { useSession } from '@/features/auth/session';
 import { useTheme } from '@/theme/theme';
 
-export const unstable_settings = { initialRouteName: 'sign-in' };
+export const unstable_settings = { anchor: 'sign-in' };
 
-/** Giriş yapmış veya misafir olarak devam eden kullanıcı auth ekranlarını görmez. */
+/**
+ * Giriş / üye ol / şifre sıfırlama. Mağazanın üstüne açılır, kapatılabilir. Giriş yapan kullanıcı
+ * `redirect` parametresindeki yere (ör. ödeme adımı) döner; yoksa ana sayfaya.
+ */
 export default function AuthLayout() {
   const theme = useTheme();
-  const entered = useSession((s) => s.status === 'signedIn' || s.guest);
-  if (entered) return <Redirect href="/" />;
+  const { redirect } = useGlobalSearchParams<{ redirect?: string }>();
+  const signedIn = useSession((s) => s.status === 'signedIn');
+  if (signedIn) return <Redirect href={(safeRedirect(redirect) ?? '/') as never} />;
 
   return (
     <Stack

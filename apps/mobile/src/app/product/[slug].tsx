@@ -20,7 +20,7 @@ import {
   Text,
   toast,
 } from '@/components/ui';
-import { useSession, useUserId } from '@/features/auth/session';
+import { useUserId } from '@/features/auth/session';
 import { CartButton } from '@/features/cart/CartButton';
 import { useCart } from '@/features/cart/store';
 import { ProductDetails } from '@/features/catalog/components/pdp/ProductDetails';
@@ -335,8 +335,7 @@ export default function ProductScreen() {
               fullWidth
               onPress={() => {
                 setNotifySize(null);
-                useSession.setState({ guest: false });
-                router.push('/sign-in');
+                router.push({ pathname: '/sign-in', params: { redirect: `/product/${slug}` } });
               }}
             />
           </View>

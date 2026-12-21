@@ -1,5 +1,5 @@
 import { passwordStrength, signUpSchema } from '@tuny/domain';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +7,7 @@ import { View } from 'react-native';
 import { Button, Checkbox, Input, Screen, StateView, Text } from '@/components/ui';
 import { signUpWithEmail } from '@/features/auth/api';
 import type { AuthErrorKey } from '@/features/auth/errors';
+import { safeRedirect } from '@/features/auth/redirect';
 import { useZodForm } from '@/features/auth/use-zod-form';
 import { useTheme } from '@/theme/theme';
 import { MailCheck } from '@/components/ui/icons';
@@ -18,6 +19,8 @@ import { MailCheck } from '@/components/ui/icons';
 export default function SignUpScreen() {
   const theme = useTheme();
   const { t } = useTranslation();
+  // Ödeme adımından gelindiyse e-posta doğrulamasından sonra girişte oraya dönülür.
+  const redirect = safeRedirect(useLocalSearchParams<{ redirect?: string }>().redirect);
   const [serverError, setServerError] = useState<AuthErrorKey | null>(null);
   const [checkEmail, setCheckEmail] = useState(false);
   const form = useZodForm(signUpSchema, {
@@ -46,7 +49,9 @@ export default function SignUpScreen() {
           icon={MailCheck}
           title={t('auth.signUpCheckEmail')}
           actionLabel={t('auth.signIn')}
-          onAction={() => router.replace('/sign-in')}
+          onAction={() =>
+            router.replace(redirect ? { pathname: '/sign-in', params: { redirect } } : '/sign-in')
+          }
         />
       </Screen>
     );

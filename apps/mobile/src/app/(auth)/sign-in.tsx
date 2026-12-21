@@ -1,25 +1,34 @@
 import { signInSchema } from '@tuny/domain';
-import { Link, router } from 'expo-router';
-import { Apple, Smartphone } from '@/components/ui/icons';
+import { Link, router, useLocalSearchParams } from 'expo-router';
+import { Apple, Smartphone, X } from '@/components/ui/icons';
 import { useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { Badge, Button, Input, Screen, Text } from '@/components/ui';
+import { Badge, Button, IconButton, Input, Screen, Text } from '@/components/ui';
 import { signInWithEmail, socialProvidersEnabled } from '@/features/auth/api';
 import type { AuthErrorKey } from '@/features/auth/errors';
-import { useSession } from '@/features/auth/session';
+import { CHECKOUT_PATH, safeRedirect } from '@/features/auth/redirect';
 import { useZodForm } from '@/features/auth/use-zod-form';
 import { useTheme } from '@/theme/theme';
 
 /**
- * Giriş (spec §5.1): üstte Apple ve Google, altta e-posta/şifre,
- * "Misafir olarak devam et" belirgin ama ikincil.
+ * Giriş (spec §5.1): üstte Apple ve Google, altta e-posta/şifre. Mağazanın üstüne açılır ve
+ * kapatılabilir; giriş yalnızca ödeme adımında zorunludur (karar: 2026-12-21).
  */
+
+/** Giriş ekranını kapatır: geldiği yere döner, geçmiş yoksa ana sayfaya. */
+export function closeAuth() {
+  if (router.canDismiss()) router.dismissAll();
+  else if (router.canGoBack()) router.back();
+  else router.replace('/');
+}
+
 export default function SignInScreen() {
   const theme = useTheme();
   const { t } = useTranslation();
-  const continueAsGuest = useSession((s) => s.continueAsGuest);
+  const redirect = safeRedirect(useLocalSearchParams<{ redirect?: string }>().redirect);
+  const forCheckout = redirect === CHECKOUT_PATH;
   const [serverError, setServerError] = useState<AuthErrorKey | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const form = useZodForm(signInSchema, { email: '', password: '' });
@@ -28,17 +37,24 @@ export default function SignInScreen() {
     setServerError(null);
     const res = await signInWithEmail(values);
     if (!res.ok) setServerError(res.error);
-    // Başarılı girişte oturum değişir, (auth) layout otomatik yönlendirir.
+    // Başarılı girişte oturum değişir; (auth) layout `redirect` yerine (yoksa ana sayfaya) yönlendirir.
   });
 
   const socialNotice = () => setNotice(t('auth.socialUnavailable'));
 
   return (
     <Screen scroll keyboard edges={['top', 'bottom', 'left', 'right']}>
-      <View style={{ gap: theme.space[2], paddingTop: theme.space[8] }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
+        <IconButton icon={X} label={t('auth.close')} onPress={closeAuth} />
+      </View>
+      <View style={{ gap: theme.space[2] }}>
         <Badge label={t('common.demo')} tone="brand" />
-        <Text variant="title">{t('auth.welcome')}</Text>
-        <Text color="textSecondary">{t('auth.tagline')}</Text>
+        <Text variant="title">
+          {forCheckout ? t('auth.checkoutLoginTitle') : t('auth.welcome')}
+        </Text>
+        <Text color="textSecondary">
+          {forCheckout ? t('auth.checkoutLoginBody') : t('auth.tagline')}
+        </Text>
       </View>
 
       <View style={{ gap: theme.space[3] }}>
@@ -159,15 +175,12 @@ export default function SignInScreen() {
             label={t('auth.signUp')}
             variant="ghost"
             size="sm"
-            onPress={() => router.push('/sign-up')}
+            onPress={() =>
+              router.push(redirect ? { pathname: '/sign-up', params: { redirect } } : '/sign-up')
+            }
           />
         </View>
-        <Button
-          label={t('auth.continueAsGuest')}
-          variant="ghost"
-          fullWidth
-          onPress={continueAsGuest}
-        />
+        <Button label={t('auth.continueBrowsing')} variant="ghost" fullWidth onPress={closeAuth} />
       </View>
     </Screen>
   );

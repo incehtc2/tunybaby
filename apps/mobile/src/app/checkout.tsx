@@ -1,6 +1,5 @@
 import {
   addressSchema,
-  emailSchema,
   estimatedDelivery,
   formatMoney,
   giftNoteSchema,
@@ -25,6 +24,7 @@ import {
   Text,
   toast,
 } from '@/components/ui';
+import { CHECKOUT_PATH } from '@/features/auth/redirect';
 import { useSession, useUserId } from '@/features/auth/session';
 import { useZodForm } from '@/features/auth/use-zod-form';
 import {
@@ -131,6 +131,7 @@ const fmtDate = (d: Date) =>
 /**
  * Ödeme (spec §5.8): tek sayfa, adımlar açılır-kapanır bölümler (accordion):
  * 1 İletişim · 2 Teslimat adresi · 3 Teslimat yöntemi · 4 Ödeme yöntemi · 5 Özet ve onay.
+ * Giriş zorunlu (karar: 2026-12-21): giriş yapmamış kullanıcı giriş ekranına, sonra buraya döner.
  */
 export default function CheckoutScreen() {
   const theme = useTheme();
@@ -139,13 +140,12 @@ export default function CheckoutScreen() {
   const online = useIsOnline();
   const uid = useUserId();
   const session = useSession((s) => s.session);
+  const authStatus = useSession((s) => s.status);
   const { lines, couponCode, setPendingOrder, acceptPrices } = useCart();
   const quote = useCartQuote(lines, couponCode, online);
   const addresses = useAddresses(!!uid);
 
   const [step, setStep] = useState<Step>(1);
-  const [guestEmail, setGuestEmail] = useState('');
-  const [emailError, setEmailError] = useState<string | undefined>();
   const [address, setAddress] = useState<Address | null>(null);
   const [selectedSavedId, setSelectedSavedId] = useState<string | null>(null);
   const [newAddressMode, setNewAddressMode] = useState(false);
@@ -176,15 +176,11 @@ export default function CheckoutScreen() {
   const showForm = !uid || newAddressMode || (addresses.isSuccess && saved.length === 0);
 
   if (!lines.length) return <Redirect href="/cart" />;
+  if (authStatus === 'signedOut') {
+    return <Redirect href={{ pathname: '/sign-in', params: { redirect: CHECKOUT_PATH } }} />;
+  }
 
-  const submitContact = () => {
-    if (uid) return setStep(2);
-    const r = emailSchema.safeParse(guestEmail);
-    if (!r.success) return setEmailError(t(r.error.issues[0]!.message as 'validation.email'));
-    setEmailError(undefined);
-    setGuestEmail(r.data);
-    setStep(2);
-  };
+  const submitContact = () => setStep(2);
 
   const submitAddress = form.handleSubmit(async (values) => {
     setAddress(values);
@@ -220,7 +216,7 @@ export default function CheckoutScreen() {
         idempotencyKey,
         expectedTotal,
         acceptTerms: true,
-        guestEmail: uid ? null : guestEmail,
+        guestEmail: null,
         coupon: couponCode,
         installments,
         isGift,
@@ -292,36 +288,10 @@ export default function CheckoutScreen() {
           index={1}
           current={step}
           title={t('checkout.stepContact')}
-          summary={uid ? (session?.user.email ?? '') : guestEmail}
+          summary={session?.user.email ?? ''}
           onEdit={() => setStep(1)}
         >
-          {uid ? (
-            <Text>{t('checkout.signedInAs', { email: session?.user.email ?? '' })}</Text>
-          ) : (
-            <>
-              <Text variant="caption" color="textSecondary">
-                {t('checkout.guestHint')}
-              </Text>
-              <Input
-                label={t('checkout.guestEmail')}
-                value={guestEmail}
-                onChangeText={setGuestEmail}
-                keyboardType="email-address"
-                autoCapitalize="none"
-                autoComplete="email"
-                error={emailError}
-              />
-              <Button
-                label={t('checkout.signInInstead')}
-                variant="ghost"
-                size="sm"
-                onPress={() => {
-                  useSession.setState({ guest: false });
-                  router.push('/sign-in');
-                }}
-              />
-            </>
-          )}
+          <Text>{t('checkout.signedInAs', { email: session?.user.email ?? '' })}</Text>
           <Button label={t('checkout.next')} fullWidth onPress={submitContact} />
         </Section>
 

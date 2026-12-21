@@ -46,7 +46,8 @@ function RootNavigator() {
         }}
       >
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="(auth)" />
+        {/* Giriş mağazanın üstüne açılır, kapatılınca kullanıcı kaldığı yere döner. */}
+        <Stack.Screen name="(auth)" options={{ presentation: 'modal' }} />
         <Stack.Screen name="product/[slug]" options={stackHeaderOptions(theme)} />
         <Stack.Screen name="category/[slug]" options={stackHeaderOptions(theme)} />
         <Stack.Screen name="collection/[slug]" options={stackHeaderOptions(theme)} />

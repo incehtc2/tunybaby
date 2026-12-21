@@ -27,6 +27,8 @@ import {
   Text,
   toast,
 } from '@/components/ui';
+import { CHECKOUT_PATH } from '@/features/auth/redirect';
+import { useSession } from '@/features/auth/session';
 import { getOrderSummary, useCartQuote, type Quote } from '@/features/cart/api';
 import { useCart } from '@/features/cart/store';
 import { useCardsByIds } from '@/features/catalog/queries';
@@ -250,6 +252,12 @@ export default function CartScreen() {
     }
   };
 
+  // Ödeme adımı girişi zorunlu tutar; giriş yapmamışsa giriş ekranı açılır ve sonra ödemeye dönülür.
+  const openCheckout = () =>
+    useSession.getState().status === 'signedIn'
+      ? router.push(CHECKOUT_PATH)
+      : router.push({ pathname: '/sign-in', params: { redirect: CHECKOUT_PATH } });
+
   const goCheckout = () => {
     if (changedPrices.length) {
       // Spec §17: fiyat değişikliği açıkça gösterilir ve onay alınır.
@@ -269,14 +277,14 @@ export default function CartScreen() {
                   ]),
                 ),
               );
-              router.push('/checkout');
+              openCheckout();
             },
           },
         ],
       );
       return;
     }
-    router.push('/checkout');
+    openCheckout();
   };
 
   if (!lines.length) {

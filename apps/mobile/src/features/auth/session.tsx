@@ -5,23 +5,19 @@ import { queryClient } from '@/lib/query-client';
 import { supabase } from '@/lib/supabase';
 
 /**
- * Oturum durumu. Misafir modu ayrı bir bayraktır: misafir gezebilir ve ödeme yapabilir (spec §2.1),
- * giriş ekranını tekrar görmez.
+ * Oturum durumu. Mağaza girişsiz gezilir (ana sayfa, katalog, ürün, favoriler, sepet); giriş yalnızca
+ * ödeme adımında ve hesaba bağlı özelliklerde istenir (karar: 2026-12-21).
  */
 type Status = 'loading' | 'signedIn' | 'signedOut';
 
 interface SessionState {
   status: Status;
   session: Session | null;
-  guest: boolean;
-  continueAsGuest: () => void;
 }
 
-export const useSession = create<SessionState>((set) => ({
+export const useSession = create<SessionState>(() => ({
   status: 'loading',
   session: null,
-  guest: false,
-  continueAsGuest: () => set({ guest: true }),
 }));
 
 export function SessionProvider({ children }: { children: ReactNode }) {
@@ -33,11 +29,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       });
     });
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
-      useSession.setState((s) => ({
-        session,
-        status: session ? 'signedIn' : 'signedOut',
-        guest: session ? false : s.guest,
-      }));
+      useSession.setState({ session, status: session ? 'signedIn' : 'signedOut' });
       // Başka kullanıcının verisi önbellekte kalmasın.
       if (event === 'SIGNED_OUT') queryClient.clear();
     });

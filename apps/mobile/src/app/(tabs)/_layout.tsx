@@ -1,4 +1,4 @@
-import { Redirect, Tabs } from 'expo-router';
+import { Tabs } from 'expo-router';
 import {
   Compass,
   Heart,
@@ -9,16 +9,12 @@ import {
 } from '@/components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import type { ColorValue } from 'react-native';
-import { useSession } from '@/features/auth/session';
 import { useTheme } from '@/theme/theme';
 
-/** Alt sekme çubuğu, 5 sekme (spec §4.1). Sepet ikonu Faz 3'te üst bara eklenecek. */
+/** Alt sekme çubuğu, 5 sekme (spec §4.1). Giriş istemez: uygulama mağaza ana sayfasıyla açılır. */
 export default function TabsLayout() {
   const theme = useTheme();
   const { t } = useTranslation();
-  const entered = useSession((s) => s.status === 'signedIn' || s.guest);
-  if (!entered) return <Redirect href="/sign-in" />;
-
   const icon =
     (Icon: LucideIcon) =>
     ({ color, focused }: { color: ColorValue; focused: boolean }) => (

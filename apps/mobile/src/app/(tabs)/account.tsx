@@ -62,19 +62,12 @@ export default function AccountScreen() {
 
       {!session ? (
         <View style={{ gap: theme.space[3] }}>
-          <Button
-            label={t('auth.signIn')}
-            fullWidth
-            onPress={() => useSession.setState({ guest: false })}
-          />
+          <Button label={t('auth.signIn')} fullWidth onPress={() => router.push('/sign-in')} />
           <Button
             label={t('auth.signUp')}
             variant="secondary"
             fullWidth
-            onPress={() => {
-              useSession.setState({ guest: false });
-              router.push('/sign-up');
-            }}
+            onPress={() => router.push('/sign-up')}
           />
         </View>
       ) : null}
