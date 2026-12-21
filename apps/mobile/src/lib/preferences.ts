@@ -22,15 +22,13 @@ interface PreferencesState {
 }
 
 /**
- * Kayıtlı tercihlerin sürüm geçişi. v1'de varsayılan tema "system" idi ve kullanıcının açıkça seçtiği
- * "system" ile ayırt edilemez; v2'ye geçişte "system" bir kez "light" olur. Sonraki seçimler korunur.
+ * Kayıtlı tercihlerin sürüm geçişi. v3'e geçerken tema tercihi bir kez açığa sıfırlanır (karar 2026-12-22:
+ * varsayılan açık tema). Önceki sürümlerde varsayılan "system" idi ve kayıtlı değer kullanıcının seçimiyle
+ * ayırt edilemiyordu; karanlık moddaki telefonlar açılıştan hemen sonra koyuya dönüyordu. Sonraki seçimler korunur.
  */
 export function migratePreferences(persisted: unknown, version: number): Partial<PreferencesState> {
   const state = (persisted ?? {}) as Partial<PreferencesState>;
-  if (version < 2 && (state.theme === undefined || state.theme === 'system')) {
-    return { ...state, theme: 'light' };
-  }
-  return state;
+  return version < 3 ? { ...state, theme: 'light' } : state;
 }
 
 export const usePreferences = create<PreferencesState>()(
@@ -49,7 +47,7 @@ export const usePreferences = create<PreferencesState>()(
     {
       name: 'tuny.preferences',
       storage: createJSONStorage(() => Storage),
-      version: 2,
+      version: 3,
       migrate: migratePreferences,
     },
   ),
