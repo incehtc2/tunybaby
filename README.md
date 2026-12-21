@@ -23,6 +23,7 @@ docs/faz-0         Marka, beden standardı, veri şablonu, ödeme/kargo kararlar
 pnpm install
 cp apps/mobile/.env.example apps/mobile/.env.local   # Supabase URL + publishable key
 pnpm --filter @tuny/mobile start
+# Bilgisayarda tarayıcıda önizleme: sunucu açıkken http://localhost:8081 (ya da terminalde `w`)
 
 # Yönetim paneli (http://localhost:3001)
 cp apps/admin/.env.example apps/admin/.env.local    # aynı Supabase projesi

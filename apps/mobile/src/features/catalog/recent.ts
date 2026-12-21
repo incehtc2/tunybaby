@@ -1,5 +1,5 @@
 import { pushRecent } from '@tuny/domain';
-import Storage from 'expo-sqlite/kv-store';
+import Storage from '@/lib/kv-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 

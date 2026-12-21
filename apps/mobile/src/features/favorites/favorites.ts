@@ -1,7 +1,7 @@
 import { favoritesToUpload } from '@tuny/domain';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
-import Storage from 'expo-sqlite/kv-store';
+import Storage from '@/lib/kv-storage';
 import { useCallback, useEffect, useMemo } from 'react';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';

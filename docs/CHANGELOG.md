@@ -1,5 +1,15 @@
 # Değişiklik Notları
 
+## Tarayıcıda önizleme (2026-12-22)
+
+- Mobil uygulama bilgisayarda tarayıcıda da açılır: Expo sunucusu çalışırken http://localhost:8081.
+  `react-native-web` eklendi. Sepet, favoriler, son bakılanlar ve tercihler telefonda `expo-sqlite`, web'de
+  `localStorage` ile saklanır (`lib/kv-storage` + `.web.ts`); telefondaki davranış değişmedi.
+- React DOM her yerde 19.3.0'a sabitlendi (kökte `pnpm.overrides`): web'de React ile birebir aynı sürüm
+  zorunlu; 19.3.1 uygulamayı tarayıcıda açılmaz hâle getiriyordu.
+- Web'de desteklenmeyenler: push bildirimleri, dokunsal geri bildirim, yerel animasyon sürücüsü (JS ile
+  çalışır). Önizleme içindir; gerçek kullanım telefonda.
+
 ## Yeni logo ve ana sayfa karşılama alanı (2026-12-21)
 
 - **Logo:** yeni logo (`apps/mobile/assets/brand/logo.webp`, 1024 px). Uygulama ikonu, Android uyarlanabilir
