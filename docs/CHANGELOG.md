@@ -8,6 +8,8 @@
   Garamond / Montserrat). Önceki yatay logo, kabartma efektli fotoğraftan kesilmiş bir görsel olduğu için
   küçük boyutta silik ve bulanıktı. Amblem ve yazılar aynı koyu altın tonda (primaryStrong, kremde 5,7:1).
 - Alt menüde "Keşfet" yerine ev simgeli "Ana sayfa".
+- Varsayılan tema **açık** (önceden telefonun ayarını izliyordu; karanlık moddaki telefonlarda koyu açılıyordu).
+  Kayıtlı eski "Sistem" tercihi bir kez açığa taşınır; koyu tema Hesabım → Tema'dan seçilebilir.
 - Panel girişi ve yan menüde aynı logo (amblem + metin). Kullanılmayan yatay logo görseli kaldırıldı.
 
 ## Tarayıcıda önizleme (2026-12-22)

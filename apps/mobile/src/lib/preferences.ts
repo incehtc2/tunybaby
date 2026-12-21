@@ -21,10 +21,23 @@ interface PreferencesState {
   markOnboardingSeen: () => void;
 }
 
+/**
+ * Kayıtlı tercihlerin sürüm geçişi. v1'de varsayılan tema "system" idi ve kullanıcının açıkça seçtiği
+ * "system" ile ayırt edilemez; v2'ye geçişte "system" bir kez "light" olur. Sonraki seçimler korunur.
+ */
+export function migratePreferences(persisted: unknown, version: number): Partial<PreferencesState> {
+  const state = (persisted ?? {}) as Partial<PreferencesState>;
+  if (version < 2 && (state.theme === undefined || state.theme === 'system')) {
+    return { ...state, theme: 'light' };
+  }
+  return state;
+}
+
 export const usePreferences = create<PreferencesState>()(
   persist(
     (set) => ({
-      theme: 'system',
+      // Varsayılan açık tema: krem-altın marka kimliği (karar 2026-12-22). Koyu tema Hesabım'dan seçilir.
+      theme: 'light',
       onboardingSeen: false,
       listLayout: 'grid',
       setListLayout: (listLayout) => set({ listLayout }),
@@ -36,7 +49,8 @@ export const usePreferences = create<PreferencesState>()(
     {
       name: 'tuny.preferences',
       storage: createJSONStorage(() => Storage),
-      version: 1,
+      version: 2,
+      migrate: migratePreferences,
     },
   ),
 );
