@@ -92,12 +92,24 @@ process.stdout.write(
 // Amblem (hilal + ayıcık + yıldızlar), beyaz-saydam ve kenarları belirginleştirilmiş. Başlıkta marka adı
 // gerçek metin (Cormorant Garamond) olarak yazılır; görsel yazı küçük boyutta bulanıklaşıyordu.
 {
-  const raw = await sharp(emblemWhite)
+  // İnce çizgiler başlık boyutunda soluk kalıyordu: alfa hafif bulanıklaştırılıp güçlendirilerek çizgiler
+  // kalınlaştırılır (morfolojik genişletmeye yakın); kenarlar opaklaşır.
+  const alpha = await sharp(emblemWhite)
     .resize({ height: 256 })
+    .extractChannel('alpha')
+    .blur(0.9)
+    .toBuffer();
+  const { width: aw = 0, height: ah = 0 } = await sharp(alpha).metadata();
+  const raw = await sharp({ create: { width: aw, height: ah, channels: 3, background: '#FFFFFF' } })
+    .joinChannel(alpha)
     .raw()
     .toBuffer({ resolveWithObject: true });
-  for (let i = 3; i < raw.data.length; i += 4)
-    raw.data[i] = Math.min(255, Math.round(raw.data[i] * 1.9));
+  // Opaklığı ölçülen en yüksek değere göre ölçekle: en koyu çizgi tam opak, kenarlar ×1.6 güçlü.
+  let maxA = 1;
+  for (let i = 3; i < raw.data.length; i += 4) maxA = Math.max(maxA, raw.data[i]);
+  for (let i = 3; i < raw.data.length; i += 4) {
+    raw.data[i] = Math.min(255, Math.round((raw.data[i] * 255 * 1.6) / maxA));
+  }
   const emblemPng = await sharp(raw.data, { raw: raw.info }).png().toBuffer();
   await sharp(emblemPng).toFile(join(assets, 'brand', 'logo-emblem.png'));
   await sharp(emblemPng).toFile(join(root, '..', 'admin', 'public', 'brand', 'logo-emblem.png'));

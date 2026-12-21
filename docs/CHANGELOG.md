@@ -7,6 +7,9 @@
 - Logo: amblem (hilal + ayıcık) görsel, "TUNY BABY" ve "PREMIUM BABYWEAR" **gerçek metin** (Cormorant
   Garamond / Montserrat). Önceki yatay logo, kabartma efektli fotoğraftan kesilmiş bir görsel olduğu için
   küçük boyutta silik ve bulanıktı. Amblem ve yazılar aynı koyu altın tonda (primaryStrong, kremde 5,7:1).
+- Logoya kabartma (emboss) etkisi: amblem ve marka adı üç katman (sol üstte ışık, sağ altta gölge, üstte
+  altın). Amblem görselinin opaklığı en koyu çizgide bile %85'te kalıyordu; tam opaklığa ölçeklendi ve
+  çizgiler kalınlaştırıldı (gen-brand-assets).
 - Alt menüde "Keşfet" yerine ev simgeli "Ana sayfa".
 - Varsayılan tema **açık** (önceden telefonun ayarını izliyordu; karanlık moddaki telefonlarda koyu açılıyordu).
   Cihazda kayıtlı tema tercihi bir kez açığa sıfırlanır (tercihler v3); sonra koyu tema Hesabım → Tema'dan
