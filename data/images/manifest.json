@@ -48,7 +48,11 @@
       "product": "yenidogan-hediye-seti",
       "color": "Beyaz",
       "alt": "Yenidoğan hediye seti: kutuda müslin gömlekler ve örgü patik",
-      "box": { "x": 0.17, "w": 0.66, "vy": 0 }
+      "box": {
+        "x": 0.17,
+        "w": 0.66,
+        "vy": 0
+      }
     },
     {
       "src": "0yas2.webp",
@@ -139,7 +143,11 @@
       "product": "muslin-askili-takim",
       "color": "Adaçayı",
       "alt": "Müslin askılı takım, adaçayı gömlek ve hardal askılı şort",
-      "box": { "x": 0, "w": 0.69, "vy": 0.5 }
+      "box": {
+        "x": 0,
+        "w": 0.69,
+        "vy": 0.5
+      }
     },
     {
       "src": "urun5.webp",
@@ -150,15 +158,6 @@
     }
   ],
   "banners": [
-    {
-      "src": "hero.webp",
-      "key": "hero",
-      "title": "Yumuşak dokular, sakin günler",
-      "alt": "Krem odada oyuncak ayılarla duran iki çocuk, keten giysilerle",
-      "link_type": "collection",
-      "link_target": "organik-seri",
-      "sort_order": 10
-    },
     {
       "src": "montkampanya.webp",
       "key": "kis",
@@ -222,5 +221,11 @@
       "collection": "kampanyali-urunler",
       "alt": "Pastel müslin gömlekler, elbise ve patikler"
     }
-  ]
+  ],
+  "appHero": {
+    "src": "hero.webp",
+    "out": "apps/mobile/assets/brand/hero.webp",
+    "alt": "Krem odada oyuncak ayılarla duran iki çocuk, keten giysilerle",
+    "hx": 0.57
+  }
 }

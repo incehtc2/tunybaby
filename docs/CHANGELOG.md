@@ -1,5 +1,18 @@
 # Değişiklik Notları
 
+## Yeni logo ve ana sayfa karşılama alanı (2026-12-21)
+
+- **Logo:** yeni logo (`apps/mobile/assets/brand/logo.webp`, 1024 px). Uygulama ikonu, Android uyarlanabilir
+  ikonları, açılış görseli ve favicon bundan yeniden üretildi (`scripts/gen-brand-assets.mjs`).
+  Başlıklar için yatay logo (amblem + TUNY BABY) eklendi; rengi temadan gelir, koyu temada da uyumlu.
+  Kullanıldığı yerler: ana sayfa üst çubuğu, giriş ekranı, yönetim paneli giriş sayfası ve yan menü.
+- **Karşılama alanı:** ana sayfanın en üstünde iki çocuklu fotoğraf (4:3), başlık, kısa metin ve
+  "Koleksiyonu keşfet" (Organik seri). Görsel uygulamaya gömülü; veri gelmese de görünür. Metin fotoğrafın
+  altında, kontrast her temada güvende. Aynı fotoğraf banner'lardan çıkarıldı (5 → 4 banner).
+- **Testler:** karşılama alanı (erişilebilir ad, başlık, yönlendirme) ve logonun ekran okuyucu adı.
+- Önceden kurulmuş veritabanları için `supabase/.temp/guncelleme-gorseller.sql` bu değişikliği de içerir
+  (eski kurulum + güncelleme = güncel kurulum, testle doğrulandı).
+
 ## Alt menüde sepet ve sepete ekleme onayı (2026-12-21)
 
 - **Alt menü:** Keşfet · Kategoriler · Favoriler · **Sepetim** · Hesabım. Sepetim sekmesi ürün adedi

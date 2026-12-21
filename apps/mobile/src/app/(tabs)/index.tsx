@@ -8,7 +8,9 @@ import { CategoryIcon } from '@/components/product/CategoryIcon';
 import { ImagePlaceholder } from '@/components/product/ImagePlaceholder';
 import { ProductRail } from '@/components/product/ProductRail';
 import { Screen, SectionHeader, StateView, Text } from '@/components/ui';
+import { BrandLogo } from '@/components/BrandLogo';
 import { CartButton } from '@/features/cart/CartButton';
+import { HomeHero } from '@/features/catalog/components/HomeHero';
 import { HeroCarousel } from '@/features/catalog/components/HeroCarousel';
 import { isPhotoUrl } from '@/features/catalog/media';
 import {
@@ -69,9 +71,7 @@ export default function DiscoverScreen() {
         <View
           style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
         >
-          <Text variant="heading" accessibilityRole="header" color="primaryStrong">
-            {t('common.brand')}
-          </Text>
+          <BrandLogo height={34} header />
           <CartButton />
         </View>
         <Pressable
@@ -108,6 +108,9 @@ export default function DiscoverScreen() {
           />
         }
       >
+        {/* Karşılama alanı uygulamaya gömülü; veri gelmese de görünür. */}
+        <HomeHero />
+
         {allFailed ? (
           <StateView kind={online ? 'error' : 'offline'} onAction={refresh} />
         ) : (

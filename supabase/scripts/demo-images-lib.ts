@@ -31,10 +31,20 @@ export interface ManifestCollection {
   collection: string;
   alt: string;
 }
+/** Uygulama ana sayfasının karşılama (hero) görseli: uygulamaya gömülür, veritabanından gelmez. */
+export interface ManifestAppHero {
+  src: string;
+  /** Depo köküne göre çıktı yolu. */
+  out: string;
+  alt: string;
+  /** 4:3 pencerenin yatay merkezi (0–1). */
+  hx: number;
+}
 export interface Manifest {
   products: ManifestProduct[];
   banners: ManifestBanner[];
   collections: ManifestCollection[];
+  appHero?: ManifestAppHero;
 }
 
 export function readManifest(): Manifest {

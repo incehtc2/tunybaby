@@ -241,7 +241,6 @@ join public.products p on
 -- Görsel adresleri aşağıdaki demo-images bölümünde atanır (GitHub'daki işlenmiş görseller).
 -- `pnpm images:upload` çalıştırılırsa Supabase Storage adresleriyle değiştirilir.
 insert into public.banners (placement, image_url, alt_text, title, link_type, link_target, sort_order, is_active) values
-  ('home_hero', 'demo://organic', 'Krem odada oyuncak ayılarla duran iki çocuk, keten giysilerle', 'Yumuşak dokular, sakin günler', 'collection', 'organik-seri', 10, true),
   ('home_hero', 'demo://winter', 'Müslin mont seçkisi: pudra ve karamel kapitone mont giyen iki bebek', 'Kışa yumuşak bir başlangıç', 'collection', 'kis-koleksiyonu', 20, true),
   ('home_hero', 'demo://newborn', 'Hediye seti: müslin gömlekler, patik ve hediye kutusu', 'İlk günler için her şey', 'collection', 'ilk-gunler', 30, true),
   ('home_hero', 'demo://muslin', 'Müslin seçkisi: krem ve bej müslin giysili iki bebek', 'Müslin seçkisi', 'collection', 'muslin-seckisi', 40, true),
@@ -279,7 +278,6 @@ join public.product_colors c on c.product_id = p.id and c.name = x.color;
 
 update public.banners b set image_url = 'https://raw.githubusercontent.com/incehtc2/tunybaby/main/data/images/demo/' || x.desktop, image_url_mobile = 'https://raw.githubusercontent.com/incehtc2/tunybaby/main/data/images/demo/' || x.mobile, alt_text = x.alt
 from (values
-  ('organik-seri', 'banners/hero-desktop.webp', 'banners/hero-mobile.webp', 'Krem odada oyuncak ayılarla duran iki çocuk, keten giysilerle'),
   ('kis-koleksiyonu', 'banners/kis-desktop.webp', 'banners/kis-mobile.webp', 'Müslin mont seçkisi: pudra ve karamel kapitone mont giyen iki bebek'),
   ('ilk-gunler', 'banners/hediye-desktop.webp', 'banners/hediye-mobile.webp', 'Hediye seti: müslin gömlekler, patik ve hediye kutusu'),
   ('muslin-seckisi', 'banners/muslin-desktop.webp', 'banners/muslin-mobile.webp', 'Müslin seçkisi: krem ve bej müslin giysili iki bebek'),

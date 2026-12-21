@@ -5,6 +5,7 @@
 const tr = {
   common: {
     brand: 'TUNY BABY',
+    brandName: 'Tuny Baby',
     demo: 'Demo',
     demoNotice: 'Bu bir portfolyo demosudur. Ürünler, fiyatlar ve siparişler örnektir.',
     retry: 'Tekrar dene',
@@ -166,6 +167,11 @@ const tr = {
   },
   home: {
     searchPlaceholder: 'Ürün, kategori veya beden ara',
+    heroOverline: 'Yeni sezon · 0–3 yaş',
+    heroTitle: 'Yumuşak dokular, sakin günler',
+    heroBody: 'Organik pamuk ve müslinden, cilde nazik parçalar.',
+    heroCta: 'Koleksiyonu keşfet',
+    heroAlt: 'Krem odada oyuncak ayılarla duran iki çocuk, keten giysilerle',
     cart: 'Sepet',
     cartCount: 'Sepet, {{count}} ürün',
     newArrivals: 'Yeni gelenler',

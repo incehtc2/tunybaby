@@ -5,6 +5,7 @@
  *   pnpm --filter @tuny/supabase images:process
  */
 import { mkdirSync, rmSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { DEMO_DIR as OUT, SRC_DIR as SRC, outputs, readManifest } from './demo-images-lib.ts';
 
@@ -79,6 +80,19 @@ for (const b of out.banners) {
 for (const c of out.collections) {
   const shape = shapeOf(await sharp(`${SRC}${c.src}`).metadata());
   await render(c.src, c.file, BANNER[shape].mobile.ratio, 900, BANNER[shape].mobile);
+}
+
+// Uygulama karşılama görseli (4:3, uygulamaya gömülür)
+if (manifest.appHero) {
+  const h = manifest.appHero;
+  const out = new URL(`../../${h.out}`, import.meta.url);
+  const img = sharp(`${SRC}${h.src}`).rotate();
+  const meta = await img.metadata();
+  await img
+    .extract(window(meta, 4 / 3, { hx: h.hx }))
+    .resize({ width: 1200, withoutEnlargement: true })
+    .webp(WEBP)
+    .toFile(fileURLToPath(out));
 }
 
 // eslint-disable-next-line no-console
