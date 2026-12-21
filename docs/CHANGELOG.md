@@ -1,5 +1,12 @@
 # Değişiklik Notları
 
+## Panelden banner ve kapak görseli yükleme (2026-12-22)
+
+- Banner (geniş ve mobil) ve koleksiyon kapağı artık panelden yüklenir: sürükle-bırak veya "Görsel seç",
+  önizleme, gerekirse adres yapıştırma. Dosyalar Supabase Storage'a (`product-images/banners`,
+  `/collections`) gider; WebP/JPEG/PNG, en fazla 5 MB. Ürün görselleriyle aynı kurallar (`lib/upload.ts`).
+- Testler: dosya türü/boyut kontrolü ve depo yolu.
+
 ## Yeni üst çubuk ve logo (2026-12-22)
 
 - Ana sayfa üst çubuğu: krem zemin, ortada logo, sağda sepet, altında ince altın çizgi (lüks butik düzeni).
@@ -188,7 +195,7 @@ tabloluk işlemler rol kontrollü (`require_staff`) fonksiyonlarla yapılır.
 
 ### Bilinen eksikler
 - Panel gerçek Supabase'e karşı uçtan uca denenmedi: migration'lar uzak projeye henüz uygulanmadı.
-- Banner ve koleksiyon görseli adresle giriliyor (yükleme yok); e-arşiv fatura entegrasyonu demo.
+- E-arşiv fatura entegrasyonu demo. (Banner ve kapak görseli yükleme 2026-12-22'de eklendi.)
 - Ayarlarda ödeme yöntemleri, yasal metinler ve bildirim şablonları yok (`TODO(spec)`).
 - Sepeti terk oranı yalnızca giriş yapmış kullanıcıların sunucu sepetinden; analitik (§12) gelince değişecek.
 - Kategori yönetimi ekranı yok (kategoriler seed/SQL ile).

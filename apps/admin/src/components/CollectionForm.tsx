@@ -1,6 +1,7 @@
 'use client';
 
 import { ActionForm, Checkbox, Field, SubmitButton } from '@/components/forms';
+import { ImageUploadField } from '@/components/ImageUploadField';
 import { t } from '@/i18n';
 import type { ActionState } from '@/lib/actions';
 
@@ -50,12 +51,14 @@ export function CollectionForm({
           optional={t('common.optional')}
           className="md:col-span-2"
         />
-        <Field
+        <ImageUploadField
           name="cover_url"
           label={t('collections.cover')}
-          type="url"
-          defaultValue={d.cover_url ?? ''}
+          hint={t('collections.coverHint')}
+          folder="collections"
+          defaultValue={d.cover_url}
           optional={t('common.optional')}
+          previewAspect="16 / 9"
         />
         <Field
           name="cover_alt"

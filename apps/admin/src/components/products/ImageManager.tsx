@@ -5,6 +5,7 @@ import { useRef, useState, useTransition, type DragEvent } from 'react';
 import { buttonClass, inputClass } from '@/components/ui';
 import { t } from '@/i18n';
 import { createClient } from '@/lib/supabase/client';
+import { IMAGE_ACCEPT, IMAGE_BUCKET, IMAGE_MAX_BYTES } from '@/lib/upload';
 
 export interface ImageRow {
   id: string;
@@ -14,9 +15,9 @@ export interface ImageRow {
   sort_order: number;
 }
 
-const ACCEPT = ['image/webp', 'image/jpeg', 'image/png'];
-const MAX_BYTES = 5 * 1024 * 1024;
-const BUCKET = 'product-images';
+const ACCEPT: readonly string[] = IMAGE_ACCEPT;
+const MAX_BYTES = IMAGE_MAX_BYTES;
+const BUCKET = IMAGE_BUCKET;
 
 function readSize(file: File): Promise<{ width: number; height: number } | null> {
   return new Promise((resolve) => {

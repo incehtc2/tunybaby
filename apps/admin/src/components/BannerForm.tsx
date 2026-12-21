@@ -2,6 +2,7 @@
 
 import { BANNER_LINK_TYPES } from '@tuny/domain';
 import { ActionForm, Checkbox, Field, SubmitButton } from '@/components/forms';
+import { ImageUploadField } from '@/components/ImageUploadField';
 import { t } from '@/i18n';
 import type { ActionState } from '@/lib/actions';
 
@@ -45,20 +46,22 @@ export function BannerForm({
           maxLength={80}
           optional={t('common.optional')}
         />
-        {/* TODO(spec): §11 banner görseli de ürün görselleri gibi doğrudan yüklenebilmeli; şimdilik adres. */}
-        <Field
+        <ImageUploadField
           name="image_url"
           label={t('banners.image')}
-          type="url"
+          hint={t('banners.imageHint')}
+          folder="banners"
           defaultValue={d.image_url}
           required
         />
-        <Field
+        <ImageUploadField
           name="image_url_mobile"
           label={t('banners.imageMobile')}
-          type="url"
-          defaultValue={d.image_url_mobile ?? ''}
+          hint={t('banners.imageMobileHint')}
+          folder="banners"
+          defaultValue={d.image_url_mobile}
           optional={t('common.optional')}
+          previewAspect="4 / 5"
         />
         <Field
           name="alt_text"
