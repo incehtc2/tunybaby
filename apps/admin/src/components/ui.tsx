@@ -193,3 +193,27 @@ export function Hint({ id, children }: { id?: string; children: ReactNode }) {
     </p>
   );
 }
+
+/**
+ * Yatay Tuny Baby logosu (public/brand/logo-horizontal.png, mobil ile aynı; gen-brand-assets üretir).
+ * Görsel beyaz-saydam bir maskedir; rengi temadan (accent) gelir, koyu temada da uyumludur.
+ */
+export function BrandLogo({ height = 32, label }: { height?: number; label: string }) {
+  return (
+    <span
+      role="img"
+      aria-label={label}
+      className="inline-block bg-accent"
+      style={{
+        height,
+        width: Math.round((height * 602) / 160),
+        maskImage: 'url(/brand/logo-horizontal.png)',
+        WebkitMaskImage: 'url(/brand/logo-horizontal.png)',
+        maskSize: 'contain',
+        WebkitMaskSize: 'contain',
+        maskRepeat: 'no-repeat',
+        WebkitMaskRepeat: 'no-repeat',
+      }}
+    />
+  );
+}

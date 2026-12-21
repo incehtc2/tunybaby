@@ -64,7 +64,8 @@ Renk tek başına bilgi taşımaz. Stok, indirim ve hata durumları her zaman me
 - Hareket: 200–300 ms, ease-out. Reduce Motion açıkken sadeleşir.
 
 ## Logo
-Dosya: `apps/mobile/assets/brand/logo.webp`. Hilal üzerinde uyuyan ayıcık, zeytin dalı ve yıldızlar;
+Dosya: `apps/mobile/assets/brand/logo.webp` (1024 px, 2026-12-21'de yenilendi). Başlıklar için yatay
+sürüm `logo-horizontal.png` (beyaz-saydam; rengi temadan). İkonlar ve açılış görseli `pnpm --filter @tuny/mobile exec node scripts/gen-brand-assets.mjs` ile üretilir. Hilal üzerinde uyuyan ayıcık, zeytin dalı ve yıldızlar;
 şampanya altın çizgi illüstrasyon. Altında Cormorant benzeri serif "TUNY BABY" ve aralıklı "PREMIUM BABYWEAR".
 
 ## Görsel üretim standardı

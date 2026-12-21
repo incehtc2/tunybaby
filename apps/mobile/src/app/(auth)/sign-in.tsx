@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { BrandLogo } from '@/components/BrandLogo';
 import { Badge, Button, IconButton, Input, Screen, Text } from '@/components/ui';
 import { signInWithEmail, socialProvidersEnabled } from '@/features/auth/api';
 import type { AuthErrorKey } from '@/features/auth/errors';
@@ -48,6 +49,7 @@ export default function SignInScreen() {
         <IconButton icon={X} label={t('auth.close')} onPress={closeAuth} />
       </View>
       <View style={{ gap: theme.space[2] }}>
+        <BrandLogo height={40} />
         <Badge label={t('common.demo')} tone="brand" />
         <Text variant="title">
           {forCheckout ? t('auth.checkoutLoginTitle') : t('auth.welcome')}

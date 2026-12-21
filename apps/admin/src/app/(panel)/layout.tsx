@@ -2,7 +2,7 @@ import { canAccess, type AdminSection } from '@tuny/domain';
 import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { SidebarNav, type NavGroup } from '@/components/Sidebar';
-import { buttonClass } from '@/components/ui';
+import { BrandLogo, buttonClass } from '@/components/ui';
 import { t, type MessageKey } from '@/i18n';
 import { getStaff } from '@/lib/auth';
 import { signOut } from '../login/actions';
@@ -65,7 +65,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
       </a>
       <aside className="border-b border-line bg-raised px-4 py-5 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:border-r lg:border-b-0">
         <div className="mb-6 px-3">
-          <p className="font-serif text-3xl leading-none text-primary-strong">{t('app.name')}</p>
+          <BrandLogo height={36} label={t('app.name')} />
           <p className="mt-1 text-[11px] font-semibold tracking-[0.28em] text-accent uppercase">
             {t('app.subtitle')} · {t('app.demo')}
           </p>

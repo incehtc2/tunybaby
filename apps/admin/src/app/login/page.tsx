@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ActionForm, Field, SubmitButton } from '@/components/forms';
+import { BrandLogo } from '@/components/ui';
 import { t } from '@/i18n';
 import { signIn } from './actions';
 
@@ -15,7 +16,9 @@ export default async function LoginPage({
     <main className="grid min-h-dvh place-items-center px-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <p className="font-serif text-5xl text-primary-strong">{t('app.name')}</p>
+          <div className="flex justify-center">
+            <BrandLogo height={56} label={t('app.name')} />
+          </div>
           <p className="mt-1 text-xs font-semibold tracking-[0.3em] text-accent uppercase">
             {t('app.subtitle')}
           </p>

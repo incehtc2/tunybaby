@@ -31,6 +31,8 @@ const GOLD = '#A27D45'; // lightColors.accent
 const EMBLEM = { left: 300, top: 225, width: 424, height: 380 };
 // Açılış ekranı: amblem + "TUNY BABY" + "PREMIUM BABYWEAR"
 const FULL = { left: 170, top: 225, width: 684, height: 570 };
+// Yalnızca "TUNY BABY" yazısı (yatay logonun sağ tarafı)
+const WORDMARK = { left: 180, top: 620, width: 664, height: 110 };
 
 /** Bölgedeki koyu (altın) çizgileri alfa maskesine çevirir: çizgi = opak, kâğıt = saydam. */
 async function lineMask(region) {
@@ -85,4 +87,38 @@ await (await onCanvas(fullGold, 1024, 0.9, transparent)).toFile(join(assets, 'sp
 // Web favicon
 await (await onCanvas(emblemGold, 48, 0.9, CREAM)).toFile(join(assets, 'favicon.png'));
 
-process.stdout.write('Marka görselleri üretildi: icon, android-icon-*, splash-icon, favicon\n');
+// Yatay logo (başlık çubukları): solda amblem, sağda "TUNY BABY". Beyaz + saydam: rengi uygulama
+// (tintColor) ve panel (CSS mask) temadan verir; koyu temada da token rengiyle görünür.
+const LOGO_H = 160;
+const emblemSmall = await sharp(emblemWhite).resize({ height: LOGO_H }).toBuffer();
+const wordSmall = await sharp(await colored(WORDMARK, '#FFFFFF'))
+  .resize({ height: Math.round(LOGO_H * 0.42) })
+  .toBuffer();
+const eW = (await sharp(emblemSmall).metadata()).width ?? 0;
+const wMeta = await sharp(wordSmall).metadata();
+const gap = Math.round(LOGO_H * 0.12);
+const horizontal = await sharp({
+  create: {
+    width: eW + gap + (wMeta.width ?? 0),
+    height: LOGO_H,
+    channels: 4,
+    background: transparent,
+  },
+})
+  .composite([
+    { input: emblemSmall, left: 0, top: 0 },
+    {
+      input: wordSmall,
+      left: eW + gap,
+      top: Math.round((LOGO_H - (wMeta.height ?? 0)) / 2 + LOGO_H * 0.06),
+    },
+  ])
+  .png()
+  .toBuffer();
+await sharp(horizontal).toFile(join(assets, 'brand', 'logo-horizontal.png'));
+// Yönetim paneli aynı yatay logoyu kullanır.
+await sharp(horizontal).toFile(join(root, '..', 'admin', 'public', 'brand', 'logo-horizontal.png'));
+
+process.stdout.write(
+  'Marka görselleri üretildi: icon, android-icon-*, splash-icon, favicon, logo-horizontal (mobil + panel)\n',
+);
