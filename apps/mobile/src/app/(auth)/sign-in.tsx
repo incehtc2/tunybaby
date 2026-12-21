@@ -49,7 +49,7 @@ export default function SignInScreen() {
         <IconButton icon={X} label={t('auth.close')} onPress={closeAuth} />
       </View>
       <View style={{ gap: theme.space[2] }}>
-        <BrandLogo height={40} />
+        <BrandLogo />
         <Badge label={t('common.demo')} tone="brand" />
         <Text variant="title">
           {forCheckout ? t('auth.checkoutLoginTitle') : t('auth.welcome')}

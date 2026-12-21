@@ -1,12 +1,14 @@
 # Değişiklik Notları
 
-## Koyu üst çubuk (2026-12-22)
+## Yeni üst çubuk ve logo (2026-12-22)
 
-- Ana sayfa üst çubuğu koyu espresso zemin (`brandBar`) üzerinde şampanya altın logo ve sepet ikonu
-  (`onBrandBar`); zemin durum çubuğunun altına uzanır, ana sayfadayken durum çubuğu simgeleri açık renk.
-  Yeni token çifti kontrast testinde: açık tema 6,46:1, koyu tema 8,25:1.
-- Yatay logonun ince çizgileri küçük boyutta soluk görünüyordu; üretimde kenar opaklığı artırıldı
-  (panel ve uygulama aynı dosyayı kullanır).
+- Ana sayfa üst çubuğu: krem zemin, ortada logo, sağda sepet, altında ince altın çizgi (lüks butik düzeni).
+  Önceki koyu çubuk mağazanın krem-altın havasına uymadı ve kaldırıldı (`brandBar` token'ları silindi).
+- Logo: amblem (hilal + ayıcık) görsel, "TUNY BABY" ve "PREMIUM BABYWEAR" **gerçek metin** (Cormorant
+  Garamond / Montserrat). Önceki yatay logo, kabartma efektli fotoğraftan kesilmiş bir görsel olduğu için
+  küçük boyutta silik ve bulanıktı. Amblem ve yazılar aynı koyu altın tonda (primaryStrong, kremde 5,7:1).
+- Alt menüde "Keşfet" yerine ev simgeli "Ana sayfa".
+- Panel girişi ve yan menüde aynı logo (amblem + metin). Kullanılmayan yatay logo görseli kaldırıldı.
 
 ## Tarayıcıda önizleme (2026-12-22)
 

@@ -1,11 +1,9 @@
 import { Image } from 'expo-image';
-import { router, useFocusEffect } from 'expo-router';
-import { setStatusBarStyle } from 'expo-status-bar';
+import { router } from 'expo-router';
 import { Check, Search } from '@/components/ui/icons';
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CategoryIcon } from '@/components/product/CategoryIcon';
 import { ImagePlaceholder } from '@/components/product/ImagePlaceholder';
 import { ProductRail } from '@/components/product/ProductRail';
@@ -34,14 +32,6 @@ import { useTheme } from '@/theme/theme';
  */
 export default function DiscoverScreen() {
   const theme = useTheme();
-  const insets = useSafeAreaInsets();
-  // Koyu üst çubukta durum çubuğu simgeleri açık renk; sayfadan çıkınca tema varsayılanına döner.
-  useFocusEffect(
-    useCallback(() => {
-      setStatusBarStyle('light');
-      return () => setStatusBarStyle(theme.scheme === 'dark' ? 'light' : 'dark');
-    }, [theme.scheme]),
-  );
   const { t } = useTranslation();
   const online = useIsOnline();
   const banners = useBanners();
@@ -73,23 +63,26 @@ export default function DiscoverScreen() {
   const storyPoints = t('home.storyPoints', { returnObjects: true }) as readonly string[];
 
   return (
-    <Screen padded={false} edges={['left', 'right']}>
-      {/* Üst bar: koyu zemin üzerinde altın logo (kabartma etkisi), arama alanı, sepet.
-          Zemin durum çubuğunun altına kadar uzanır. */}
+    <Screen padded={false}>
+      {/* Üst çubuk: krem zemin, ortada logo (amblem + marka adı), sağda sepet; altında ince altın çizgi. */}
       <View
         style={{
           paddingHorizontal: theme.gutter,
-          paddingTop: insets.top + theme.space[3],
+          paddingTop: theme.space[2],
           paddingBottom: theme.space[4],
           gap: theme.space[3],
-          backgroundColor: theme.colors.brandBar,
+          backgroundColor: theme.colors.background,
+          borderBottomWidth: theme.borderWidth.hairline,
+          borderBottomColor: theme.colors.accent,
         }}
       >
-        <View
-          style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}
-        >
-          <BrandLogo height={40} header color="onBrandBar" />
-          <CartButton color="onBrandBar" />
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          {/* Sol boşluk sepet düğmesiyle aynı genişlikte: logo tam ortada kalır. */}
+          <View style={{ width: theme.layout.minTouchTarget }} />
+          <View style={{ flex: 1, alignItems: 'center' }}>
+            <BrandLogo header />
+          </View>
+          <CartButton color="primaryStrong" />
         </View>
         <Pressable
           accessibilityRole="search"

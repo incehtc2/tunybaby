@@ -6,6 +6,7 @@ const tr = {
   common: {
     brand: 'TUNY BABY',
     brandName: 'Tuny Baby',
+    brandTagline: 'PREMIUM BABYWEAR',
     demo: 'Demo',
     demoNotice: 'Bu bir portfolyo demosudur. Ürünler, fiyatlar ve siparişler örnektir.',
     retry: 'Tekrar dene',

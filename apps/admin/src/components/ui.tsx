@@ -195,25 +195,43 @@ export function Hint({ id, children }: { id?: string; children: ReactNode }) {
 }
 
 /**
- * Yatay Tuny Baby logosu (public/brand/logo-horizontal.png, mobil ile aynı; gen-brand-assets üretir).
- * Görsel beyaz-saydam bir maskedir; rengi temadan (accent) gelir, koyu temada da uyumludur.
+ * Tuny Baby logosu: amblem (public/brand/logo-emblem.png, mobil ile aynı; gen-brand-assets üretir) ve gerçek
+ * metin olarak marka adı (Cormorant Garamond). Amblem beyaz-saydam bir maskedir, rengi temadan gelir.
+ * Yazı metin olduğu için her boyutta keskindir.
  */
 export function BrandLogo({ height = 32, label }: { height?: number; label: string }) {
+  const word = Math.round(height * 0.56);
   return (
     <span
       role="img"
       aria-label={label}
-      className="inline-block bg-accent"
-      style={{
-        height,
-        width: Math.round((height * 602) / 160),
-        maskImage: 'url(/brand/logo-horizontal.png)',
-        WebkitMaskImage: 'url(/brand/logo-horizontal.png)',
-        maskSize: 'contain',
-        WebkitMaskSize: 'contain',
-        maskRepeat: 'no-repeat',
-        WebkitMaskRepeat: 'no-repeat',
-      }}
-    />
+      className="inline-flex items-center gap-2 text-primary-strong"
+    >
+      <span
+        aria-hidden
+        className="inline-block shrink-0 bg-primary-strong"
+        style={{
+          height,
+          width: Math.round((height * 286) / 256),
+          maskImage: 'url(/brand/logo-emblem.png)',
+          WebkitMaskImage: 'url(/brand/logo-emblem.png)',
+          maskSize: 'contain',
+          WebkitMaskSize: 'contain',
+          maskRepeat: 'no-repeat',
+          WebkitMaskRepeat: 'no-repeat',
+        }}
+      />
+      <span aria-hidden className="flex flex-col leading-none">
+        <span className="font-serif" style={{ fontSize: word, letterSpacing: '0.12em' }}>
+          TUNY BABY
+        </span>
+        <span
+          className="mt-1 font-semibold"
+          style={{ fontSize: Math.max(8, Math.round(word * 0.36)), letterSpacing: '0.22em' }}
+        >
+          PREMIUM BABYWEAR
+        </span>
+      </span>
+    </span>
   );
 }

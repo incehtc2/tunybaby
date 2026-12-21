@@ -1,36 +1,66 @@
 import { Image } from 'expo-image';
-import type { ColorToken } from '@tuny/tokens';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+import { Text } from '@/components/ui';
 import { useTheme } from '@/theme/theme';
-import LOGO from '../../assets/brand/logo-horizontal.png';
-/** logo-horizontal.png en/boy oranı (scripts/gen-brand-assets.mjs üretir). */
-const RATIO = 602 / 160;
+import EMBLEM from '../../assets/brand/logo-emblem.png';
+
+/** logo-emblem.png en/boy oranı (scripts/gen-brand-assets.mjs üretir). */
+const EMBLEM_RATIO = 286 / 256;
 
 /**
- * Yatay Tuny Baby logosu (amblem + yazı). Görsel beyaz-saydamdır; rengi temadan verilir (varsayılan accent;
- * koyu üst çubukta onBrandBar),
- * koyu temada da token rengiyle görünür. Ekran okuyucu marka adını okur.
+ * Tuny Baby logosu: altın amblem (hilal + ayıcık) ve gerçek metin olarak marka adı. Yazı görsel değil
+ * metindir (Cormorant Garamond), bu yüzden her boyutta keskin kalır. Amblem ve yazılar aynı koyu altın
+ * tonda (primaryStrong, kremde 5,7:1). Ekran okuyucu yalnızca marka adını okur.
  */
 export function BrandLogo({
-  height = 32,
+  size = 'md',
   header = false,
-  color = 'accent',
 }: {
-  height?: number;
+  size?: 'sm' | 'md';
   header?: boolean;
-  color?: ColorToken;
 }) {
   const theme = useTheme();
   const { t } = useTranslation();
+  const emblemH = size === 'md' ? 46 : 36;
+  const wordSize = size === 'md' ? 24 : 20;
   return (
-    <Image
-      source={LOGO}
-      tintColor={theme.colors[color]}
-      contentFit="contain"
+    <View
       accessible
       accessibilityRole={header ? 'header' : 'image'}
       accessibilityLabel={t('common.brandName')}
-      style={{ height, width: Math.round(height * RATIO) }}
-    />
+      style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space[2] }}
+    >
+      <Image
+        source={EMBLEM}
+        tintColor={theme.colors.primaryStrong}
+        contentFit="contain"
+        style={{ height: emblemH, width: Math.round(emblemH * EMBLEM_RATIO) }}
+      />
+      <View>
+        <Text
+          color="primaryStrong"
+          style={{
+            fontFamily: theme.typography.title.fontFamily,
+            fontSize: wordSize,
+            lineHeight: wordSize + 2,
+            letterSpacing: 3,
+          }}
+        >
+          {t('common.brand')}
+        </Text>
+        <Text
+          color="primaryStrong"
+          style={{
+            fontFamily: theme.typography.overline.fontFamily,
+            fontSize: 9,
+            lineHeight: 12,
+            letterSpacing: 2.6,
+          }}
+        >
+          {t('common.brandTagline')}
+        </Text>
+      </View>
+    </View>
   );
 }

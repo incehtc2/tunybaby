@@ -47,9 +47,6 @@ export interface ColorTokens {
   focusRing: string;
   /** Koyu temada ürün fotoğrafının arkasındaki yumuşatılmış zemin (spec §6.2). */
   imageBackdrop: string;
-  /** Ana sayfa üst çubuğu: koyu zemin üzerinde şampanya altın logo ve ikonlar (kabartma altın etkisi). */
-  brandBar: string;
-  onBrandBar: string;
 }
 
 export const lightColors: ColorTokens = {
@@ -93,8 +90,6 @@ export const lightColors: ColorTokens = {
   overlay: 'rgba(43, 36, 27, 0.48)',
   focusRing: '#7A5A22',
   imageBackdrop: '#F3EDE3',
-  brandBar: '#2B241B',
-  onBrandBar: '#C4A468',
 };
 
 export const darkColors: ColorTokens = {
@@ -139,8 +134,6 @@ export const darkColors: ColorTokens = {
   focusRing: '#DDBF85',
   // Koyu temada saf beyaz ürün zemini göz yorar; hafif kırık ton kullanılır.
   imageBackdrop: '#E3DACB',
-  brandBar: '#0F0C09',
-  onBrandBar: '#C9A35E',
 };
 
 export type ColorScheme = 'light' | 'dark';
