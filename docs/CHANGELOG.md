@@ -1,5 +1,13 @@
 # Değişiklik Notları
 
+## Koyu üst çubuk (2026-12-22)
+
+- Ana sayfa üst çubuğu koyu espresso zemin (`brandBar`) üzerinde şampanya altın logo ve sepet ikonu
+  (`onBrandBar`); zemin durum çubuğunun altına uzanır, ana sayfadayken durum çubuğu simgeleri açık renk.
+  Yeni token çifti kontrast testinde: açık tema 6,46:1, koyu tema 8,25:1.
+- Yatay logonun ince çizgileri küçük boyutta soluk görünüyordu; üretimde kenar opaklığı artırıldı
+  (panel ve uygulama aynı dosyayı kullanır).
+
 ## Tarayıcıda önizleme (2026-12-22)
 
 - Mobil uygulama bilgisayarda tarayıcıda da açılır: Expo sunucusu çalışırken http://localhost:8081.

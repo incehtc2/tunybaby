@@ -35,6 +35,7 @@ const pairs: Pair[] = [
   ['borderStrong', 'background', WCAG_AA.ui],
   ['borderStrong', 'surface', WCAG_AA.ui],
   ['focusRing', 'background', WCAG_AA.ui],
+  ['onBrandBar', 'brandBar', WCAG_AA.text],
   ['accent', 'background', WCAG_AA.ui],
   ['accent', 'surface', WCAG_AA.ui],
 ];

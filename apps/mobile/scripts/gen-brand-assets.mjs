@@ -113,11 +113,19 @@ const horizontal = await sharp({
       top: Math.round((LOGO_H - (wMeta.height ?? 0)) / 2 + LOGO_H * 0.06),
     },
   ])
-  .png()
-  .toBuffer();
-await sharp(horizontal).toFile(join(assets, 'brand', 'logo-horizontal.png'));
+  .raw()
+  .toBuffer({ resolveWithObject: true });
+// İnce altın çizgiler küçük boyutta soluklaşır: yarı saydam kenarların opaklığı artırılır (×1.9), böylece
+// logo başlık çubuğunda net ve dolgun görünür. Tam saydam alan saydam kalır.
+const ALPHA_GAIN = 1.9;
+const px = horizontal.data;
+for (let i = 3; i < px.length; i += 4) px[i] = Math.min(255, Math.round(px[i] * ALPHA_GAIN));
+const horizontalPng = await sharp(px, { raw: horizontal.info }).png().toBuffer();
+await sharp(horizontalPng).toFile(join(assets, 'brand', 'logo-horizontal.png'));
 // Yönetim paneli aynı yatay logoyu kullanır.
-await sharp(horizontal).toFile(join(root, '..', 'admin', 'public', 'brand', 'logo-horizontal.png'));
+await sharp(horizontalPng).toFile(
+  join(root, '..', 'admin', 'public', 'brand', 'logo-horizontal.png'),
+);
 
 process.stdout.write(
   'Marka görselleri üretildi: icon, android-icon-*, splash-icon, favicon, logo-horizontal (mobil + panel)\n',
