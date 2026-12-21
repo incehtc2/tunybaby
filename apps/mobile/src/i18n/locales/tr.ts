@@ -30,6 +30,8 @@ const tr = {
     categories: 'Kategoriler',
     search: 'Arama',
     favorites: 'Favoriler',
+    cart: 'Sepetim',
+    cartWithCount: 'Sepetim, {{count}} ürün',
     account: 'Hesabım',
   },
   placeholder: {
@@ -574,6 +576,9 @@ const tr = {
     added: 'Sepete eklendi.',
     addedLimited: 'Stokta yalnızca {{count}} adet var; sepetine bu kadar eklendi.',
     goToCart: 'Sepete git',
+    addedTitle: 'Sepete eklendi',
+    continueShopping: 'Alışverişe devam et',
+    cartTotal: 'Sepetinde {{count}} ürün var',
     emptyTitle: 'Sepetin boş',
     emptyBody: 'Beğendiğin ürünleri sepete ekleyerek burada görebilirsin.',
     emptyCta: 'Yeni gelenlere göz at',

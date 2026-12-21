@@ -1,5 +1,16 @@
 # Değişiklik Notları
 
+## Alt menüde sepet ve sepete ekleme onayı (2026-12-21)
+
+- **Alt menü:** Keşfet · Kategoriler · Favoriler · **Sepetim** · Hesabım. Sepetim sekmesi ürün adedi
+  rozetiyle sepet sayfasını açar. "Ara" sekmesi menüden kalktı; arama ana sayfadaki arama çubuğundan açılır,
+  `/search` sayfası korunur. `TODO(spec)`: §4.1 sekme listesi bu karara göre güncellenmeli.
+- **Sepete ekleme onayı:** ürün eklenince alttan açılan pencerede fotoğraf, ad, renk/beden, fiyat, sepetteki
+  toplam adet ve "Sepete git" / "Alışverişe devam et" seçenekleri. Stok sınırına takılırsa önceki bildirim
+  gösterilir.
+- **Testler:** alt menü (Sepetim var, Arama yok; sekme sepeti açar) gerçek sekme düzeniyle; onay penceresinin
+  iki seçeneği bileşen testiyle.
+
 ## Uygulamada gerçek ürün fotoğrafları (2026-12-21)
 
 Karar (proje sahibi): mağazada yalnızca gerçek ürün fotoğrafları görünür; ürün çizimleri kaldırıldı.

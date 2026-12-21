@@ -21,6 +21,7 @@ import {
   toast,
 } from '@/components/ui';
 import { useUserId } from '@/features/auth/session';
+import { AddedToCartSheet, type AddedItem } from '@/features/cart/AddedToCartSheet';
 import { CartButton } from '@/features/cart/CartButton';
 import { useCart } from '@/features/cart/store';
 import { ProductDetails } from '@/features/catalog/components/pdp/ProductDetails';
@@ -69,6 +70,7 @@ export default function ProductScreen() {
   const uid = useUserId();
   const addViewed = useRecent((s) => s.addViewed);
   const addToCartStore = useCart((s) => s.add);
+  const [added, setAdded] = useState<AddedItem | null>(null);
   const viewed = useRecent((s) => s.viewed);
 
   const [pickedColorId, setColorId] = useState<string | null>(null);
@@ -130,6 +132,7 @@ export default function ProductScreen() {
     }
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     const before = useCart.getState().lines.find((l) => l.variantId === variant.id)?.qty ?? 0;
+    const imageUrl = photoForColor(p!.images, color?.id);
     const after = addToCartStore(
       {
         variantId: variant.id,
@@ -140,13 +143,24 @@ export default function ProductScreen() {
         colorHex: color?.hex ?? '',
         size,
         artKind: p!.artKind,
-        imageUrl: photoForColor(p!.images, color?.id),
+        imageUrl,
         unitPriceKurus: price,
         qty: 1,
       },
       variant.stockQty, // gösterim sınırı; nihai stok kontrolü sunucuda
     );
-    toast(after > before ? t('cart.added') : t('cart.addedLimited', { count: variant.stockQty }));
+    if (after > before) {
+      // Onay penceresi: "Sepete git" / "Alışverişe devam et"
+      setAdded({
+        name: p!.name,
+        colorName: color?.name ?? '',
+        sizeLabel: t(`size.${size}`),
+        unitPriceKurus: price,
+        imageUrl,
+      });
+    } else {
+      toast(t('cart.addedLimited', { count: variant.stockQty }));
+    }
   };
 
   const share = () => {
@@ -314,6 +328,7 @@ export default function ProductScreen() {
         />
       ) : null}
 
+      <AddedToCartSheet item={added} onClose={() => setAdded(null)} />
       <BottomSheet
         visible={notifySize !== null}
         onClose={() => setNotifySize(null)}
