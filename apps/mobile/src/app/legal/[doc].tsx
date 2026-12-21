@@ -6,6 +6,9 @@ const DOCS = {
   distanceSales: { title: 'legal.distanceSales', body: 'legal.distanceSalesBody' },
   preInformation: { title: 'legal.preInformation', body: 'legal.preInformationBody' },
   kvkk: { title: 'legal.kvkk', body: 'legal.kvkkBody' },
+  shipping: { title: 'legal.shipping', body: 'legal.shippingBody' },
+  returns: { title: 'legal.returns', body: 'legal.returnsBody' },
+  privacy: { title: 'legal.privacy', body: 'legal.privacyBody' },
 } as const;
 
 /**

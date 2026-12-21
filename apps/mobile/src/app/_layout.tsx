@@ -85,6 +85,7 @@ function RootNavigator() {
             options={{ headerShown: false, gestureEnabled: false }}
           />
           <Stack.Screen name="legal/[doc]" options={stackHeaderOptions(theme)} />
+          <Stack.Screen name="help" options={stackHeaderOptions(theme)} />
           <Stack.Screen name="orders/index" options={stackHeaderOptions(theme)} />
           <Stack.Screen name="orders/[id]" options={stackHeaderOptions(theme)} />
           <Stack.Screen name="orders/[id]/return" options={stackHeaderOptions(theme)} />

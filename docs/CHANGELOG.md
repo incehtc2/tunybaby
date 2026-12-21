@@ -1,5 +1,18 @@
 # Değişiklik Notları
 
+## Alt bilgi, yardım ve iletişim (2026-12-22)
+
+- Ana sayfanın sonunda mağaza alt bilgisi: güven rozetleri (güvenli ödeme, 14 gün iade, ücretsiz kargo
+  eşiği), müşteri hizmetleri (tıklayınca arama / e-posta açılır, çalışma saatleri), yardım bağlantıları
+  (SSS, sipariş sorgulama, kargo ve teslimat, iade ve değişim), sözleşmeler (mesafeli satış, ön
+  bilgilendirme, KVKK, gizlilik) ve şirket bilgileri (unvan, adres, vergi, MERSİS).
+- Yeni **Yardım ve iletişim** ekranı (`/help`): iletişim kanalları, kısayollar ve açılır-kapanır sık
+  sorulan sorular. Hesabım'dan da açılır.
+- Yeni yasal metinler: kargo ve teslimat, iade ve değişim, gizlilik politikası.
+- İletişim ve şirket bilgileri **örnektir** (ekranda "Demo" uyarısıyla); gerçek bilgiler `tr.ts` →
+  `store` bölümüne yazılmalı. TODO(spec) §13: ileride panelden (store_settings) düzenlenebilir olmalı.
+- Testler: telefon/e-posta bağlantıları ve alt bilgi yönlendirmeleri.
+
 ## Panelden banner ve kapak görseli yükleme (2026-12-22)
 
 - Banner (geniş ve mobil) ve koleksiyon kapağı artık panelden yüklenir: sürükle-bırak veya "Görsel seç",

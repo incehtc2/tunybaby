@@ -11,6 +11,7 @@ import { Screen, SectionHeader, StateView, Text } from '@/components/ui';
 import { BrandLogo } from '@/components/BrandLogo';
 import { CartButton } from '@/features/cart/CartButton';
 import { HomeHero } from '@/features/catalog/components/HomeHero';
+import { StoreFooter } from '@/features/store/StoreFooter';
 import { HeroCarousel } from '@/features/catalog/components/HeroCarousel';
 import { isPhotoUrl } from '@/features/catalog/media';
 import {
@@ -261,6 +262,9 @@ export default function DiscoverScreen() {
             </View>
           </>
         )}
+
+        {/* Alt bilgi her zaman: iletişim ve yasal metinler veri gelmese de erişilebilir (spec §13). */}
+        <StoreFooter />
       </ScrollView>
     </Screen>
   );

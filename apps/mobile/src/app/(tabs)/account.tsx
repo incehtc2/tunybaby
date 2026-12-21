@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
-import { Bell, FileText, MapPin, Package, Search } from '@/components/ui/icons';
+import { Bell, CircleHelp, FileText, MapPin, Package, Search } from '@/components/ui/icons';
 import { Badge, Button, Checkbox, Input, ListRow, Screen, Text } from '@/components/ui';
 import { deleteAccount, signOut } from '@/features/auth/api';
 import { useSession } from '@/features/auth/session';
@@ -99,6 +99,11 @@ export default function AccountScreen() {
             onPress={() => router.push('/orders/lookup')}
           />
         )}
+        <ListRow
+          icon={CircleHelp}
+          label={t('accountMenu.help')}
+          onPress={() => router.push('/help')}
+        />
         <ListRow
           icon={FileText}
           label={t('accountMenu.legal')}

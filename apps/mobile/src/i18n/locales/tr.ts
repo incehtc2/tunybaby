@@ -570,11 +570,11 @@ const tr = {
     saved: 'Adres kaydedildi.',
   },
   accountMenu: {
+    help: 'Yardım ve iletişim',
     orders: 'Siparişlerim',
     addresses: 'Adreslerim',
     notifications: 'Bildirimler',
     lookup: 'Sipariş sorgula',
-    help: 'Yardım',
     legal: 'Yasal metinler',
   },
   cart: {
@@ -719,11 +719,80 @@ const tr = {
     total: 'Ödenen tutar',
     emailHint: 'Sipariş özetini e-posta adresine gönderdik. (Demo)',
   },
+  store: {
+    phone: '0850 000 00 00',
+    email: 'destek@tunybaby.example',
+    hours: 'Hafta içi 09:00–18:00',
+    companyTitle: 'Tuny Baby Tekstil A.Ş. (Demo)',
+    companyAddress: 'Demo Mah. Örnek Sok. No: 1, 34000 İstanbul',
+    companyTax: 'Vergi dairesi: Demo · Vergi no: 0000000000',
+    companyMersis: 'MERSİS no: 0000000000000000',
+    demoNotice: 'İletişim ve şirket bilgileri örnektir (portfolyo).',
+  },
+  footer: {
+    trustPayment: 'Güvenli ödeme',
+    trustReturns: '14 gün içinde iade',
+    trustShipping: '1.000 TL üzeri ücretsiz kargo',
+    customerService: 'Müşteri hizmetleri',
+    callUs: 'Bizi ara: {{phone}}',
+    mailUs: 'E-posta gönder: {{email}}',
+    helpLinks: 'Yardım',
+    help: 'Yardım ve sık sorulan sorular',
+    lookup: 'Sipariş sorgula',
+    shipping: 'Kargo ve teslimat',
+    returns: 'İade ve değişim',
+    legalLinks: 'Sözleşmeler ve politikalar',
+    company: 'Şirket bilgileri',
+    copyright: '© {{year}} Tuny Baby. Tüm hakları saklıdır.',
+  },
+  help: {
+    title: 'Yardım ve iletişim',
+    lead: 'Sorunun cevabını aşağıda bulamazsan müşteri hizmetlerimize ulaşabilirsin.',
+    contact: 'Bize ulaş',
+    shortcuts: 'Kısayollar',
+    myOrders: 'Siparişlerim',
+    faq: 'Sık sorulan sorular',
+    faqs: [
+      {
+        q: 'Siparişim ne zaman gelir?',
+        a: 'Ödeme onayından sonra 2–4 iş günü içinde teslim edilir. Kargoya verildiğinde takip numarası bildirim olarak gelir.',
+      },
+      {
+        q: 'Siparişimi nasıl takip ederim?',
+        a: 'Hesabım > Siparişlerim bölümünden kargo hareketlerini görebilirsin. Misafir olarak verdiğin eski siparişler için Sipariş sorgula ekranını kullan.',
+      },
+      {
+        q: 'İade nasıl yapılır?',
+        a: 'Teslimden itibaren 14 gün içinde sipariş detayından iade talebi açabilirsin. Sana verilen iade koduyla ürünü kargoya ver; kontrol sonrası ödeme kartına iade edilir.',
+      },
+      {
+        q: 'Doğru bedeni nasıl seçerim?',
+        a: 'Ürün sayfasındaki beden tablosunda ölçüler ve yaş aralığı yer alır. Diğer ebeveynlerin "tam oldu / dar geldi" yorumları da yol gösterir.',
+      },
+      {
+        q: 'Ödemem güvende mi?',
+        a: 'Kart bilgilerin uygulamada saklanmaz; ödeme sağlayıcısının güvenli sayfasında işlenir. Bu sürüm demodur, gerçek ödeme alınmaz.',
+      },
+      {
+        q: 'Kargo ücreti ne kadar?',
+        a: '1.000 TL ve üzeri siparişlerde kargo ücretsizdir. Altındaki siparişlerde ücret ödeme adımında gösterilir.',
+      },
+    ],
+  },
   legal: {
     distanceSales: 'Mesafeli satış sözleşmesi',
     preInformation: 'Ön bilgilendirme formu',
     kvkk: 'KVKK aydınlatma metni',
     draftNotice: 'Taslak metindir; portfolyo amaçlıdır, hukuki geçerliliği yoktur.',
+    shipping: 'Kargo ve teslimat',
+    shippingBody:
+      'Siparişler ödeme onayından sonra hazırlanır ve 2–4 iş günü içinde teslim edilir. 1.000 TL ve üzeri siparişlerde kargo ücretsizdir; altındaki siparişlerde kargo ücreti ödeme adımında gösterilir. Kargo takip numarası, sipariş kargoya verildiğinde bildirim olarak gönderilir ve Siparişlerim ekranından izlenebilir. Teslimat Türkiye genelinde yapılır.',
+    returns: 'İade ve değişim koşulları',
+    returnsBody:
+      'Ürünü teslim aldığın tarihten itibaren 14 gün içinde, etiketi ve ambalajı zarar görmemiş şekilde iade edebilirsin. İade talebini Siparişlerim > sipariş detayı > İade talebi oluştur adımından açabilirsin; sana bir iade kodu verilir. Hasarlı ürünlerde fotoğraf istenir. Hijyen gerektiren ürünler (ör. ambalajı açılmış emzik, iç çamaşırı) iade edilemez. Ürün depomuza ulaşıp kontrol edildikten sonra ödeme, kullandığın karta iade edilir.',
+    privacy: 'Gizlilik politikası',
+    privacyBody:
+      'Hesap, sipariş ve iletişim bilgilerin yalnızca siparişini teslim etmek, müşteri hizmeti sunmak ve yasal yükümlülükleri yerine getirmek için işlenir. Kart bilgilerin uygulamada saklanmaz; ödeme sağlayıcısı tarafından işlenir. Çocuğuna ait bilgiler (doğum ayı/yılı, isteğe bağlı boy ve kilo) yalnızca senin hesabında tutulur, reklam veya profillemede kullanılmaz. Pazarlama iletileri yalnızca izin verirsen gönderilir; izni Hesabım bölümünden istediğin zaman geri çekebilir, hesabını uygulamadan silebilirsin.',
     distanceSalesBody:
       'Taraflar: Satıcı Tuny Baby (Demo) ile alıcı. Konu: Alıcının elektronik ortamda sipariş verdiği ürünlerin satışı ve teslimi. Alıcı, teslimden itibaren 14 gün içinde cayma hakkına sahiptir; hijyen gerektiren ürünler hariçtir. Ürün bedeli, cayma bildiriminin satıcıya ulaşmasından itibaren 14 gün içinde iade edilir.',
     preInformationBody:
