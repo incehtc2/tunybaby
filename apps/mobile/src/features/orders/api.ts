@@ -101,6 +101,8 @@ export const orderDetailSchema = z.object({
       product_slug: z.string().nullable(),
       art_kind: z.string().nullable(),
       color_hex: z.string().nullable(),
+      /** Sipariş anındaki ürün fotoğrafı (eski sunucu yanıtlarında yok). */
+      image_url: z.string().nullable().optional(),
       returned_qty: z.number(),
       reviewed: z.boolean(),
     }),

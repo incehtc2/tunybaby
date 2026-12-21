@@ -15,7 +15,6 @@ import { ProductImage } from '@/components/product/ProductImage';
 import { IconButton, PagerDots } from '@/components/ui';
 import { useTheme } from '@/theme/theme';
 import type { ProductColor, ProductImage as Img } from '../../product-api';
-import type { ArtKind } from '../../types';
 
 interface Slide {
   key: string;
@@ -34,12 +33,10 @@ export function ProductGallery({
   name,
   images,
   color,
-  artKind,
 }: {
   name: string;
   images: Img[];
   color: ProductColor | undefined;
-  artKind: ArtKind;
 }) {
   const theme = useTheme();
   const { t } = useTranslation();
@@ -90,13 +87,7 @@ export function ProductGallery({
           accessibilityHint={zoomable ? undefined : t('product.galleryOpen')}
           onPress={zoomable ? undefined : () => setFullscreen(true)}
         >
-          <ProductImage
-            url={s.url}
-            blurhash={s.blurhash}
-            alt={s.alt}
-            artKind={artKind}
-            artColor={color?.hex ?? ''}
-          />
+          <ProductImage url={s.url} blurhash={s.blurhash} alt={s.alt} />
         </Pressable>
       </ScrollView>
     ));

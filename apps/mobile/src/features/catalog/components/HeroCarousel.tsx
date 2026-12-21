@@ -1,4 +1,3 @@
-import { COLOR_FAMILY_SWATCH } from '@tuny/domain';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Pause, Play } from '@/components/ui/icons';
@@ -12,28 +11,18 @@ import {
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native';
-import { ProductArt } from '@/components/product/ProductArt';
+import { ImagePlaceholder } from '@/components/product/ImagePlaceholder';
 import { IconButton, PagerDots, Skeleton, Text } from '@/components/ui';
 import { useReducedMotion } from '@/theme/motion';
 import { useTheme } from '@/theme/theme';
 import type { Banner } from '../api';
 import { isPhotoUrl } from '../media';
-import type { ArtKind } from '../types';
 
 /** Otomatik kaydırma: kısa ilk gösterimden sonra durur (spec §5.2). */
 const AUTO_INTERVAL_MS = 5000;
 const AUTO_MAX_STEPS = 4;
 
-/** demo:// banner'ları için çizim ve renk (gerçek kampanya görseli yok, spec §1.2). */
-const DEMO_ART: Record<string, { kind: ArtKind; color: string }> = {
-  winter: { kind: 'mont', color: COLOR_FAMILY_SWATCH.gray },
-  organic: { kind: 'body', color: COLOR_FAMILY_SWATCH.green },
-  newborn: { kind: 'set', color: COLOR_FAMILY_SWATCH.cream },
-  muslin: { kind: 'pijama', color: COLOR_FAMILY_SWATCH.yellow },
-  sale: { kind: 'elbise', color: COLOR_FAMILY_SWATCH.pink },
-};
-
-/** Kart oranı: fotoğraflı banner'lar mobil 4:5 kırpımla (spec §6.7), çizimler yatay. */
+/** Kart oranı: fotoğraflı banner'lar mobil 4:5 kırpımla (spec §6.7); fotoğrafsız banner yatay kart. */
 const PHOTO_ASPECT = 5 / 4;
 const ART_ASPECT = 0.62;
 
@@ -118,8 +107,6 @@ export function HeroCarousel({
         onMomentumScrollEnd={onScrollEnd}
       >
         {banners!.map((b, i) => {
-          const demoKey = b.imageUrl.startsWith('demo://') ? b.imageUrl.slice(7) : null;
-          const art = demoKey ? DEMO_ART[demoKey] : undefined;
           const href = bannerHref(b);
           const label = `${b.title ?? b.alt}. ${t('home.bannerPosition', { index: i + 1, total: count })}`;
 
@@ -201,7 +188,7 @@ export function HeroCarousel({
                 </Text>
               </View>
               <View style={{ flex: 1 }}>
-                <ProductArt kind={art?.kind ?? 'body'} color={art?.color ?? ''} />
+                <ImagePlaceholder compact />
               </View>
             </Pressable>
           );

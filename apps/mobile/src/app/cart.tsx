@@ -12,7 +12,8 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ProductArt } from '@/components/product/ProductArt';
+import { Image } from 'expo-image';
+import { ImagePlaceholder } from '@/components/product/ImagePlaceholder';
 import { ProductRail } from '@/components/product/ProductRail';
 import {
   Badge,
@@ -33,7 +34,7 @@ import { getOrderSummary, useCartQuote, type Quote } from '@/features/cart/api';
 import { useCart } from '@/features/cart/store';
 import { useCardsByIds } from '@/features/catalog/queries';
 import { useRecent } from '@/features/catalog/recent';
-import type { ArtKind } from '@/features/catalog/types';
+import { isPhotoUrl } from '@/features/catalog/media';
 import { useIsOnline } from '@/lib/network';
 import { useTheme } from '@/theme/theme';
 
@@ -74,8 +75,26 @@ const LineRow = memo(function LineRow({
           aspectRatio: theme.layout.productImageAspect,
         }}
       >
-        <View style={{ flex: 1, borderRadius: theme.radius.sm, overflow: 'hidden' }}>
-          <ProductArt kind={line.artKind as ArtKind} color={line.colorHex} />
+        <View
+          style={{
+            flex: 1,
+            borderRadius: theme.radius.sm,
+            overflow: 'hidden',
+            backgroundColor: theme.colors.imageBackdrop,
+          }}
+        >
+          {isPhotoUrl(line.imageUrl) ? (
+            // Satırın erişilebilir adı ürün adından gelir; küçük görsel dekoratiftir.
+            <Image
+              source={{ uri: line.imageUrl }}
+              contentFit="cover"
+              cachePolicy="memory-disk"
+              accessibilityIgnoresInvertColors
+              style={{ flex: 1 }}
+            />
+          ) : (
+            <ImagePlaceholder compact />
+          )}
         </View>
       </View>
       <View style={{ flex: 1, gap: theme.space[1] }}>

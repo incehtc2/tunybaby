@@ -13,6 +13,8 @@ export interface CartLine {
   colorHex: string;
   size: SizeCode;
   artKind: string;
+  /** Sepete eklendiği andaki renk fotoğrafı. Eski sepet satırlarında yoktur (yer tutucu gösterilir). */
+  imageUrl?: string | null;
   /** Sepete eklendiği andaki fiyat (değişirse kullanıcı uyarılır, spec §5.7, §17). */
   unitPriceKurus: number;
   qty: number;

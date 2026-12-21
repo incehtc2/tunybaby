@@ -83,8 +83,6 @@ export const ProductCard = memo(function ProductCard({
             url={card.image_url}
             blurhash={card.blurhash}
             alt={alt}
-            artKind={card.art_kind}
-            artColor={firstColor?.hex ?? ''}
             dimmed={soldOut}
             aspectRatio={layout === 'list' ? 4 / 5 : undefined}
           />

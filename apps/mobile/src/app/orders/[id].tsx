@@ -12,10 +12,11 @@ import { ExternalLink, FileText, PackageSearch, RotateCcw, Star } from '@/compon
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, ScrollView, View } from 'react-native';
-import { ProductArt } from '@/components/product/ProductArt';
+import { Image } from 'expo-image';
+import { ImagePlaceholder } from '@/components/product/ImagePlaceholder';
 import { Badge, Button, Screen, Skeleton, StateView, Text, Timeline, toast } from '@/components/ui';
 import { useUserId } from '@/features/auth/session';
-import type { ArtKind } from '@/features/catalog/types';
+import { isPhotoUrl } from '@/features/catalog/media';
 import { useOrderDetail } from '@/features/orders/api';
 import { ORDER_BADGE_TONE } from '@/features/orders/badges';
 import { shareInvoice } from '@/features/orders/invoice';
@@ -197,9 +198,21 @@ export default function OrderDetailScreen() {
                   aspectRatio: theme.layout.productImageAspect,
                   borderRadius: theme.radius.sm,
                   overflow: 'hidden',
+                  backgroundColor: theme.colors.imageBackdrop,
                 }}
               >
-                <ProductArt kind={(i.art_kind ?? 'body') as ArtKind} color={i.color_hex ?? ''} />
+                {isPhotoUrl(i.image_url) ? (
+                  // Kalemin erişilebilir adı ürün adından gelir; küçük görsel dekoratiftir.
+                  <Image
+                    source={{ uri: i.image_url }}
+                    contentFit="cover"
+                    cachePolicy="memory-disk"
+                    accessibilityIgnoresInvertColors
+                    style={{ flex: 1 }}
+                  />
+                ) : (
+                  <ImagePlaceholder compact />
+                )}
               </View>
               <View style={{ flex: 1, gap: theme.space[1] }}>
                 <Text

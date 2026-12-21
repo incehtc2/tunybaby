@@ -1,4 +1,3 @@
-import { COLOR_FAMILY_SWATCH } from '@tuny/domain';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Check, Search } from '@/components/ui/icons';
@@ -6,7 +5,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { CategoryIcon } from '@/components/product/CategoryIcon';
-import { ProductArt } from '@/components/product/ProductArt';
+import { ImagePlaceholder } from '@/components/product/ImagePlaceholder';
 import { ProductRail } from '@/components/product/ProductRail';
 import { Screen, SectionHeader, StateView, Text } from '@/components/ui';
 import { CartButton } from '@/features/cart/CartButton';
@@ -155,7 +154,7 @@ export default function DiscoverScreen() {
               <View style={{ gap: theme.space[3] }}>
                 <SectionHeader title={t('home.collections')} />
                 <View style={{ paddingHorizontal: theme.gutter, gap: theme.space[3] }}>
-                  {collections.data.map((c, i) => (
+                  {collections.data.map((c) => (
                     <Pressable
                       key={c.id}
                       accessibilityRole="link"
@@ -196,16 +195,7 @@ export default function DiscoverScreen() {
                             style={{ flex: 1 }}
                           />
                         ) : (
-                          <ProductArt
-                            kind={(['mont', 'body', 'set'] as const)[i % 3]!}
-                            color={
-                              [
-                                COLOR_FAMILY_SWATCH.gray,
-                                COLOR_FAMILY_SWATCH.green,
-                                COLOR_FAMILY_SWATCH.cream,
-                              ][i % 3]!
-                            }
-                          />
+                          <ImagePlaceholder compact />
                         )}
                       </View>
                     </Pressable>

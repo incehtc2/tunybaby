@@ -2,17 +2,14 @@ import { Image } from 'expo-image';
 import { memo } from 'react';
 import { View } from 'react-native';
 import { isPhotoUrl } from '@/features/catalog/media';
-import type { ArtKind } from '@/features/catalog/types';
 import { useTheme } from '@/theme/theme';
-import { ProductArt } from './ProductArt';
+import { ImagePlaceholder } from './ImagePlaceholder';
 
 export interface ProductImageProps {
   url: string | null;
   blurhash?: string | null;
   /** Alt metin: ürün adı + renk + kısa tanım (spec §7). */
   alt: string;
-  artKind: ArtKind;
-  artColor: string;
   /** Soluk görünüm (tükenen ürün kartı, spec §5.3). */
   dimmed?: boolean;
   aspectRatio?: number;
@@ -20,14 +17,12 @@ export interface ProductImageProps {
 
 /**
  * Ürün görseli: gerçek görsel varsa expo-image (bellek+disk önbelleği, blurhash ile blur-up
- * önizleme, spec §8); yoksa sade ürün çizimi.
+ * önizleme, spec §8); yoksa sade marka yer tutucusu.
  */
 export const ProductImage = memo(function ProductImage({
   url,
   blurhash,
   alt,
-  artKind,
-  artColor,
   dimmed,
   aspectRatio,
 }: ProductImageProps) {
@@ -57,7 +52,7 @@ export const ProductImage = memo(function ProductImage({
           style={{ flex: 1 }}
         />
       ) : (
-        <ProductArt kind={artKind} color={artColor} />
+        <ImagePlaceholder />
       )}
     </View>
   );

@@ -1,5 +1,5 @@
 import type { VariantLite } from '@tuny/domain';
-import { isPhotoUrl, pickDefaultColorId } from './media';
+import { isPhotoUrl, photoForColor, pickDefaultColorId } from './media';
 
 const v = (colorId: string, stockQty: number): VariantLite => ({
   id: `${colorId}-${stockQty}`,
@@ -53,5 +53,22 @@ describe('pickDefaultColorId', () => {
         [{ colorId: 'karamel', url: 'demo://x' }],
       ),
     ).toBe('lacivert');
+  });
+});
+
+describe('photoForColor', () => {
+  const imgs = [
+    { colorId: 'a', url: 'https://x/a.webp' },
+    { colorId: null, url: 'https://x/genel.webp' },
+    { colorId: 'b', url: 'demo://eski' },
+  ];
+  it('rengin fotoğrafı önce gelir', () => {
+    expect(photoForColor(imgs, 'a')).toBe('https://x/a.webp');
+  });
+  it('rengin fotoğrafı yoksa rengi belirtilmemiş fotoğraf; fotoğraf olmayan adres atlanır', () => {
+    expect(photoForColor(imgs, 'b')).toBe('https://x/genel.webp');
+  });
+  it('hiç fotoğraf yoksa null', () => {
+    expect(photoForColor([{ colorId: 'a', url: 'demo://x' }], 'a')).toBeNull();
   });
 });

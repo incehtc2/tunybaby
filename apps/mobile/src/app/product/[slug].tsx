@@ -28,7 +28,7 @@ import { ProductGallery } from '@/features/catalog/components/pdp/ProductGallery
 import { ReviewsSection } from '@/features/catalog/components/pdp/ReviewsSection';
 import { SizeFinderSheet } from '@/features/catalog/components/pdp/SizeFinderSheet';
 import { ColorPicker, SizePicker } from '@/features/catalog/components/pdp/VariantPicker';
-import { pickDefaultColorId } from '@/features/catalog/media';
+import { photoForColor, pickDefaultColorId } from '@/features/catalog/media';
 import { createStockAlert, useProduct, useReviewStats } from '@/features/catalog/product-api';
 import { useCardsByIds, useCompleteTheLook } from '@/features/catalog/queries';
 import { useRecent } from '@/features/catalog/recent';
@@ -140,6 +140,7 @@ export default function ProductScreen() {
         colorHex: color?.hex ?? '',
         size,
         artKind: p!.artKind,
+        imageUrl: photoForColor(p!.images, color?.id),
         unitPriceKurus: price,
         qty: 1,
       },
@@ -192,7 +193,7 @@ export default function ProductScreen() {
           gap: theme.space[6],
         }}
       >
-        <ProductGallery name={p.name} images={p.images} color={color} artKind={p.artKind} />
+        <ProductGallery name={p.name} images={p.images} color={color} />
 
         <View style={{ paddingHorizontal: theme.gutter, gap: theme.space[6] }}>
           <View style={{ gap: theme.space[2] }}>
