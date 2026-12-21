@@ -26,16 +26,16 @@ describe('search_products (spec §5.4)', () => {
       slugs((await tx.query<{ slug: string }>('select slug from search_products($1)', [q])).rows),
     );
 
-  it('Türkçe karakterden bağımsız: "sapka" = "ŞAPKA", adı eşleşen önce', async () => {
-    const a = await search('sapka');
-    expect(a[0]).toBe('orgu-sapka');
-    expect(await search('ŞAPKA')).toEqual(a);
+  it('Türkçe karakterden bağımsız: "cikisi" = "ÇIKIŞI", adı eşleşen önce', async () => {
+    const a = await search('cikisi');
+    expect(a[0]).toBe('hastane-cikisi-seti');
+    expect(await search('ÇIKIŞI')).toEqual(a);
   });
 
   it.each([
-    ['pjama', 'bulutlu-pijama'],
-    ['tulmu', 'kapusonlu-tulum'],
-    ['hirka', 'orgu-hirka'],
+    ['pjama', 'muslin-pijama-takimi'],
+    ['tulmu', 'muslin-tulum'],
+    ['salpet', 'salopet-takimi'],
   ])('yazım hatası toleransı: %s → %s', async (q, expected) => {
     expect(await search(q)).toContain(expected);
   });
@@ -51,11 +51,12 @@ describe('search_products (spec §5.4)', () => {
       async (tx) =>
         (
           await tx.query<{ slug: string }>(
-            `select slug from search_products('pijama') where total_stock > 0`,
+            `select slug from search_products('zibin') where total_stock > 0`,
           )
         ).rows,
     );
-    expect(slugs(rows)).not.toContain('bulutlu-pijama'); // tükenmiş
+    expect(slugs(rows)).toContain('yenidogan-zibin-seti');
+    expect(slugs(rows)).not.toContain('tembel-hayvan-zibin-seti'); // tükenmiş
   });
 });
 
@@ -92,40 +93,39 @@ describe('product_cards', () => {
         ).rows,
     );
     expect(slugs(r).sort()).toEqual([
-      'citcitli-body-uclu-pudra',
       'firfir-yakali-tulum',
       'fistolu-elbise',
       'kapitone-mont-pudra',
       'muslin-gomlek-etek',
-      'orgu-hirka',
-    ]);
+    ]); // fotoğrafsız ürünler (ör. çıtçıtlı body, örgü hırka) taslakta, kartta görünmez
   });
 
   it('pasif ürün kart görünümünde de gizli (security_invoker)', async () => {
-    await db.query(`update products set is_active = false where slug = 'bayram-seti'`);
+    await db.query(`update products set is_active = false where slug = 'salopet-takimi'`);
     const r = await as(
       db,
       anon,
-      async (tx) => (await tx.query(`select 1 from product_cards where slug = 'bayram-seti'`)).rows,
+      async (tx) =>
+        (await tx.query(`select 1 from product_cards where slug = 'salopet-takimi'`)).rows,
     );
     expect(r).toEqual([]);
-    await db.query(`update products set is_active = true where slug = 'bayram-seti'`);
+    await db.query(`update products set is_active = true where slug = 'salopet-takimi'`);
   });
 
   it('indirim oranı domain kuralıyla aynı (aşağı yuvarlama)', async () => {
     const r = await db.query<{ discount_percent: number }>(
-      `select discount_percent from product_cards where slug = 'kapusonlu-tulum'`,
+      `select discount_percent from product_cards where slug = 'kapitone-mont-lacivert'`,
     );
-    expect(r.rows[0]!.discount_percent).toBe(16); // 749,90 / 899,90
+    expect(r.rows[0]!.discount_percent).toBe(14); // 1.199,90 / 1.399,90
   });
 
   it('tükenmiş ve son adet ürün örnekleri var (rozet demosu)', async () => {
     const r = await db.query<{ slug: string; total_stock: number }>(
-      `select slug, total_stock from product_cards where slug in ('bulutlu-pijama', 'orgu-hirka') order by slug`,
+      `select slug, total_stock from product_cards where slug in ('tembel-hayvan-zibin-seti', 'nakisli-muslin-elbise') order by slug`,
     );
     expect(r.rows).toEqual([
-      { slug: 'bulutlu-pijama', total_stock: 0 },
-      { slug: 'orgu-hirka', total_stock: 2 },
+      { slug: 'nakisli-muslin-elbise', total_stock: 2 },
+      { slug: 'tembel-hayvan-zibin-seti', total_stock: 0 },
     ]);
   });
 
@@ -146,7 +146,7 @@ describe('product_review_stats', () => {
         (
           await tx.query<Record<string, number>>(
             `select review_count, fit_true, fit_large, fit_small from product_review_stats
-           where product_id = (select id from products where slug = 'organik-pamuk-body')`,
+           where product_id = (select id from products where slug = 'muslin-tulum')`,
           )
         ).rows[0],
     );

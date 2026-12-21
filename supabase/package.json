@@ -10,7 +10,8 @@
     "db:types": "node scripts/gen-types.ts",
     "db:types:check": "node scripts/gen-types.ts --check",
     "images:process": "node scripts/demo-images-process.mjs",
-    "images:upload": "node scripts/demo-images-upload.ts"
+    "images:upload": "node scripts/demo-images-upload.ts",
+    "images:seed": "node scripts/demo-images-seed.ts"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",

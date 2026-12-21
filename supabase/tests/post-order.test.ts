@@ -22,7 +22,13 @@ interface OrderDetail {
   status: string;
   payment_status: string;
   shipment: { status: string; tracking_no: string | null; events: { status: string }[] };
-  items: { id: string; unit_price: number; qty: number; returned_qty: number }[];
+  items: {
+    id: string;
+    unit_price: number;
+    qty: number;
+    returned_qty: number;
+    image_url: string | null;
+  }[];
   returns: { status: string }[];
 }
 
@@ -127,7 +133,7 @@ const detail = (
 
 describe('demo kargo takibi (spec §5.9, §10)', () => {
   it('zaman geçtikçe adımlar ilerler, takip no atanır, bildirimler düşer', async () => {
-    const [v] = await variants('organik-pamuk-body', 1);
+    const [v] = await variants('muslin-askili-takim', 1);
     const o = await paidOrder(user(alice), [{ variant_id: v!, qty: 1 }]);
 
     // Henüz zaman geçmedi: yalnızca "hazırlanıyor"
@@ -182,7 +188,7 @@ describe('demo kargo takibi (spec §5.9, §10)', () => {
   });
 
   it('başkasının siparişi ne görüntülenir ne ilerletilir', async () => {
-    const [v] = await variants('rahat-pantolon', 1);
+    const [v] = await variants('orgu-kazak-kadife-pantolon', 1);
     const o = await paidOrder(user(alice), [{ variant_id: v!, qty: 1 }]);
     expect(await detail(user(bob), o.order_id)).toBeNull();
     await rewindPaidAt(o.order_id, 1000);
@@ -265,7 +271,7 @@ describe('iade (spec §5.10)', () => {
       request(o.order_id, [{ order_item_id: items[0]!.id, qty: 1 }], 'not_liked'),
     ).rejects.toThrow(/window_expired/);
 
-    const [v] = await variants('jogger-pantolon', 1);
+    const [v] = await variants('muslin-gomlek-etek', 1);
     const fresh = await paidOrder(user(alice), [{ variant_id: v!, qty: 1 }]);
     const fd = (await detail(user(alice), fresh.order_id))!;
     await expect(
@@ -290,17 +296,17 @@ describe('değerlendirme', () => {
     );
 
   it('teslim alınmış üründe doğrulanmış satın alma; moderasyona düşer; ikinci kez yazılamaz', async () => {
-    const id = await submit(user(alice), 'organik-pamuk-body');
+    const id = await submit(user(alice), 'muslin-askili-takim');
     const r = await db.query<{ is_verified_purchase: boolean; status: string }>(
       'select is_verified_purchase, status from reviews where id = $1',
       [id],
     );
     expect(r.rows[0]).toEqual({ is_verified_purchase: true, status: 'pending' });
-    await expect(submit(user(alice), 'organik-pamuk-body')).rejects.toThrow(/already_reviewed/);
+    await expect(submit(user(alice), 'muslin-askili-takim')).rejects.toThrow(/already_reviewed/);
   });
 
   it('satın almamış kullanıcı doğrulanmamış yorum yazar; misafir yazamaz', async () => {
-    const id = await submit(user(bob), 'kadife-elbise');
+    const id = await submit(user(bob), 'nakisli-muslin-elbise');
     const r = await db.query<{ v: boolean }>(
       'select is_verified_purchase as v from reviews where id = $1',
       [id],
@@ -309,16 +315,33 @@ describe('değerlendirme', () => {
     await expect(
       as(db, anon, (tx) =>
         tx.query(
-          `select submit_review('kadife-elbise', 5, 'Çok güzel bir elbise.', 'true_to_size')`,
+          `select submit_review('nakisli-muslin-elbise', 5, 'Çok güzel bir elbise.', 'true_to_size')`,
         ),
       ),
     ).rejects.toThrow(/permission denied/);
   });
 });
 
+describe('sipariş detayında ürün fotoğrafı', () => {
+  it('kalem, sipariş anındaki ürün fotoğrafını döndürür (çizim yok)', async () => {
+    const [v] = await variants('muslin-tulum', 1);
+    const o = await paidOrder(user(alice), [{ variant_id: v!, qty: 1 }]);
+    const d = await detail(user(alice), o.order_id);
+    const img = d!.items[0]!.image_url;
+    expect(img).toMatch(/^https:\/\/.+\.webp$/);
+    const first = (
+      await db.query<{ url: string }>(
+        `select i.url from product_images i join products p on p.id = i.product_id
+         where p.slug = 'muslin-tulum' order by i.sort_order limit 1`,
+      )
+    ).rows[0]!.url;
+    expect(img).toBe(first);
+  });
+});
+
 describe('misafir sipariş sorgusu', () => {
   it('sipariş no + e-posta ile erişim; yanlış e-postayla erişim yok', async () => {
-    const [v] = await variants('orgu-sapka', 1);
+    const [v] = await variants('yenidogan-zibin-seti', 1);
     // Misafir ödeme kapatıldı (giriş zorunlu); sorgu ekranı ondan önce verilmiş misafir siparişleri
     // içindir. Eski kayıt, anonim role kapalı API yerine veritabanı sahibi olarak oluşturulur.
     const o = await legacyGuestPaidOrder([{ variant_id: v!, qty: 1 }], 'Misafir@Demo.test');

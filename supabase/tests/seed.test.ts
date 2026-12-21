@@ -15,7 +15,8 @@ describe('seed.sql', () => {
       inStock: (await tx.query('select sku from product_variants where stock_qty > 0')).rows.length,
     }));
     expect(res.roots).toBe(8);
-    expect(res.products).toBe(34);
+    // 34 demo ürünün yalnızca fotoğraflı 15'i yayında; anonim kullanıcı taslakları görmez (RLS).
+    expect(res.products).toBe(15);
     expect(res.inStock).toBeGreaterThan(50);
   });
 

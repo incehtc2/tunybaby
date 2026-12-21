@@ -201,8 +201,8 @@ select p.id, pc.id,
   'TB-' || upper(left(md5(p.slug), 6)) || '-' ||
     upper(left(regexp_replace(public.tr_normalize(pc.name), '[^a-z]', '', 'g'), 3)) || '-' || upper(s.size::text),
   s.size,
-  case when p.slug = 'bulutlu-pijama' then 0  -- tamamen tükenmiş ürün örneği (gri kart)
-       when p.slug = 'orgu-hirka' then case when s.ord = 1 and pc.sort_order = 0 then 2 else 0 end  -- "Son 2 adet" örneği
+  case when p.slug = 'tembel-hayvan-zibin-seti' then 0  -- tamamen tükenmiş ürün örneği (gri kart)
+       when p.slug = 'nakisli-muslin-elbise' then case when s.ord = 4 and pc.sort_order = 0 then 2 else 0 end  -- "Son 2 adet" örneği
        else greatest(0, (abs(hashtext(p.slug || pc.name || s.size::text)) % 16) - 3) end,
   20 + s.ord * 2, 34 + s.ord * 5, 16 + s.ord * 2
 from public.products p
@@ -238,8 +238,8 @@ join public.products p on
   or (col.slug = 'kampanyali-urunler' and p.compare_at_kurus is not null);
 
 -- Ana sayfa banner'ları (data/images/manifest.json ile aynı sıra ve bağlantılar).
--- demo:// görselleri uygulamada marka kartı olarak çizilir. Gerçek görseller `pnpm images:upload` ile
--- Supabase Storage'a yüklenince image_url / image_url_mobile güncellenir.
+-- Görsel adresleri aşağıdaki demo-images bölümünde atanır (GitHub'daki işlenmiş görseller).
+-- `pnpm images:upload` çalıştırılırsa Supabase Storage adresleriyle değiştirilir.
 insert into public.banners (placement, image_url, alt_text, title, link_type, link_target, sort_order, is_active) values
   ('home_hero', 'demo://organic', 'Krem odada oyuncak ayılarla duran iki çocuk, keten giysilerle', 'Yumuşak dokular, sakin günler', 'collection', 'organik-seri', 10, true),
   ('home_hero', 'demo://winter', 'Müslin mont seçkisi: pudra ve karamel kapitone mont giyen iki bebek', 'Kışa yumuşak bir başlangıç', 'collection', 'kis-koleksiyonu', 20, true),
@@ -247,26 +247,82 @@ insert into public.banners (placement, image_url, alt_text, title, link_type, li
   ('home_hero', 'demo://muslin', 'Müslin seçkisi: krem ve bej müslin giysili iki bebek', 'Müslin seçkisi', 'collection', 'muslin-seckisi', 40, true),
   ('home_hero', 'demo://sale', 'Kampanyalı koleksiyon: pastel müslin gömlekler, elbise ve patikler', 'Kampanyalı ürünler', 'collection', 'kampanyali-urunler', 50, true);
 
+-- >>> demo-images (üretildi: pnpm images:seed — elle düzenlemeyin)
+-- Kaynak: data/images/manifest.json. Adres öneki: https://raw.githubusercontent.com/incehtc2/tunybaby/main/data/images/demo/
+insert into public.product_images (product_id, color_id, url, alt_text, width, height, sort_order)
+select p.id, c.id, 'https://raw.githubusercontent.com/incehtc2/tunybaby/main/data/images/demo/' || x.file, x.alt, x.w, x.h, x.ord
+from (values
+  ('yenidogan-zibin-seti', 'Krem', 'products/yenidogan-zibin-seti-krem-1.webp', 'Yenidoğan zıbın seti, krem: çiçek desenli tulum, şapka, çorap ve battaniye', 864, 1152, 0),
+  ('muslin-pijama-takimi', 'Hardal', 'products/muslin-pijama-takimi-hardal-1.webp', 'Müslin pijama takımı, hardal: kruvaze üst ve patikli alt', 864, 1152, 0),
+  ('muslin-pijama-takimi', 'Kiremit', 'products/muslin-pijama-takimi-kiremit-1.webp', 'Müslin pijama takımı, kiremit: kruvaze üst ve patikli alt', 864, 1152, 1),
+  ('fistolu-elbise', 'Pudra', 'products/fistolu-elbise-pudra-1.webp', 'Fistolu elbise, pudra: fırfır kollu müslin elbise ve külot', 768, 1024, 0),
+  ('kapitone-mont-pudra', 'Pudra', 'products/kapitone-mont-pudra-pudra-1.webp', 'Kapitone mont, pudra: düğmeli kapitone mont giyen bebek', 768, 1024, 0),
+  ('kapitone-mont-lacivert', 'Karamel', 'products/kapitone-mont-lacivert-karamel-1.webp', 'Kapitone mont, karamel: kapüşonlu kapitone mont giyen bebek', 768, 1024, 0),
+  ('yenidogan-hediye-seti', 'Beyaz', 'products/yenidogan-hediye-seti-beyaz-1.webp', 'Yenidoğan hediye seti: kutuda müslin gömlekler ve örgü patik', 676, 901, 0),
+  ('firfir-yakali-tulum', 'Adaçayı', 'products/firfir-yakali-tulum-adacayi-1.webp', 'Fırfır yakalı tulum, adaçayı: çiçek desenli tulum ve saç bandı', 864, 1152, 0),
+  ('firfir-yakali-tulum', 'Pudra', 'products/firfir-yakali-tulum-pudra-1.webp', 'Fırfır yakalı tulum, pudra: çiçek desenli tulum ve saç bandı', 864, 1152, 1),
+  ('hastane-cikisi-seti', 'Pudra', 'products/hastane-cikisi-seti-pudra-1.webp', 'Hastane çıkışı seti, pudra: zıbın, body, pantolon, şapka, eldiven, önlük ve battaniye', 864, 1152, 0),
+  ('hastane-cikisi-seti', 'Buz mavisi', 'products/hastane-cikisi-seti-buz-mavisi-1.webp', 'Hastane çıkışı seti, buz mavisi: zıbın, body, tulum, şapka, eldiven, önlük ve battaniye', 864, 1152, 1),
+  ('tembel-hayvan-zibin-seti', 'Krem', 'products/tembel-hayvan-zibin-seti-krem-1.webp', 'Tembel hayvan desenli zıbın seti, krem: battaniye, zıbın, şapka, önlük ve oyuncak', 900, 1200, 0),
+  ('orgu-kazak-kadife-pantolon', 'Adaçayı', 'products/orgu-kazak-kadife-pantolon-adacayi-1.webp', 'Örgü kazak ve kadife pantolon, adaçayı kazak ve karamel pantolon', 864, 1152, 0),
+  ('orgu-kazak-kadife-pantolon', 'Adaçayı', 'products/orgu-kazak-kadife-pantolon-adacayi-2.webp', 'Örgü kazak ve kadife pantolon giyen çocuk, bahçede', 864, 1152, 1),
+  ('salopet-takimi', 'Kiremit', 'products/salopet-takimi-kiremit-1.webp', 'Salopet takımı, kiremit: salopet, ekose gömlek ve krem body', 864, 1152, 0),
+  ('nakisli-muslin-elbise', 'Pudra', 'products/nakisli-muslin-elbise-pudra-1.webp', 'Nakışlı müslin elbise, pudra: elbise, krem hırka ve külotlu çorap', 864, 1152, 0),
+  ('nakisli-muslin-elbise', 'Pudra', 'products/nakisli-muslin-elbise-pudra-2.webp', 'Nakışlı müslin elbise giyen çocuk', 864, 1152, 1),
+  ('muslin-tulum', 'Krem', 'products/muslin-tulum-krem-1.webp', 'Müslin tulum, krem: bebe yaka kısa tulum ve bone', 768, 1024, 0),
+  ('muslin-askili-takim', 'Krem', 'products/muslin-askili-takim-krem-1.webp', 'Müslin askılı takım, krem: kısa kollu gömlek ve askılı şort', 768, 1024, 0),
+  ('muslin-askili-takim', 'Adaçayı', 'products/muslin-askili-takim-adacayi-1.webp', 'Müslin askılı takım, adaçayı gömlek ve hardal askılı şort', 707, 943, 1),
+  ('muslin-gomlek-etek', 'Hardal', 'products/muslin-gomlek-etek-hardal-1.webp', 'Müslin gömlek ve etek takımı, hardal gömlek ve pudra etek', 768, 1024, 0)
+) as x(slug, color, file, alt, w, h, ord)
+join public.products p on p.slug = x.slug
+join public.product_colors c on c.product_id = p.id and c.name = x.color;
+
+update public.banners b set image_url = 'https://raw.githubusercontent.com/incehtc2/tunybaby/main/data/images/demo/' || x.desktop, image_url_mobile = 'https://raw.githubusercontent.com/incehtc2/tunybaby/main/data/images/demo/' || x.mobile, alt_text = x.alt
+from (values
+  ('organik-seri', 'banners/hero-desktop.webp', 'banners/hero-mobile.webp', 'Krem odada oyuncak ayılarla duran iki çocuk, keten giysilerle'),
+  ('kis-koleksiyonu', 'banners/kis-desktop.webp', 'banners/kis-mobile.webp', 'Müslin mont seçkisi: pudra ve karamel kapitone mont giyen iki bebek'),
+  ('ilk-gunler', 'banners/hediye-desktop.webp', 'banners/hediye-mobile.webp', 'Hediye seti: müslin gömlekler, patik ve hediye kutusu'),
+  ('muslin-seckisi', 'banners/muslin-desktop.webp', 'banners/muslin-mobile.webp', 'Müslin seçkisi: krem ve bej müslin giysili iki bebek'),
+  ('kampanyali-urunler', 'banners/kampanya-desktop.webp', 'banners/kampanya-mobile.webp', 'Kampanyalı koleksiyon: pastel müslin gömlekler, elbise ve patikler')
+) as x(target, desktop, mobile, alt)
+where b.placement = 'home_hero' and b.link_target = x.target;
+
+update public.collections c set cover_url = 'https://raw.githubusercontent.com/incehtc2/tunybaby/main/data/images/demo/' || x.file, cover_alt = x.alt
+from (values
+  ('kis-koleksiyonu', 'collections/kis-koleksiyonu.webp', 'Kapitone mont giyen iki bebek'),
+  ('organik-seri', 'collections/organik-seri.webp', 'Krem müslin gömlekler ve örgü patik'),
+  ('ilk-gunler', 'collections/ilk-gunler.webp', 'Hediye seti: müslin gömlekler ve patik'),
+  ('muslin-seckisi', 'collections/muslin-seckisi.webp', 'Krem ve bej müslin giysili iki bebek'),
+  ('kampanyali-urunler', 'collections/kampanyali-urunler.webp', 'Pastel müslin gömlekler, elbise ve patikler')
+) as x(slug, file, alt)
+where c.slug = x.slug;
+
+-- Fotoğrafı olmayan ürünler taslakta (karar 2026-12-21): mağazada yalnızca fotoğraflı ürünler görünür.
+-- Panelden fotoğraf eklenip yayına alınabilir.
+update public.products p set is_active = false
+where not exists (select 1 from public.product_images i where i.product_id = p.id);
+-- <<< demo-images
+
 -- Yorumlar (demo, onaylı, doğrulanmış satın alma). Kalıp geri bildirimi ve çocuk ölçüleriyle (§1.1).
 insert into public.reviews (product_id, rating, title, body, size, fit_feedback, child_height_cm, child_weight_kg,
   is_verified_purchase, status, created_at)
 select p.id, r.rating, r.title, r.body, r.size::public.size_code, r.fit::public.fit_feedback, r.h, r.w, true, 'approved',
   now() - make_interval(days => r.ago)
 from (values
-  ('organik-pamuk-body', 5, 'Çok yumuşak', 'Yıkamadan sonra formunu korudu. Çıtçıtlar sağlam.', '3-6m', 'true_to_size', 61, 6.2, 3),
-  ('organik-pamuk-body', 5, 'Tam beden', 'Kızım 60 cm, 3–6 ay tam oldu.', '3-6m', 'true_to_size', 60, 5.9, 9),
-  ('organik-pamuk-body', 4, 'Güzel kumaş', 'Biraz uzun geldi ama büyüyünce sorun olmaz.', '6-9m', 'large', 66, 7.1, 14),
-  ('organik-pamuk-body', 5, 'Tekrar alacağım', 'Cildinde hiç kızarıklık yapmadı.', '0-3m', 'true_to_size', 54, 4.4, 20),
-  ('organik-pamuk-body', 5, null, 'Renk fotoğraftaki gibi.', '3-6m', 'true_to_size', 59, 5.6, 25),
-  ('organik-pamuk-body', 4, 'İyi', 'Kol ağzı biraz dar.', '6-9m', 'small', 70, 8.0, 31),
-  ('organik-pamuk-body', 5, 'Kaliteli', 'Dikişler içe batmıyor.', '9-12m', 'true_to_size', 76, 9.4, 40),
-  ('kapusonlu-tulum', 5, 'Sıcak tutuyor', 'Fermuar çok pratik.', '6-9m', 'true_to_size', 70, 8.3, 4),
-  ('kapusonlu-tulum', 4, 'Bol kalıp', 'Bir beden küçük alınabilir.', '9-12m', 'large', 74, 9.0, 11),
-  ('kapusonlu-tulum', 5, null, 'Arabada kullanıyoruz, çok rahat.', '12-18m', 'large', 79, 10.1, 18),
-  ('kapusonlu-tulum', 4, 'Güzel', 'Kapüşonu biraz büyük.', '6-9m', 'true_to_size', 69, 8.0, 27),
-  ('kapusonlu-tulum', 5, 'Beğendik', 'Yumuşak ve kalın.', '9-12m', 'large', 75, 9.2, 33),
-  ('penye-tshirt', 5, 'Yıkamaya dayanıklı', 'Çekmedi, rengi solmadı.', '2-3y', 'true_to_size', 94, 14.0, 6),
-  ('penye-tshirt', 4, null, 'Biraz dar kalıp.', '18-24m', 'small', 88, 12.4, 15),
+  ('muslin-tulum', 5, 'Çok yumuşak', 'Yıkamadan sonra formunu korudu. Düğmeler sağlam.', '3-6m', 'true_to_size', 61, 6.2, 3),
+  ('muslin-tulum', 5, 'Tam beden', 'Kızım 60 cm, 3–6 ay tam oldu.', '3-6m', 'true_to_size', 60, 5.9, 9),
+  ('muslin-tulum', 4, 'Güzel kumaş', 'Biraz uzun geldi ama büyüyünce sorun olmaz.', '6-9m', 'large', 66, 7.1, 14),
+  ('muslin-tulum', 5, 'Tekrar alacağım', 'Cildinde hiç kızarıklık yapmadı.', '0-3m', 'true_to_size', 54, 4.4, 20),
+  ('muslin-tulum', 5, null, 'Renk fotoğraftaki gibi.', '3-6m', 'true_to_size', 59, 5.6, 25),
+  ('muslin-tulum', 4, 'İyi', 'Kol ağzı biraz dar.', '6-9m', 'small', 70, 8.0, 31),
+  ('muslin-tulum', 5, 'Kaliteli', 'Dikişler içe batmıyor.', '9-12m', 'true_to_size', 76, 9.4, 40),
+  ('kapitone-mont-pudra', 5, 'Sıcak tutuyor', 'Fermuar çok pratik, kapüşonu da çıkarılabiliyor.', '6-9m', 'true_to_size', 70, 8.3, 4),
+  ('kapitone-mont-pudra', 4, 'Bol kalıp', 'Bir beden küçük alınabilir.', '9-12m', 'large', 74, 9.0, 11),
+  ('kapitone-mont-pudra', 5, null, 'Arabada kullanıyoruz, çok rahat.', '12-18m', 'large', 79, 10.1, 18),
+  ('kapitone-mont-pudra', 4, 'Güzel', 'Kapüşonu biraz büyük.', '6-9m', 'true_to_size', 69, 8.0, 27),
+  ('kapitone-mont-pudra', 5, 'Beğendik', 'Yumuşak ve kalın.', '9-12m', 'large', 75, 9.2, 33),
+  ('salopet-takimi', 5, 'Yıkamaya dayanıklı', 'Çekmedi, rengi solmadı.', '2-3y', 'true_to_size', 94, 14.0, 6),
+  ('salopet-takimi', 4, null, 'Gömleği biraz dar kalıp.', '18-24m', 'small', 88, 12.4, 15),
   ('yenidogan-zibin-seti', 5, 'Hastane çantası için ideal', 'İpsiz olması çok iyi.', '0-3m', 'true_to_size', 51, 3.4, 8)
 ) as r(slug, rating, title, body, size, fit, h, w, ago)
 join public.products p on p.slug = r.slug;

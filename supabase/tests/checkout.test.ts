@@ -130,7 +130,7 @@ describe('test kartları domain ile aynı', () => {
 
 describe('quote_cart', () => {
   it('fiyat sunucudan gelir, kupon nedeni açıklanır', async () => {
-    const v = await variant(await skuInStock('organik-pamuk-body'));
+    const v = await variant(await skuInStock('muslin-pijama-takimi'));
     const q = await as(db, anon, (tx) => quote(tx, [{ variant_id: v.id, qty: 1 }], 'HOSGELDIN10'));
     expect(q.totals.subtotal).toBe(v.price);
     expect(q.coupon).toMatchObject({ valid: false, reason: 'min_order' }); // 349,90 < 500
@@ -146,14 +146,14 @@ describe('quote_cart', () => {
 
 describe('place_order (spec §3.2, §5.8, §17)', () => {
   it('beklenen toplam tutmazsa "price_changed" ile reddeder', async () => {
-    const v = await variant(await skuInStock('organik-pamuk-body'));
+    const v = await variant(await skuInStock('muslin-pijama-takimi'));
     await expect(
       as(db, user(alice), (tx) => placeOrder(tx, [{ variant_id: v.id, qty: 1 }], { expected: 1 })),
     ).rejects.toThrow(/price_changed/);
   });
 
   it('giriş yapmamış kullanıcı sipariş veremez ve ödeme yapamaz; stok yetersizse reddeder', async () => {
-    const v = await variant(await skuInStock('organik-pamuk-body'));
+    const v = await variant(await skuInStock('muslin-pijama-takimi'));
     // Ödeme adımında giriş zorunlu (misafir ödeme yok): API'den doğrudan çağrı da kapalı.
     await expect(
       as(db, anon, (tx) =>
@@ -171,7 +171,7 @@ describe('place_order (spec §3.2, §5.8, §17)', () => {
   });
 
   it('idempotent: aynı anahtar ikinci kez yeni sipariş açmaz (çift tıklama)', async () => {
-    const v = await variant(await skuInStock('organik-pamuk-body'));
+    const v = await variant(await skuInStock('muslin-pijama-takimi'));
     const items = [{ variant_id: v.id, qty: 1 }];
     const res = await as(db, user(alice), async (tx) => {
       const q = await quote(tx, items);
@@ -192,7 +192,7 @@ describe('place_order (spec §3.2, §5.8, §17)', () => {
   });
 
   it('sipariş ödeme bekliyor olarak açılır, stok henüz düşmez; kalemler snapshot', async () => {
-    const sku = await skuInStock('kapusonlu-tulum');
+    const sku = await skuInStock('kapitone-mont-pudra');
     const v = await variant(sku);
     const r = await as(db, user(alice), async (tx) => {
       const q = await quote(tx, [{ variant_id: v.id, qty: 1 }]);
@@ -214,12 +214,12 @@ describe('place_order (spec §3.2, §5.8, §17)', () => {
       return { ord, item };
     });
     expect(r.ord).toEqual({ status: 'awaiting_payment', payment_status: 'pending' });
-    expect(r.item).toEqual({ unit_price_kurus: v.price, product_name_snapshot: 'Kapüşonlu tulum' });
+    expect(r.item).toEqual({ unit_price_kurus: v.price, product_name_snapshot: 'Kapitone mont' });
     expect((await variant(sku)).stock).toBe(v.stock);
   });
 
   it('taksit kuralı sunucuda da uygulanır', async () => {
-    const v = await variant(await skuInStock('organik-pamuk-body'));
+    const v = await variant(await skuInStock('muslin-pijama-takimi'));
     await expect(
       as(db, user(alice), async (tx) => {
         const q = await quote(tx, [{ variant_id: v.id, qty: 1 }]);
@@ -234,7 +234,7 @@ describe('place_order (spec §3.2, §5.8, §17)', () => {
 
 describe('ödeme (demo sağlayıcı)', () => {
   it('gerçek kart numarası reddedilir; başarısız ödemede sipariş tekrar denenebilir', async () => {
-    const sku = await skuInStock('organik-pamuk-body', 2);
+    const sku = await skuInStock('muslin-pijama-takimi', 2);
     const v = await variant(sku);
     const res = await as(
       db,
@@ -297,7 +297,7 @@ describe('ödeme (demo sağlayıcı)', () => {
 
   it('son adet için iki sipariş: yalnızca biri tamamlanır, diğerine anlaşılır hata döner (spec §17)', async () => {
     // Son adet durumu hazırlanır
-    const v = await variant(await skuInStock('penye-tshirt'));
+    const v = await variant(await skuInStock('salopet-takimi'));
     await db.query('update product_variants set stock_qty = 1 where id = $1', [v.id]);
     const items = [{ variant_id: v.id, qty: 1 }];
 
@@ -339,7 +339,7 @@ describe('ödeme (demo sağlayıcı)', () => {
 
   it('çok kalemli siparişte bir satır yetmezse HİÇBİR stok düşmez (atomik)', async () => {
     const a = await variant(await skuInStock('muslin-pijama-takimi', 2));
-    const b = await variant(await skuInStock('orgu-sapka', 1));
+    const b = await variant(await skuInStock('fistolu-elbise', 1));
     const items = [
       { variant_id: a.id, qty: 1 },
       { variant_id: b.id, qty: 1 },
@@ -369,10 +369,10 @@ describe('ödeme (demo sağlayıcı)', () => {
   });
 
   it('başarılı ödeme: satış sayacı artar, kullanıcıya bildirim düşer', async () => {
-    const v = await variant(await skuInStock('kaydirmaz-corap-uclu'));
+    const v = await variant(await skuInStock('firfir-yakali-tulum'));
     const before = (
       await db.query<{ n: number }>(
-        `select sold_count as n from products where slug = 'kaydirmaz-corap-uclu'`,
+        `select sold_count as n from products where slug = 'firfir-yakali-tulum'`,
       )
     ).rows[0]!.n;
     await as(
@@ -388,7 +388,7 @@ describe('ödeme (demo sağlayıcı)', () => {
     );
     const after = (
       await db.query<{ n: number }>(
-        `select sold_count as n from products where slug = 'kaydirmaz-corap-uclu'`,
+        `select sold_count as n from products where slug = 'firfir-yakali-tulum'`,
       )
     ).rows[0]!.n;
     expect(after).toBe(before + 1);

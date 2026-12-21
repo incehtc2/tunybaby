@@ -17,7 +17,8 @@
     "db:types": "pnpm --filter @tuny/supabase db:types",
     "db:types:check": "pnpm --filter @tuny/supabase db:types:check",
     "images:process": "pnpm --filter @tuny/supabase images:process",
-    "images:upload": "pnpm --filter @tuny/supabase images:upload"
+    "images:upload": "pnpm --filter @tuny/supabase images:upload",
+    "images:seed": "pnpm --filter @tuny/supabase images:seed"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

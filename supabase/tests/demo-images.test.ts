@@ -1,7 +1,17 @@
 import { existsSync } from 'node:fs';
 import type { PGlite } from '@electric-sql/pglite';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { DEMO_DIR, outputs, readManifest } from '../scripts/demo-images-lib';
+import { readFileSync } from 'node:fs';
+import sharp from 'sharp';
+import {
+  DEMO_DIR,
+  outputs,
+  PUBLIC_BASE,
+  readManifest,
+  SEED_BEGIN,
+  SEED_END,
+  seedSql,
+} from '../scripts/demo-images-lib';
 import { createSeededDb } from './harness';
 
 /**
@@ -61,12 +71,45 @@ describe('demo görselleri', () => {
     expect(all.filter((x) => x.alt.trim().length < 10).map((x) => x.src)).toEqual([]);
   });
 
-  it('görseli olmayan ürün kalmadı mı? (bilgi amaçlı, kırılmaz)', async () => {
-    const withImages = new Set(out.products.map((p) => p.product));
-    const all = (await db.query<{ slug: string }>('select slug from products')).rows.map(
-      (r) => r.slug,
+  it('yayındaki her üründe fotoğraf var; fotoğrafsız ürünler taslakta', async () => {
+    const r = (
+      await db.query<{ slug: string; is_active: boolean; images: number }>(
+        `select p.slug, p.is_active, (select count(*)::int from product_images i where i.product_id = p.id) as images
+         from products p`,
+      )
+    ).rows;
+    expect(r.filter((p) => p.is_active && p.images === 0)).toEqual([]);
+    expect(r.filter((p) => !p.is_active && p.images > 0)).toEqual([]);
+    expect(r.filter((p) => p.is_active).length).toBe(
+      new Set(out.products.map((p) => p.product)).size,
     );
-    // Görseli olmayan ürünler uygulamada çizimle (ProductArt) gösterilir.
-    expect(all.filter((s) => withImages.has(s)).length).toBe(withImages.size);
+  });
+
+  it('banner ve kapaklarda çizim kalmadı; hepsi yayınlanmış görsel adresi', async () => {
+    const banners = (
+      await db.query<{ image_url: string; image_url_mobile: string | null }>(
+        'select image_url, image_url_mobile from banners where is_active',
+      )
+    ).rows;
+    expect(banners.length).toBe(out.banners.length);
+    for (const b of banners) {
+      expect(b.image_url.startsWith(PUBLIC_BASE)).toBe(true);
+      expect(b.image_url_mobile?.startsWith(PUBLIC_BASE)).toBe(true);
+    }
+    const covers = (
+      await db.query<{ cover_url: string | null }>('select cover_url from collections')
+    ).rows;
+    expect(covers.every((c) => c.cover_url?.startsWith(PUBLIC_BASE))).toBe(true);
+  });
+
+  it('seed.sql görsel bölümü manifest ile güncel (pnpm images:seed)', async () => {
+    const dims = new Map<string, { width: number; height: number }>();
+    for (const p of out.products) {
+      const m = await sharp(`${DEMO_DIR}${p.file}`).metadata();
+      dims.set(p.file, { width: m.width!, height: m.height! });
+    }
+    const seed = readFileSync(new URL('../seed.sql', import.meta.url), 'utf8');
+    const block = seed.slice(seed.indexOf(SEED_BEGIN), seed.indexOf(SEED_END) + SEED_END.length);
+    expect(block).toBe(seedSql(manifest, dims));
   });
 });

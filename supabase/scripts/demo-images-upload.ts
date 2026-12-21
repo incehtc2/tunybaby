@@ -12,7 +12,14 @@
 import { readFileSync } from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
 import sharp from 'sharp';
-import { BUCKET, DEMO_DIR, STORAGE_PREFIX, outputs, readManifest } from './demo-images-lib.ts';
+import {
+  BUCKET,
+  DEMO_DIR,
+  PUBLIC_BASE,
+  STORAGE_PREFIX,
+  outputs,
+  readManifest,
+} from './demo-images-lib.ts';
 
 const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -72,14 +79,17 @@ async function upload(rel: string): Promise<string> {
   return db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
 }
 
-// 3) Ürün görselleri: önce bu ürünlerin eski demo görselleri silinir, sonra manifest sırasıyla eklenir.
+// 3) Ürün görselleri: önce bu ürünlerin eski demo görselleri silinir (Storage'daki demo/ önekli olanlar ve
+// seed'in GitHub adresli kayıtları), sonra manifest sırasıyla eklenir. Panelden eklenenlere dokunulmaz.
 const productIds = [...bySlug.values()].map((p) => p.id);
-const { error: delErr } = await db
-  .from('product_images')
-  .delete()
-  .in('product_id', productIds)
-  .like('url', `%/${BUCKET}/${STORAGE_PREFIX}%`);
-if (delErr) fail(`Eski demo görselleri silinemedi: ${delErr.message}`);
+for (const pattern of [`%/${BUCKET}/${STORAGE_PREFIX}%`, `${PUBLIC_BASE}%`]) {
+  const { error: delErr } = await db
+    .from('product_images')
+    .delete()
+    .in('product_id', productIds)
+    .like('url', pattern);
+  if (delErr) fail(`Eski demo görselleri silinemedi: ${delErr.message}`);
+}
 
 const order = new Map<string, number>();
 for (const p of out.products) {
