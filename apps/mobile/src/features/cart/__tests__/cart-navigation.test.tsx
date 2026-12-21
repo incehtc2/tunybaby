@@ -33,9 +33,11 @@ describe('alt menü', () => {
     cart: page('Sepet sayfası'),
   };
 
-  it('"Sepetim" sekmesi var, "Arama" sekmesi menüde yok', async () => {
+  it('"Ana sayfa" ve "Sepetim" sekmeleri var; "Keşfet" ve "Arama" menüde yok', async () => {
     const screen = await renderRouter(routes, { initialUrl: '/' });
     expect(await screen.findByLabelText('Sepetim')).toBeTruthy();
+    expect(screen.getByText('Ana sayfa')).toBeTruthy();
+    expect(screen.queryByText('Keşfet')).toBeNull();
     expect(screen.queryByLabelText('Arama')).toBeNull();
   });
 

@@ -27,7 +27,7 @@ const tr = {
     emptyTitle: 'Henüz bir şey yok',
   },
   tabs: {
-    discover: 'Keşfet',
+    home: 'Ana sayfa',
     categories: 'Kategoriler',
     search: 'Arama',
     favorites: 'Favoriler',

@@ -1,6 +1,6 @@
 import { router, Tabs } from 'expo-router';
 import {
-  Compass,
+  House,
   Heart,
   LayoutGrid,
   ShoppingBag,
@@ -13,7 +13,7 @@ import { useCartCount } from '@/features/cart/store';
 import { useTheme } from '@/theme/theme';
 
 /**
- * Alt sekme çubuğu, 5 sekme: Keşfet · Kategoriler · Favoriler · Sepetim · Hesabım. Giriş istemez.
+ * Alt sekme çubuğu, 5 sekme: Ana sayfa · Kategoriler · Favoriler · Sepetim · Hesabım. Giriş istemez.
  * TODO(spec): §4.1'deki "Ara" sekmesi yerine "Sepetim" (karar 2026-12-21); arama ana sayfadaki arama
  * çubuğundan açılır, /search sayfası korunur.
  */
@@ -47,10 +47,7 @@ export default function TabsLayout() {
         },
       }}
     >
-      <Tabs.Screen
-        name="index"
-        options={{ title: t('tabs.discover'), tabBarIcon: icon(Compass) }}
-      />
+      <Tabs.Screen name="index" options={{ title: t('tabs.home'), tabBarIcon: icon(House) }} />
       <Tabs.Screen
         name="categories"
         options={{ title: t('tabs.categories'), tabBarIcon: icon(LayoutGrid) }}
